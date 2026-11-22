@@ -717,6 +717,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote Access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../ft8-rx/" class="md-nav__link">
         
   
@@ -2064,8 +2092,9 @@ is actually on.
 <p>Only the bands your radio can actually reach are offered. A QMX is built with a fixed set of filters, so the list is asked of the radio rather than assumed — the bench QMX offers 60/40/30/20/17/15 while a QMX+ covers 160–6 m.</p>
 <p>Hopping changes band <strong>between</strong> cycles, never during one, and the waterfall's noise floor is reset on each hop so a quiet band is not painted against the last one's noise.</p>
 <h4 id="publish-spots-to-wsprnet">Publish spots to wsprnet<a class="headerlink" href="#publish-spots-to-wsprnet" title="Permanent link">&para;</a></h4>
-<p>Off by default. When on, the stations you hear are uploaded to <strong>wsprnet.org</strong>, where they join the public database. This is how WSPR is useful to anyone other than you: your receiver becomes one of the reporting stations that lets other operators see where <em>their</em> signals went.</p>
-<p>It needs WiFi and your callsign and grid.</p>
+<p>On by default. The stations you hear are uploaded to <strong>wsprnet.org</strong>, where they join the public database. This is how WSPR is useful to anyone other than you: your receiver becomes one of the reporting stations that lets other operators see where <em>their</em> signals went.</p>
+<p>It needs WiFi and your callsign and grid. Without them nothing is sent and the status line reads <code>no call/grid</code>. A callsign is only uploaded once it has been heard more than once, so a single stray decode is never published.</p>
+<p>Untick it if you would rather not publish. That choice is stored, and it stays off through upgrades.</p>
 <hr />
 <h3 id="4-transmitting">4. Transmitting<a class="headerlink" href="#4-transmitting" title="Permanent link">&para;</a></h3>
 <p>!!! danger "The 60 m dial was wrong, and it transmitted out of band — fixed in v1.20.3"</p>

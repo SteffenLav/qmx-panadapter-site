@@ -717,6 +717,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote Access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../ft8-rx/" class="md-nav__link">
         
   
@@ -2122,7 +2150,7 @@ moved the other two.</p>
 <li><strong>▲ / ▼ Nudge</strong> — move the target to the row above or below, without closing the modal and redoing the selection gesture</li>
 <li><strong>Cancel</strong> — abort</li>
 </ul>
-<p><strong>Transmit is intelligent (v1.3.0)</strong> — it builds the correct <em>next</em> message from what that station last sent, exactly like a WSJT-X double-click: their CQ -&gt; your grid (or your report, with Skip TX1 on), their grid -&gt; your report, their report -&gt; <code>R</code>+your report, their <code>R</code>-report -&gt; <code>RR73</code>, their <code>RR73</code>/<code>73</code> -&gt; <code>73</code>. You can run a whole QSO one Transmit tap at a time — and sending the closing <code>RR73</code>/<code>73</code> <strong>logs the QSO to ADIF</strong> just like an automatic contact. Auto Pounce is offered on any first reply; once you're mid-exchange with a station, its rows offer Transmit only.</p>
+<p><strong>Transmit is intelligent (v1.3.0)</strong> — it builds the correct <em>next</em> message from what that station last sent, exactly like a WSJT-X double-click: their CQ -&gt; your grid (or your report, with Skip TX1 on), their grid -&gt; your report, their report -&gt; <code>R</code>+your report, their <code>R</code>-report -&gt; <code>RR73</code>, their <code>RR73</code>/<code>73</code> -&gt; <code>73</code>. You can run a whole QSO one Transmit tap at a time — and sending the closing <code>RR73</code>/<code>73</code> <strong>logs the QSO to ADIF</strong> just like an automatic contact. Auto Pounce is offered on every message except the closing <code>RR73</code>/<code>73</code> — so you can take over a half-finished exchange and hand the rest to the sequencer, not only start one from scratch. On a closing row there is nothing left to sequence, so it offers Transmit only (and sending it still logs the QSO).</p>
 <p><strong>A quick tap is enough</strong> — you do not need to hold a row before releasing. Hold-and-drag still works for selecting across rows in a busy list.</p>
 <p>The reply follows <strong>correct FT8/FT4 parity</strong> — if you're replying to an even slot, you transmit on the odd slot, and vice versa. For FT4 the countdown timer correctly counts down in 7.5-second slot increments, not 15-second FT8 ones.</p>
 <p><strong>Skip TX1 (faster pounce).</strong> With <strong>Skip TX1</strong> enabled in the Options modal, pouncing a station opens with your signal report straight away instead of the grid exchange — saving one round trip. If the station has already dropped out of the decode list, it falls back to the normal grid exchange automatically.</p>

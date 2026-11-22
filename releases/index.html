@@ -710,6 +710,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../guide/remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote Access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../guide/ft8-rx/" class="md-nav__link">
         
   
@@ -1434,6 +1462,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Latest Release">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v202-2026-11-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v2.0.2 - 2026-11-18
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2554,6 +2599,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Latest Release">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v202-2026-11-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v2.0.2 - 2026-11-18
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3653,7 +3715,28 @@
 <h1 id="version-history">Version History<a class="headerlink" href="#version-history" title="Permanent link">&para;</a></h1>
 <p>All releases are available on <a href="https://github.com/SteffenLav/qmx-panadapter/releases">GitHub Releases</a>.</p>
 <h2 id="latest-release">Latest Release<a class="headerlink" href="#latest-release" title="Permanent link">&para;</a></h2>
-<p><strong>v2.0.2</strong> - 2026-11-18</p>
+<p><strong>v2.1.0</strong> - 2026-11-22</p>
+<p><strong>FT8 decodes about 20% more stations per cycle, the spectrum no longer breaks up on a busy band, and live spots work again.</strong></p>
+<ul>
+<li><strong>FT8 decodes about 20% more stations per cycle.</strong> Measured on the air over 1213 cycles: 11.3 decodes a cycle before, 13.6 now. A second decode pass works through the signals the first pass could not resolve. These extra decodes arrive a few seconds after the rest - they are shown and spotted, but they never answer a call and never key the radio. See <a href="../guide/ft8-rx/">FT8 Receive</a>.</li>
+<li><strong>The decode count on the FT8 page keeps up.</strong> It used to sit on <strong>RX: capturing...</strong> for whole cycles while stations were still appearing in the list. It now shows the count for the cycle, and steps up again when the second pass finishes.</li>
+<li><strong>The spectrum and waterfall no longer break up on a busy band.</strong> On a band with signals the spectrum was redrawn in full on almost every update; it is now redrawn only where it changed.</li>
+<li><strong>Live spots work again.</strong> No RBN spot had been collected since 6 November. CW and RTTY spots are collected separately from FT8 ones, so one no longer crowds out the other. FT8 spots from RBN are no longer shown - 55 of every 80 sat inside one 3 kHz slice of the band. The spot lane draws at most 30 at a time, so a busy band no longer slows it down.</li>
+<li><strong>The spectrum keeps up while you drag it.</strong> The RIT marker, the spot lane and the RTTY lines now move with the drag instead of catching up at the end.</li>
+<li><strong>WSPR publishes to wsprnet.org by default.</strong> If you have already chosen a setting, your choice is kept.</li>
+<li><strong>Auto Pounce is offered at the R-report step</strong>, not only at the opening call.</li>
+<li><strong>A refused transmit says why in the browser.</strong> With <strong>Refuse TX from off-network</strong> on, the web page used to go quiet with no message. Any refusal now appears as a red notice you can tap away. The setting is still off by default. See <a href="../guide/remote-access/#the-tx-interlock">Remote Access</a>.</li>
+<li><strong>New manual chapter: <a href="../guide/remote-access/">Remote Access</a>.</strong> Worked examples for Tailscale and WireGuard, what the TX interlock does and does not stop, and why the stop commands are never refused.</li>
+<li>Fixed: a crash in the status bar task. It could restart the Tab5 shortly after an FT8 decode.</li>
+<li>Fixed: the <strong>Server mode</strong> tick box in the drawer stayed ticked after the Tab5 woke up, when server mode had already ended.</li>
+</ul>
+<p><strong>Known, not fixed</strong></p>
+<ul>
+<li>The receive-audio health check was not re-run on this build. It last passed on a build six commits back, and none of the six touches the audio path.</li>
+<li>The decode improvement was measured on 20 m. The gain per cycle ranged from about 19% to 28% depending on the band.</li>
+</ul>
+<p><strong>What can key the radio</strong> - no new entry in the <a href="https://github.com/SteffenLav/qmx-panadapter/blob/main/docs/unattended-tx-inventory.md">unattended-TX inventory</a>. The extra FT8 decodes never arm a transmission.</p>
+<h3 id="v202-2026-11-18">v2.0.2 - 2026-11-18<a class="headerlink" href="#v202-2026-11-18" title="Permanent link">&para;</a></h3>
 <p><strong>RTTY contacts go into the log, the log window no longer blocks the screen, and the web radio has a new MP3 decoder.</strong></p>
 <ul>
 <li><strong>Log RTTY contacts</strong>, on the Tab5 and in the browser. <strong>73</strong> (or <strong>TU</strong> in contest mode) and <strong>Log</strong> open <strong>Log this QSO?</strong> with the callsign, reports and exchange filled in from the decoded text. Nothing is logged until you press <strong>Log</strong>. To correct a field, tap the word in the text. <strong>Contest mode</strong> sends <code>CQ TEST</code>, <code>599</code> and a serial number, and marks dupes. See <a href="../guide/rtty/#logging">RTTY</a>.</li>
@@ -4894,7 +4977,7 @@ install already uses the flasher.
 <ul>
 <li><strong>Source code:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter">GitHub Repository</a></li>
 <li><strong>Releases:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter/releases">GitHub Releases</a></li>
-<li><strong>User Guide:</strong> <a href="../QMX-Panadapter-UserGuide-v2.0.2.pdf">PDF</a> or <a href="../quick-start/">Web</a></li>
+<li><strong>User Guide:</strong> <a href="../QMX-Panadapter-UserGuide-v2.1.0.pdf">PDF</a> or <a href="../quick-start/">Web</a></li>
 <li><strong>Build Guide:</strong> <a href="../build/build/">Build from Source</a></li>
 <li><strong>Technical Details:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter/blob/main/CLAUDE.md">CLAUDE.md</a></li>
 </ul>

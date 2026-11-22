@@ -11,7 +11,7 @@
         <link rel="canonical" href="https://tab5.lav.dk/guide/ft8-rx/">
       
       
-        <link rel="prev" href="../web-dsp/">
+        <link rel="prev" href="../remote-access/">
       
       
         <link rel="next" href="../ft8-tx/">
@@ -697,6 +697,34 @@
     
   
     Web DSP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote Access
   
 
     
@@ -1887,6 +1915,20 @@ because the radio knows which country you are in but not which state.</p>
 <h3 id="4-decoding-performance">4. Decoding Performance<a class="headerlink" href="#4-decoding-performance" title="Permanent link">&para;</a></h3>
 <p>On a reasonably busy band, expect roughly <strong>15–20 distinct messages per slot</strong> in
 either mode. That is messages, not contacts — one QSO produces several.</p>
+<p><strong>A second decode pass (v2.1.0).</strong> When the first pass has finished, a second one
+works through the strongest signals it could not resolve, within a six-second
+budget. Measured on the air over 1213 cycles on 20 m, it adds <strong>about 20%</strong> more
+messages per cycle — 11.3 a cycle before, 13.6 after.</p>
+<p>Two things to expect from it:</p>
+<ul>
+<li>Its decodes <strong>appear a few seconds later</strong> than the rest, so the list grows
+  again after it first settles, and the <strong>RX:</strong> count steps up a second time.</li>
+<li>They are <strong>shown and spotted, but never acted on</strong>. A message that arrives
+  this way does not answer a call, does not advance a QSO and never keys the
+  radio — by then the reply window for that cycle has passed.</li>
+</ul>
+<p>Nothing to switch on. On a quiet band it finds little and costs nothing you can
+see.</p>
 <p>Decoding uses <strong>both processor cores</strong>: the decode task works one half of the
 candidate list on core 1 while a helper takes the other half on core 0, and both
 run against a waterfall that was built during the capture rather than after it.
