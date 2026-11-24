@@ -855,6 +855,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#a-router-that-translates-addresses-passes-the-interlock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A router that translates addresses passes the interlock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#stops-are-never-refused" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1690,6 +1701,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#a-router-that-translates-addresses-passes-the-interlock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A router that translates addresses passes the interlock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#stops-are-never-refused" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1856,10 +1878,34 @@ you want it.</p>
 <td>Does <strong>not</strong> stop</td>
 <td>A guest on your WiFi, or anyone holding the WiFi key</td>
 </tr>
+<tr>
+<td>Does <strong>not</strong> stop</td>
+<td>A caller on another of your own networks, if the router between them translates addresses</td>
+</tr>
 </tbody>
 </table>
 <p>It is a second lock, not a login. "On my LAN" is a weak identity. The tunnel is
 the first lock and the important one.</p>
+<h3 id="a-router-that-translates-addresses-passes-the-interlock">A router that translates addresses passes the interlock<a class="headerlink" href="#a-router-that-translates-addresses-passes-the-interlock" title="Permanent link">&para;</a></h3>
+<p>The check reads the address off the connection, which is the only address a
+caller cannot choose. That address is the last thing that spoke to the Tab5. If
+a router sits between two of your networks and translates addresses as it
+passes traffic — NAT, masquerading, "DMZ" on many home routers — then the
+address the Tab5 reads is the <strong>router's</strong>, not the computer behind it. The
+router is on the Tab5's own network, so the request is allowed.</p>
+<p>That is the interlock working as built, not a fault. No check of this kind can
+see past a translating router; the address of the original caller is gone before
+the request arrives.</p>
+<p><strong>How to tell.</strong> Transmit once with the interlock on and look at the Tab5's log
+(Settings → Diagnostics, or <code>/api/log</code>). Every transmit decision is recorded,
+including the ones it allows:</p>
+<div class="highlight"><pre><span></span><code>W (73118) tx_subnet: CQ run ALLOWED by the TX interlock: peer 192.168.1.167 is
+on-subnet (ours 192.168.1.210 mask 255.255.255.0)
+</code></pre></div>
+<p>If the <code>peer</code> address is your router rather than the computer you are sitting
+at, the traffic is being translated. Put the Tab5 and the computer on the same
+network, or route between the two networks without translating, and the
+interlock will then see the real caller.</p>
 <h3 id="stops-are-never-refused">Stops are never refused<a class="headerlink" href="#stops-are-never-refused" title="Permanent link">&para;</a></h3>
 <p><code>Cancel</code>, <code>Pause</code>, <code>Skip</code>, stop tuning, stop RTTY and power off <strong>always work</strong>,
 whatever the interlock is set to and wherever you are connecting from.</p>
