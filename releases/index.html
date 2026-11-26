@@ -1467,6 +1467,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#v211-2026-11-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v2.1.1 - 2026-11-24
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#v210-2026-11-22" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2614,6 +2625,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#v211-2026-11-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v2.1.1 - 2026-11-24
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#v210-2026-11-22" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3737,7 +3759,30 @@
 <h1 id="version-history">Version History<a class="headerlink" href="#version-history" title="Permanent link">&para;</a></h1>
 <p>All releases are available on <a href="https://github.com/SteffenLav/qmx-panadapter/releases">GitHub Releases</a>.</p>
 <h2 id="latest-release">Latest Release<a class="headerlink" href="#latest-release" title="Permanent link">&para;</a></h2>
-<p><strong>v2.1.1</strong> - 2026-11-24</p>
+<p><strong>v2.1.2</strong> - 2026-11-26</p>
+<p><strong>WSPR receives again, and "Who has heard me" keeps the whole day.</strong></p>
+<ul>
+<li><strong>WSPR works again</strong> <em>(Bryan N0LUF)</em>. In v2.1.1 the WSPR page said "waiting for memory", then "out of memory", and heard nothing. The resizable spectrum held memory that WSPR needs. It now takes that memory only while you drag the split.</li>
+<li><strong>"Who has heard me" keeps 24 hours</strong> <em>(Randy N4OPI)</em>. PSK Reporter answers each query with only about the last hour, so the list emptied an hour after you stopped transmitting. The Tab5 now adds each answer to what it holds. After a restart the panel says from what time its list is complete.</li>
+<li><strong>"Who has heard me" says why when no query ran</strong>, instead of "nobody heard you".</li>
+<li><strong>Leaving WSPR puts back the radio's Max. PA voltage</strong> <em>(Randy N4OPI)</em>. Before, the QMX stayed at the voltage WSPR set for its declared power.</li>
+<li><strong>No TX, and no "may still be transmitting" warning, when the radio is not connected</strong> <em>(Randy N4OPI)</em>. WSPR, FT8 and RTTY skip the slot.</li>
+<li><strong>An FT8, FT4 or JS8 QSO is not logged without a received report.</strong> If the report comes a slot late, the QSO is logged with it. If none comes within two of the other station's periods, the QSO is not logged.</li>
+<li><strong>WSPR band hop: stay on each band for 1 to 30 cycles</strong>, set with - / + in the band hop picker and on the web page. The picker has larger text and the bands in three columns.</li>
+<li><strong>The TX CQ period is kept across a restart</strong> and can be set on the web page.</li>
+<li><strong>Web page: changing the WSPR dial retunes the radio only while WSPR runs.</strong></li>
+<li><strong>ADIF log view: the list no longer goes blank after a single delete.</strong></li>
+<li><strong>FT8 Simulation Mode: a TX armed in simulation never keys the radio after you switch simulation off.</strong></li>
+<li><strong>The Tab5 retries WiFi by itself</strong> when the WiFi chip stays silent after start-up, instead of waiting for a restart.</li>
+<li><strong>One cause of a restart when the radio is unplugged or power-cycled during a USB reconnect is fixed.</strong></li>
+</ul>
+<p><strong>Known, not fixed</strong></p>
+<ul>
+<li>Not seen on a Tab5 for this build: a late report completing a held QSO, the Max. PA voltage restore, the skip with no radio connected, and the WiFi retry.</li>
+</ul>
+<p><strong>What can key the radio</strong> - the <a href="https://github.com/SteffenLav/qmx-panadapter/blob/main/docs/unattended-tx-inventory.md">unattended-TX inventory</a> now lists the CW page's message send (<code>send_cw_text</code>), which was missing. It is a press or a browser request. Nothing new can key the radio.</p>
+<p>Commits: <code>v2.1.1..v2.1.2</code>.</p>
+<h3 id="v211-2026-11-24">v2.1.1 - 2026-11-24<a class="headerlink" href="#v211-2026-11-24" title="Permanent link">&para;</a></h3>
 <p><strong>A pounce that lost its station to someone else comes back, Tap to Auto-work, and a resizable spectrum.</strong></p>
 <ul>
 <li><strong>A station dropped as busy is not forgotten.</strong> If it answers you within 5 minutes, the QSO resumes. If it signs off with the other station or calls CQ inside those 5 minutes, the Tab5 calls it again, once. Up to four such stations are remembered. See <a href="../guide/ft8-tx/">FT8 Transmit</a>.</li>
@@ -5022,7 +5067,7 @@ install already uses the flasher.
 <ul>
 <li><strong>Source code:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter">GitHub Repository</a></li>
 <li><strong>Releases:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter/releases">GitHub Releases</a></li>
-<li><strong>User Guide:</strong> <a href="../QMX-Panadapter-UserGuide-v2.1.1.pdf">PDF</a> or <a href="../quick-start/">Web</a></li>
+<li><strong>User Guide:</strong> <a href="../QMX-Panadapter-UserGuide-v2.1.2.pdf">PDF</a> or <a href="../quick-start/">Web</a></li>
 <li><strong>Build Guide:</strong> <a href="../build/build/">Build from Source</a></li>
 <li><strong>Technical Details:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter/blob/main/CLAUDE.md">CLAUDE.md</a></li>
 </ul>
