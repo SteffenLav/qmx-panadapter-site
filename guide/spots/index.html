@@ -1121,6 +1121,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../usb-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB Hub, Mouse & Keyboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../settings/" class="md-nav__link">
         
   
@@ -1741,9 +1769,9 @@ is a new band-slot.</p>
 <p><strong>Spots fade as they age.</strong> A spot is a claim about <em>now</em>, and an old one pointing
 at an empty frequency is worse than no spot at all:</p>
 <ul>
-<li>Under 5 minutes old — full brightness</li>
-<li>Around 15 minutes — about half faded</li>
-<li>30 minutes — gone</li>
+<li>Under 2 minutes old — full brightness</li>
+<li>Around 5 minutes — about half faded</li>
+<li>10 minutes — gone</li>
 </ul>
 <p>The callsign and its line always fade together.</p>
 <p><strong>Off-screen counts.</strong> When there are spots on your band that fall outside the
@@ -1796,13 +1824,15 @@ tuned.</p>
 </table>
 <p>Bandwidth is deliberately <strong>not</strong> forced. The QMX keeps a filter per mode and
 loads it when the mode changes, so the right width follows by itself.</p>
-<p>!!! note "The CW page shows CW spots only (v1.25.0)"
-    On the <a href="../cw/">CW page</a>, the lane (and its off-screen counts) only ever
-    shows <strong>CW</strong>-mode spots — never DiGi or SSB. The Digi sub-band is still
-    somewhere you can tune and operate CW (see <a href="../cw/#band-discipline">Band discipline</a>),
-    but an FT8/FT4 activity spot there would just switch the radio's mode out
-    from under you the moment you tapped it, which the CW page has no business
-    offering.</p>
+<div class="admonition note">
+<p class="admonition-title">The CW page shows CW spots only (v1.25.0)</p>
+<p>On the <a href="../cw/">CW page</a>, the lane (and its off-screen counts) only ever
+shows <strong>CW</strong>-mode spots — never DiGi or SSB. The Digi sub-band is still
+somewhere you can tune and operate CW (see <a href="../cw/#band-discipline">Band discipline</a>),
+but an FT8/FT4 activity spot there would just switch the radio's mode out
+from under you the moment you tapped it, which the CW page has no business
+offering.</p>
+</div>
 <p><strong>Tap an off-screen count</strong> (<code>&lt; spots (3)</code> / <code>spots (5) &gt;</code>) and you jump to the nearest spot on
 that side, which brings it into view. Those counts have a deliberately large
 touch area — the visible text is small, but the target around it is not.</p>
@@ -1888,8 +1918,8 @@ affect anyone who has not asked for it.</p>
 <li><strong>Duplicates are merged.</strong> The same CQ is typically reported by ten or more
   skimmers; you see one entry per station, at the best reported signal.</li>
 <li><strong>RBN spots</strong> are held for up to <strong>10 minutes</strong> after any skimmer last heard
-  them — shorter than the 30 minutes above, because an active caller is
-  re-spotted every couple of minutes and silence means they have stopped.</li>
+  them, the same as every other spot. An active caller is re-spotted every
+  couple of minutes, so silence means they have stopped.</li>
 <li>It is the <strong>CW/RTTY</strong> skimmer feed. RBN runs a separate FT8/FT4 feed that the
   panadapter deliberately does not subscribe to — you are already decoding those
   yourself, far better, from the antenna.</li>
@@ -1924,15 +1954,17 @@ the settings drawer, or from the web UI. Like RBN it is <strong>off by default</
 <li>Spots are held for up to <strong>15 minutes</strong> — longer than RBN, because a human
   spot describes something slower-moving than a skimmer's automatic report.</li>
 </ul>
-<p>!!! note "RBN and the DX cluster now share one periodic fetch (v1.25.0)"
-    Both used to be their own persistent, always-open connection. They are now
-    a single band-filtered query to spothole.app every <strong>60 seconds</strong>, backing
-    off to as long as 900 seconds if the server is unreachable — the same
-    pattern SOTA below has always used, and gentler on the one part of this
-    board (the WiFi/SDIO link) that has historically been the most delicate.
-    One side effect: <strong>spothole's feed carries no signal-strength figure</strong>, so
-    the SNR column for an RBN or cluster spot reads <strong>0</strong> rather than the dB
-    value a direct skimmer/cluster connection used to report.</p>
+<div class="admonition note">
+<p class="admonition-title">RBN and the DX cluster now share one periodic fetch (v1.25.0)</p>
+<p>Both used to be their own persistent, always-open connection. They are now
+a single band-filtered query to spothole.app every <strong>60 seconds</strong>, backing
+off to as long as 900 seconds if the server is unreachable — the same
+pattern SOTA below has always used, and gentler on the one part of this
+board (the WiFi/SDIO link) that has historically been the most delicate.
+One side effect: <strong>spothole's feed carries no signal-strength figure</strong>, so
+the SNR column for an RBN or cluster spot reads <strong>0</strong> rather than the dB
+value a direct skimmer/cluster connection used to report.</p>
+</div>
 <hr />
 <h3 id="6-about-sota-summit-activations">6. About SOTA — summit activations<a class="headerlink" href="#6-about-sota-summit-activations" title="Permanent link">&para;</a></h3>
 <p>SOTA spots come from <strong><a href="https://spothole.app">spothole.app</a></strong>, an aggregator run by

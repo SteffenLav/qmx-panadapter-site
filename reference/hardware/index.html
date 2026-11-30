@@ -992,6 +992,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../guide/usb-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB Hub, Mouse & Keyboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../guide/settings/" class="md-nav__link">
         
   
@@ -1895,7 +1923,7 @@
 <li><strong>Battery</strong>: 2500 mAh Li-poly (~4 hours panadapter, ~6 hours idle)</li>
 <li><strong>RTC</strong>: Epson RX8130CE + 70 mF supercap (30–40 h time retention)</li>
 <li><strong>Optional Keyboard</strong>: M5Stack SKU A164 (STM32F030, I2C slave @ 0x6D)</li>
-<li><strong>Optional USB mouse</strong> (v1.3.0): plug into the USB-A port — a cursor appears and clicks drive every control. <em>The mouse and the QMX cannot share the port: a USB hub doesn't help, because the ESP32-P4's USB host lacks the Transaction Translator a high-speed hub needs for full/low-speed devices. Use the mouse for setup, log review and manual reading with the radio unplugged.</em></li>
+<li><strong>Optional USB mouse and keyboard</strong>: on the USB-A port. With a <strong>USB hub</strong> on that port they work beside the QMX: the root port runs at full speed, so the hub needs no Transaction Translator. Behind a hub each device must be full-speed; a low-speed device works only plugged straight into the port. See <a href="../../guide/usb-hub/">USB Mouse, Keyboard and QMX on One Port</a>.</li>
 </ul>
 <h2 id="qrp-labs-qmx-qmx">QRP Labs QMX / QMX+<a class="headerlink" href="#qrp-labs-qmx-qmx" title="Permanent link">&para;</a></h2>
 <h3 id="usb-audio-uac">USB Audio (UAC)<a class="headerlink" href="#usb-audio-uac" title="Permanent link">&para;</a></h3>

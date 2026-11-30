@@ -990,6 +990,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../guide/usb-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB Hub, Mouse & Keyboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../guide/settings/" class="md-nav__link">
         
   
@@ -1465,6 +1493,17 @@
   
     <nav class="md-nav" aria-label="Latest Release">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v212-2026-11-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v2.1.2 - 2026-11-26
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#v211-2026-11-24" class="md-nav__link">
@@ -2625,6 +2664,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#v212-2026-11-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v2.1.2 - 2026-11-26
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#v211-2026-11-24" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3759,7 +3809,32 @@
 <h1 id="version-history">Version History<a class="headerlink" href="#version-history" title="Permanent link">&para;</a></h1>
 <p>All releases are available on <a href="https://github.com/SteffenLav/qmx-panadapter/releases">GitHub Releases</a>.</p>
 <h2 id="latest-release">Latest Release<a class="headerlink" href="#latest-release" title="Permanent link">&para;</a></h2>
-<p><strong>v2.1.2</strong> - 2026-11-26</p>
+<p><strong>v2.2.0</strong> - 2026-11-30</p>
+<p><strong>A USB mouse and keyboard beside the QMX, FT8/FT4 band hopping, and Radio menus that never press Enter blind.</strong></p>
+<ul>
+<li><strong>USB hub: the QMX, a USB mouse and a USB keyboard on one port.</strong> Put any USB hub on the Tab5's USB-A port, powered or not. A USB receiver never sleeps and needs no pairing, so Bluetooth can stay off. The mouse wheel tunes and scrolls, right-drag pans the spectrum, and the keyboard types in every field. Use wireless devices with a USB receiver: behind a hub a low-speed device, such as many cheap wired mice, is not detected. The idea came from Steve N9SZ's KX3 build. New chapter: <a href="../guide/usb-hub/">USB Hub, Mouse &amp; Keyboard</a>.</li>
+<li><strong>FT8/FT4 band hopping</strong> <em>(Mark N8MH)</em>. Tick two or more bands and the Tab5 moves between them on a UTC schedule, 1 to 30 minutes on each band. CQ, auto-answer and auto-work go with it, so it transmits on every ticked band. A QSO finishes before a hop. Stations heard on the previous band stay in the list under a separator. See <a href="../guide/ft8-tx/#band-hopping-ft8-and-ft4-v220">Band hopping</a>.</li>
+<li><strong>Radio menus never press Enter on a menu they cannot see</strong> <em>(Randy N4OPI)</em>. An earlier session could leave the radio in its menus, and the next open then pressed Enter on whatever was selected. Closing now backs out one level at a time, from any depth. If the radio still stays in its menus, the IQ banner says so instead of pointing at the IQ Mode setting.</li>
+<li><strong>WSPR no longer runs out of memory with a tall waterfall split</strong> <em>(Bryan N0LUF)</em>. The spectrum gives its memory to WSPR while the WSPR page is open.</li>
+<li><strong>Tap the battery for Power off or Restart.</strong> Power off puts the radio back to receive first. Use it instead of the button on the case.</li>
+<li><strong>CQ presets follow a callsign or grid change</strong>, also a grid from the GPS, and the Call CQ button shows the new text at once.</li>
+<li><strong>Link-up waits for each answer from the radio</strong>, and a slow I/Q answer is checked again before the banner goes up <em>(Randy N4OPI)</em>.</li>
+<li><strong>Spots: one 10-minute age everywhere.</strong> A spot not heard for 10 minutes goes, on the Tab5 and in the browser. A full spot store drops its oldest spot instead of refusing new ones.</li>
+<li><strong>Downloading the diagnostic log no longer spoils the copies on flash and on the SD card.</strong></li>
+<li><strong>The remote relay's Power-cycle QMX reports a failure when the radio never went off</strong>, for example with no relay wired. Before, it reported success.</li>
+<li><strong>The one-time "spectrum can hold still" window is gone.</strong> New users no longer see it. The display itself is unchanged.</li>
+<li><strong>The website shows its notes and warnings as boxes.</strong> 100 of them on 21 pages were printed as raw text.</li>
+</ul>
+<p><strong>Known, not fixed</strong></p>
+<ul>
+<li>FT8/FT4 band hopping is tested into a dummy load on two bands. A complete QSO on the air while hopping has not been seen yet.</li>
+<li>After the USB hub is unplugged and plugged in again, the QMX needs a power cycle, the same as after a Tab5 restart.</li>
+<li>Pulling a USB receiver out of the hub while the QMX runs dropped the QMX control link once in three tries. It came back by itself within about 6 seconds; audio was not affected.</li>
+<li>The relay's success case is not tested with a relay wired to a QMX.</li>
+</ul>
+<p><strong>What can key the radio</strong> - no new arming site. Band hopping moves the CQ, auto-answer and auto-work sites to every ticked band; the <a href="https://github.com/SteffenLav/qmx-panadapter/blob/main/docs/unattended-tx-inventory.md">unattended-TX inventory</a> says so.</p>
+<p>Commits: <code>v2.1.2..v2.2.0</code>.</p>
+<h3 id="v212-2026-11-26">v2.1.2 - 2026-11-26<a class="headerlink" href="#v212-2026-11-26" title="Permanent link">&para;</a></h3>
 <p><strong>WSPR receives again, and "Who has heard me" keeps the whole day.</strong></p>
 <ul>
 <li><strong>WSPR works again</strong> <em>(Bryan N0LUF)</em>. In v2.1.1 the WSPR page said "waiting for memory", then "out of memory", and heard nothing. The resizable spectrum held memory that WSPR needs. It now takes that memory only while you drag the split.</li>
@@ -4323,12 +4398,13 @@
 <li><strong>WSPR keeps to its minutes.</strong> <em>(John W5JSS)</em> A 20-minute schedule could walk off the minutes it started on after a few hours. The schedule is now anchored to the clock, so "2 transmits in every 20 minutes" means the same minutes every time, and a missed cycle or a restart no longer shifts it.</li>
 <li><strong>Resource Management is easier to read</strong> — Binaural CW sits with RX Audio, the network feeds are grouped together, and controls that cannot do anything yet are greyed out properly instead of looking live.</li>
 </ul>
-<p>!!! warning "Switch the QMX on <em>after</em> the Tab5 has settled"</p>
-<div class="highlight"><pre><span></span><code>Wait until the spectrum is running and WiFi shows a network, then power the radio.
+<div class="admonition warning">
+<p class="admonition-title">Switch the QMX on <em>after</em> the Tab5 has settled</p>
+<p>Wait until the spectrum is running and WiFi shows a network, then power the radio.
 Switching it on while the Tab5 is still starting up leaves the Tab5 short of memory
 for the rest of the session — most visibly, the web interface may stop responding.
-This is a firmware limitation and it is being worked on.
-</code></pre></div>
+This is a firmware limitation and it is being worked on.</p>
+</div>
 <p><strong>Audio remains a beta.</strong> It is there to be tried and reported on. Binaural CW works best at <strong>300 Hz bandwidth and up</strong>; below 200 Hz there is little separation to be had.</p>
 <p><strong>v1.16.0</strong> — 2026-09-21</p>
 <p><strong>Audio on the Tab5, as a beta — and a Pause button during a QSO.</strong></p>
@@ -4353,34 +4429,33 @@ This is a firmware limitation and it is being worked on.
 <li><strong>Spur removal stays on the panadapter.</strong> It works by shifting your dial 25 Hz and putting it back, and if you changed page or band mid-measurement it could put the <em>old</em> frequency back. It now runs only where it is useful, and never writes a frequency it has not re-checked.</li>
 <li><strong>The recovery flasher no longer erases before it checks.</strong> If you ever need <code>flash-recovery</code>, it now confirms every file is present before touching the chip. It previously erased first and could then fail, taking your settings and LoTW certificate with it.</li>
 </ul>
-<p>!!! info "Over the air, from v1.15.0"</p>
-<div class="highlight"><pre><span></span><code>If you are on **v1.15.0**, this updates normally over WiFi. If you are still
-on **v1.14.x or earlier**, you need the one-time USB-C flasher first — see
+<div class="admonition info">
+<p class="admonition-title">Over the air, from v1.15.0</p>
+<p>If you are on <strong>v1.15.0</strong>, this updates normally over WiFi. If you are still
+on <strong>v1.14.x or earlier</strong>, you need the one-time USB-C flasher first — see
 the v1.15.0 notes below. Pressing update on an older build will fail
 harmlessly; on v1.14.0–v1.14.3 the message will not be helpful, because
-those builds predate the size check.
-</code></pre></div>
+those builds predate the size check.</p>
+</div>
 <p><strong>v1.15.0</strong> — 2026-09-18</p>
-<p>!!! warning "This release needs a USB-C cable, once"</p>
-<div class="highlight"><pre><span></span><code>**v1.15.0 rewrites the partition table**, and an over-the-air update cannot
+<div class="admonition warning">
+<p class="admonition-title">This release needs a USB-C cable, once</p>
+<p><strong>v1.15.0 rewrites the partition table</strong>, and an over-the-air update cannot
 do that — it can only ever write the app, never the map of the flash. That
 limit is deliberate: it is what stops a failed download taking the layout
-with it.
-
-So v1.15.0 arrives as a **flasher download**, over the same USB-C data cable
+with it.</p>
+<p>So v1.15.0 arrives as a <strong>flasher download</strong>, over the same USB-C data cable
 and the same script you used to install the firmware the first time. It is
 the only release that needs it, and everything after it is over the air again
-— with more than twice the room.
-
-**There is no over-the-air image attached to this release, on purpose.** If
+— with more than twice the room.</p>
+<p><strong>There is no over-the-air image attached to this release, on purpose.</strong> If
 you tap the update notice it will say the download could not be reached. That
-is the release refusing to be installed the wrong way, not a fault.
-
-**Your settings, memory channels, QSO log and LoTW certificate are kept.**
-Press **Enter** at the flash-type prompt — never **E**, which erases the whole
-chip including your LoTW private key. **New users are unaffected**: a first
-install already uses the flasher.
-</code></pre></div>
+is the release refusing to be installed the wrong way, not a fault.</p>
+<p><strong>Your settings, memory channels, QSO log and LoTW certificate are kept.</strong>
+Press <strong>Enter</strong> at the flash-type prompt — never <strong>E</strong>, which erases the whole
+chip including your LoTW private key. <strong>New users are unaffected</strong>: a first
+install already uses the flasher.</p>
+</div>
 <p><strong>The band-plan slider is a window you drag, the settings backup was missing thirty-one settings, and WSPR will not beacon in split.</strong></p>
 <ul>
 <li><strong>What the cable buys.</strong> The firmware had <strong>47 KB</strong> left in its 4 MB slot — about one feature from refusing to build. Dropping a third, never-used copy of the firmware leaves two slots of 6.81 MB with <strong>2.87 MB free</strong>. Over-the-air updates work exactly as before afterwards, alternating between the two.</li>
@@ -5067,7 +5142,7 @@ install already uses the flasher.
 <ul>
 <li><strong>Source code:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter">GitHub Repository</a></li>
 <li><strong>Releases:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter/releases">GitHub Releases</a></li>
-<li><strong>User Guide:</strong> <a href="../QMX-Panadapter-UserGuide-v2.1.2.pdf">PDF</a> or <a href="../quick-start/">Web</a></li>
+<li><strong>User Guide:</strong> <a href="../QMX-Panadapter-UserGuide-v2.2.0.pdf">PDF</a> or <a href="../quick-start/">Web</a></li>
 <li><strong>Build Guide:</strong> <a href="../build/build/">Build from Source</a></li>
 <li><strong>Technical Details:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter/blob/main/CLAUDE.md">CLAUDE.md</a></li>
 </ul>

@@ -14,7 +14,7 @@
         <link rel="prev" href="../wspr/">
       
       
-        <link rel="next" href="../settings/">
+        <link rel="next" href="../usb-hub/">
       
       
         
@@ -1110,6 +1110,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../usb-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB Hub, Mouse & Keyboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../settings/" class="md-nav__link">
         
   
@@ -1661,14 +1689,15 @@ whole thing at once.</p>
 <p>The terminal runs on the QMX's <strong>second</strong> USB serial port, and that port is off by
 default. You only have to do this once — the setting survives a power cycle.</p>
 <p>On the radio: <strong>System config -&gt; GPS &amp; Ser. ports -&gt; USB serial ports -&gt; 2</strong></p>
-<p>!!! note "Why a second port, and not the one already in use"
-    The QMX manual is explicit that leaving a terminal session without choosing
-    <em>Exit terminal</em> leaves the radio refusing CAT commands. On the port the
-    panadapter is already using, that would take the whole display down with it.</p>
-<div class="highlight"><pre><span></span><code>On its own port it cannot. CAT frequency, mode and the S-meter were measured
+<div class="admonition note">
+<p class="admonition-title">Why a second port, and not the one already in use</p>
+<p>The QMX manual is explicit that leaving a terminal session without choosing
+<em>Exit terminal</em> leaves the radio refusing CAT commands. On the port the
+panadapter is already using, that would take the whole display down with it.</p>
+<p>On its own port it cannot. CAT frequency, mode and the S-meter were measured
 running normally for the entire length of a terminal session — the panadapter
-keeps working while you are in the menus.
-</code></pre></div>
+keeps working while you are in the menus.</p>
+</div>
 <p>If the port has not been enabled, the Tab5 tells you so rather than failing
 quietly — and it puts <strong>the whole menu path on screen</strong>, in both the Tab5 panel and
 the browser, laid out to be followed while you are looking at the radio. The person
@@ -1705,6 +1734,15 @@ where you are.</p>
 <p>The Tab5 walks the radio back out through its own <em>Exit terminal</em> item — it reads
 the screen to find it, so it still works however deep in the menus you were. That
 matters: simply dropping the connection is what leaves a QMX ignoring CAT.</p>
+<p>From <strong>v2.2.0</strong> the Tab5 backs out one menu level at a time and waits for the
+radio to finish drawing each screen before it acts. It never presses Enter on a
+menu it has not read. If an earlier session left the radio inside its menus, the
+next <strong>Radio menus</strong> opens by backing out to the main menu, without pressing
+Enter on whatever item was selected. Before v2.2.0 that opening Enter could walk
+the radio into a submenu <em>(Randy N4OPI)</em>.</p>
+<p>If the Tab5 cannot get the radio out of its menus, the IQ banner says <strong>The QMX is
+still in its menus</strong>. Open <strong>Radio menus</strong> and tap <strong>Close</strong> again, or
+power-cycle the QMX.</p>
 <p>Two things happen automatically so you cannot get stuck:</p>
 <ul>
 <li>If you close the browser tab, the session is closed for you.</li>
@@ -1716,14 +1754,18 @@ menus can move the dial on its own — go into Hardware Tests -&gt; Diagnostics 
 the supply voltage, come out, and the radio is on 160 m whatever band you started on
 <em>(Randy N4OPI)</em>. On closing, the Tab5 puts the frequency and mode back if they moved,
 along with re-enabling I/Q mode and re-reading the noise floor.</p>
-<p>!!! note "If you changed band on purpose"
-    That gets put back too — the Tab5 cannot tell a band you chose in Band
-    Configuration from one the menus changed behind your back. Set the band again
-    from the Tab5 afterwards.</p>
-<p>!!! tip "Where you land"
-    A session opens on the <strong>first</strong> menu item, not on <em>Exit terminal</em> — even
-    though <em>Exit terminal</em> is where the previous session left the highlight. That
-    is deliberate: otherwise your first Enter would drop you straight back out.</p>
+<div class="admonition note">
+<p class="admonition-title">If you changed band on purpose</p>
+<p>That gets put back too — the Tab5 cannot tell a band you chose in Band
+Configuration from one the menus changed behind your back. Set the band again
+from the Tab5 afterwards.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Where you land</p>
+<p>A session opens on the <strong>first</strong> menu item, not on <em>Exit terminal</em> — even
+though <em>Exit terminal</em> is where the previous session left the highlight. That
+is deliberate: otherwise your first Enter would drop you straight back out.</p>
+</div>
 <hr />
 <h3 id="4-typing-and-editing-a-value">4. Typing and editing a value<a class="headerlink" href="#4-typing-and-editing-a-value" title="Permanent link">&para;</a></h3>
 <p>A <strong>block cursor</strong> shows where you are typing — in a field like one of the Messages,
@@ -1731,33 +1773,36 @@ that is the difference between editing and guessing. <em>(Randy N4OPI)</em></p>
 <p><strong>BS deletes leftward.</strong> Land on a value, backspace away the digits you don't want,
 and type the new ones — the cursor sits on the rightmost digit to begin with. In the
 browser both your Backspace and Delete keys do this.</p>
-<p>!!! note "There is an on-screen keyboard"
-    Tap the <strong>keyboard button</strong> in the top row and a full QWERTY appears along the
-    bottom. It types straight into whatever field the radio has open — there is no
-    separate text box to fill in first. Tap the keyboard button on the keyboard
-    itself (bottom left) to put it away again.</p>
-<div class="highlight"><pre><span></span><code>Useful on a Tab5 without the snap-on keyboard, which otherwise has no way to
-type a value at all. *(Randy N4OPI, Michael KZ4LY)*
-</code></pre></div>
-<p>!!! tip "Band config tables: E and D change a setting, and the arrows do not move you"
-    In the <strong>band config</strong> table the Enable/Disable entries accept either <strong>◀ ▶</strong>
-    <em>or</em> the letters <strong>E</strong> and <strong>D</strong> — type them straight in from the on-screen
-    keyboard. Because those fields use the arrows to change the <em>value</em>, the arrows
-    will not move you to the next column while you are sitting on one: step onto a
-    numeric column first, then move across.</p>
-<div class="highlight"><pre><span></span><code>That is the radio's own behaviour, not a Tab5 limitation, and it explains
+<div class="admonition note">
+<p class="admonition-title">There is an on-screen keyboard</p>
+<p>Tap the <strong>keyboard button</strong> in the top row and a full QWERTY appears along the
+bottom. It types straight into whatever field the radio has open — there is no
+separate text box to fill in first. Tap the keyboard button on the keyboard
+itself (bottom left) to put it away again.</p>
+<p>Useful on a Tab5 without the snap-on keyboard, which otherwise has no way to
+type a value at all. <em>(Randy N4OPI, Michael KZ4LY)</em></p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Band config tables: E and D change a setting, and the arrows do not move you</p>
+<p>In the <strong>band config</strong> table the Enable/Disable entries accept either <strong>◀ ▶</strong>
+<em>or</em> the letters <strong>E</strong> and <strong>D</strong> — type them straight in from the on-screen
+keyboard. Because those fields use the arrows to change the <em>value</em>, the arrows
+will not move you to the next column while you are sitting on one: step onto a
+numeric column first, then move across.</p>
+<p>That is the radio's own behaviour, not a Tab5 limitation, and it explains
 something that otherwise reads as the arrows being broken in tables.
-*(Stan Dye KC7XE.)*
-</code></pre></div>
-<p>!!! tip "Longer values are backspace-and-retype, not arrow-adjust"
-    Short values — one or two digits — change with <strong>◀ ▶</strong>. Anything longer, and
-    anything inside a table, does not: on those the arrows do nothing at all, and in
-    a table they move between columns, which is the radio's own intended behaviour.</p>
-<div class="highlight"><pre><span></span><code>For those, use **BS** and type the value instead. `Max. PA voltage`, the band
-config columns, `CAT Config -&gt; Timeout`, `System config -&gt; TCXO frequency` and the
-Virtual U3S values all edit this way. *(Randy N4OPI worked this out from PuTTY
-and told us — it is how the radio has always behaved, not a Tab5 limitation.)*
-</code></pre></div>
+<em>(Stan Dye KC7XE.)</em></p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Longer values are backspace-and-retype, not arrow-adjust</p>
+<p>Short values — one or two digits — change with <strong>◀ ▶</strong>. Anything longer, and
+anything inside a table, does not: on those the arrows do nothing at all, and in
+a table they move between columns, which is the radio's own intended behaviour.</p>
+<p>For those, use <strong>BS</strong> and type the value instead. <code>Max. PA voltage</code>, the band
+config columns, <code>CAT Config -&gt; Timeout</code>, <code>System config -&gt; TCXO frequency</code> and the
+Virtual U3S values all edit this way. <em>(Randy N4OPI worked this out from PuTTY
+and told us — it is how the radio has always behaved, not a Tab5 limitation.)</em></p>
+</div>
 <h3 id="4b-cw-keyer-speed">4b. CW keyer speed<a class="headerlink" href="#4b-cw-keyer-speed" title="Permanent link">&para;</a></h3>
 <p><em>Asked for by Ralph Hellmig.</em></p>
 <p>The radio's <strong>CW keyer speed</strong> is now a slider in the drawer, directly above IF

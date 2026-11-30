@@ -1120,6 +1120,34 @@
   
   
     <li class="md-nav__item">
+      <a href="guide/usb-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB Hub, Mouse & Keyboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="guide/settings/" class="md-nav__link">
         
   
@@ -1897,8 +1925,9 @@
 <li><strong>Keyboard &amp; mouse</strong> — the M5Stack Tab5 snap-on keyboard, attachable at any time, which
   drives the radio's menus and carries Ctrl shortcuts you can reassign. A <strong>Bluetooth
   keyboard</strong> types into every field (US layout only). A <strong>Bluetooth mouse</strong> works <em>while
-  the QMX stays plugged in</em>, and its wheel tunes over the spectrum. USB mouse supported
-  with the radio unplugged.</li>
+  the QMX stays plugged in</em>, and its wheel tunes over the spectrum. A USB mouse and
+  keyboard work alongside the QMX through a
+  <a href="guide/usb-hub/">USB hub</a>.</li>
 <li><strong>Settings you decide the shape of</strong> — every setting on the Tab5 and in the browser,
   with a <strong>Basic</strong> and an <strong>Advanced</strong> view whose contents you choose from the web UI.</li>
 <li><strong>Field-ready</strong> — WiFi entirely optional, and a static address if you want a browser
@@ -1918,6 +1947,10 @@ page states it.</p>
 browser: tap a signal, and <strong>Auto</strong> follows its speed, shift and polarity; <strong>CQ</strong>, <strong>Answer</strong>,
 <strong>Exch</strong> and <strong>73</strong> in one press, or type live. <strong>Receive audio no longer breaks up or drifts
 in pitch on a busy band.</strong> See <a href="guide/rtty/">RTTY</a> and <a href="releases/">Releases</a>.</p>
+<p><strong>v2.2.0 puts a USB mouse and keyboard beside the QMX</strong> through any USB hub on the USB-A
+port, so Bluetooth can stay off - see <a href="guide/usb-hub/">USB Hub, Mouse &amp; Keyboard</a>. FT8 and
+FT4 can hop between bands on a schedule, Radio menus never press Enter on a menu they cannot
+see, and a tap on the battery gives Power off and Restart. See <a href="releases/">Releases</a>.</p>
 <p><strong>v2.1.2 makes WSPR receive again</strong> after v2.1.1 ran it out of memory, and "Who has heard me"
 now keeps the whole day of PSK Reporter reports. See <a href="releases/">Releases</a>.</p>
 <p><strong>v2.1.1 brings a busy-dropped FT8 pounce back.</strong> If the station answers within 5 minutes
@@ -1950,16 +1983,17 @@ now passes the band guard</strong>, as every other transmission already did. See
 <p>In v1.25.0: the CW page on the web, contest logging, and the CW page's band-plan fence
 covering the Digi sub-band. In v1.24.2: WSPR decoding no longer dies after a visit to the
 FT8 page. In v1.24.0: the CW page, Web Radio, and two-finger pinch that pans while it zooms.</p>
-<p>!!! warning "Coming from v1.14.x or earlier? One USB-C cable update first"</p>
-<div class="highlight"><pre><span></span><code>**v1.15.0** reclaimed 2.81 MB of unused flash, which meant rewriting the
+<div class="admonition warning">
+<p class="admonition-title">Coming from v1.14.x or earlier? One USB-C cable update first</p>
+<p><strong>v1.15.0</strong> reclaimed 2.81 MB of unused flash, which meant rewriting the
 partition table — something an over-the-air update cannot do. If you are
-still on v1.14.x or earlier you need that one **flasher download**, over
-the same USB-C cable you used the first time. **Everything from v1.15.0
-onwards, including this release, is over the air again** with more than
-twice the room. **Your settings, QSO log and LoTW certificate are kept** —
-press **Enter** at the flash-type prompt, never **E**. New users are
-unaffected, and anyone already on v1.15.0 simply updates from the device.
-</code></pre></div>
+still on v1.14.x or earlier you need that one <strong>flasher download</strong>, over
+the same USB-C cable you used the first time. <strong>Everything from v1.15.0
+onwards, including this release, is over the air again</strong> with more than
+twice the room. <strong>Your settings, QSO log and LoTW certificate are kept</strong> —
+press <strong>Enter</strong> at the flash-type prompt, never <strong>E</strong>. New users are
+unaffected, and anyone already on v1.15.0 simply updates from the device.</p>
+</div>
 <p><strong>With WiFi on, SD card writes no longer stop about 30 seconds after boot.</strong> ⭐ The SD symbol ended up crossed out - a known fault under ⚠ for five releases <em>(Gyula HA3HZ, Randy N4OPI)</em>. The card driver needs a small block of memory the hardware can transfer directly to and from, for every 512-byte block it moves, and it asks part of the way <em>through</em> the transfer. A failed request drops the chip-select with the card mid-block; from there the two are out of step and the Tab5 unmounts the card after five failures. What was consuming that memory is <strong>RX audio</strong> - about 29 KB, of which 24 KB was a buffer sitting in exactly the memory the card driver competes for. Moved to external memory. With the old buffer in place the card failed in 40 seconds with 87 bytes left; it now keeps writing. <strong>Turning RX audio off is no longer the price of a working card.</strong> ⭐ Confirmed in the field on three units <em>(Randy N4OPI)</em>.</p>
 <p><strong>v1.16.8 makes static IP and preferred network genuinely reliable.</strong> ⭐ Randy N4OPI spent several days field-testing one build after another - each round found a real bug hiding under the last one: reset buttons erasing the wrong settings partition, a config import leaving the static address bound to nothing, a settings save re-triggering static-IP logic that hadn't changed, and switching networks from the web UI killing the very HTTP connection that asked for the switch. Confirmed on his bench: switching or setting a static address no longer needs a reboot. Also: <strong>screenshots download as PNG and no longer tear</strong>, <strong>WSPR no longer reports "transmitted" on a burst where the radio was never keyed</strong>, and <strong>FT8's re-send-to-a-partner tracks up to four at once</strong> instead of one. ⚠ The WSPR waterfall still shows nothing during the wait between cycles, unlike WSJT-X <em>(Samuel W7STF)</em> - a real request, not attempted this cycle.</p>
 <p><strong>v1.16.7 solves the idle abort.</strong> v1.16.6 reduced the exposure and said the shortage was unchanged; it was, and the unit aborted twice more. Measured properly: <strong>no leak</strong> (20.5 h trends upward), but the internal pool was emptied <strong>24 times a minute</strong> for 60-360 ms, down to 143 bytes. ⭐ The cause was the web interface building its JSON replies in that pool - 495 pieces of one reply, 8.7 KB across 311 allocations - while 14 MB of external memory sat unused. Fixed: <strong>24.1 droughts per minute became none</strong>, free internal memory at rest 28 KB to 56 KB. ⚠ SD writes stopping ~30 s after boot is a SEPARATE shortage and is unchanged.</p>
@@ -2089,7 +2123,7 @@ given a static IP address.</p>
 <h2 id="get-started">Get Started<a class="headerlink" href="#get-started" title="Permanent link">&para;</a></h2>
 <p><strong>New user?</strong> Start with the <a href="quick-start/">Quick Start</a> guide — 10 minutes to on-air.</p>
 <p><strong>Stuck, or not sure what something is called?</strong> The Tab5 can help you itself — see <a href="getting-help/">Getting Help</a>.</p>
-<p><strong>Want the whole guide at once?</strong> Download the <a href="QMX-Panadapter-UserGuide-v2.1.2.pdf">User Guide PDF</a> — the whole user guide as one printable document.</p>
+<p><strong>Want the whole guide at once?</strong> Download the <a href="QMX-Panadapter-UserGuide-v2.2.0.pdf">User Guide PDF</a> — the whole user guide as one printable document.</p>
 <p><strong>Builder?</strong> Head to <a href="build/build/">Build from Source</a> for ESP-IDF setup and the complete module map.</p>
 <h2 id="the-qmx-connection">The QMX Connection<a class="headerlink" href="#the-qmx-connection" title="Permanent link">&para;</a></h2>
 <p>The QMX exposes two USB interfaces:</p>

@@ -11,7 +11,7 @@
         <link rel="canonical" href="https://tab5.lav.dk/guide/settings/">
       
       
-        <link rel="prev" href="../radio-menus/">
+        <link rel="prev" href="../usb-hub/">
       
       
         <link rel="next" href="../../reference/gestures/">
@@ -977,6 +977,34 @@
     
   
     Radio Menus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usb-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB Hub, Mouse & Keyboard
   
 
     
@@ -2514,18 +2542,18 @@ four buttons.</p>
 <li>Names are cut to nine characters — that is what fits on the Tab5's buttons.</li>
 <li>Leave the centre empty to clear a slot.</li>
 </ul>
-<p>!!! warning "Applying a profile changes your radio's stored configuration"</p>
-<div class="highlight"><pre><span></span><code>It writes the CW centre and all eight filter rows, then asks the radio to
+<div class="admonition warning">
+<p class="admonition-title">Applying a profile changes your radio's stored configuration</p>
+<p>It writes the CW centre and all eight filter rows, then asks the radio to
 reload — which takes about a second, and briefly interrupts reception. It is
 a deliberate, once-a-session action rather than something to tap while
 operating. Every write is read back and retried, and the bandwidth list is
 re-read from the radio afterwards, so what the Tab5 offers is what the radio
-really has.
-
-Note that setting the CW centre also moves the radio's CW offset and
+really has.</p>
+<p>Note that setting the CW centre also moves the radio's CW offset and
 sidetone with it, which is the QMX's own behaviour and not something the
-panadapter chooses.
-</code></pre></div>
+panadapter chooses.</p>
+</div>
 <p><strong>CW transmit offset</strong> — transmit a little away from the station you are listening to,
 so a QRP call is not buried in the pile of everyone zero-beating the DX (suggested by
 Roy KI0ER). The centre of the slider is off, and the sign chooses whether you transmit
@@ -2537,21 +2565,20 @@ usable right to its edge: the tone gets muddy and a QRP signal has least energy 
 where the filter is already attenuating (Michael KZ4LY). Roy KI0ER uses +60 Hz on his own
 rig. Earlier versions of this page suggested 400–600 Hz, which is outside many operators'
 filters altogether.</p>
-<p>!!! note "Your QMX may keep showing two frequencies afterwards"</p>
-<div class="highlight"><pre><span></span><code>The offset works by putting the radio in split — receive on VFO A, transmit on
+<div class="admonition note">
+<p class="admonition-title">Your QMX may keep showing two frequencies afterwards</p>
+<p>The offset works by putting the radio in split — receive on VFO A, transmit on
 VFO B. When you switch the offset off, the panadapter returns VFO B to VFO A and
-drops split, and it confirms both by reading the radio back.
-
-The QMX's own LCD may nevertheless keep showing a second frequency until you
+drops split, and it confirms both by reading the radio back.</p>
+<p>The QMX's own LCD may nevertheless keep showing a second frequency until you
 change band or power-cycle it. That is a display artifact: nothing repaints the
 second row of the LCD when the VFO mode returns to A over CAT (confirmed by
-Stan KC7XE, and known on the QRP Labs list). **You are not transmitting off
-frequency** — VFO B equals VFO A and split is off.
-
-Do not use the `MU;` command to tidy it up. It does clear the display, but it
+Stan KC7XE, and known on the QRP Labs list). <strong>You are not transmitting off
+frequency</strong> — VFO B equals VFO A and split is off.</p>
+<p>Do not use the <code>MU;</code> command to tidy it up. It does clear the display, but it
 also silently drops the radio's I/Q mode, and the panadapter's spectrum goes
-flat while the radio keeps streaming audio as though nothing had happened.
-</code></pre></div>
+flat while the radio keeps streaming audio as though nothing had happened.</p>
+</div>
 <p>The QMX has no XIT, so this is done with <strong>split</strong>: you receive on VFO A and transmit on
 VFO B, which the Tab5 holds at your receive frequency plus the offset. Set it once and it
 follows you — a tap on the panadapter, a spot, a memory recall, a band change, the web
@@ -2633,13 +2660,14 @@ to restart.</p>
 <li><strong>Unit GPS v1.1</strong> — the M5Stack Unit GPS owns those pins as a UART instead, and disciplines the clock from the satellite: time <strong>and the full date</strong>, with no internet. See <a href="../time-sync/#unit-gps-time-source-porta">Unit GPS Time Source</a>.</li>
 </ul>
 <p>Switching is live — the pins are handed straight over, and a toast confirms which side has PORT.A. It is refused while a relay pulse or power cycle is running (finish it first), and refused if the GPS UART cannot be brought up (the mode then stays as it was, rather than changing to something that is not working).</p>
-<p>!!! warning "Never leave the Unit GPS plugged in while Port mode is Relay"</p>
-<div class="highlight"><pre><span></span><code>Relay mode **drives both pins**. The Unit GPS transmits on one of them.
+<div class="admonition warning">
+<p class="admonition-title">Never leave the Unit GPS plugged in while Port mode is Relay</p>
+<p>Relay mode <strong>drives both pins</strong>. The Unit GPS transmits on one of them.
 They are mutually exclusive by hardware: either plug the GPS in and select
-*Unit GPS v1.1*, or unplug it and stay on *Relay*. The warning is shown
+<em>Unit GPS v1.1</em>, or unplug it and stay on <em>Relay</em>. The warning is shown
 right under the control, and the bottom-bar GPS indicator is hidden entirely
-while Relay owns the port.
-</code></pre></div>
+while Relay owns the port.</p>
+</div>
 <p><strong>Tip: switch the mode first, then plug the GPS in.</strong> The reverse order works but puts the GPS's transmitter against a driven pin for the moment between the two.</p>
 <p><strong>Sharing PORT.A between the two — "Relay: drive only the selected pin"
 (v1.20.2).</strong> Relay mode normally holds <strong>both</strong> GPIO53 and GPIO54 as driven
@@ -2681,27 +2709,28 @@ if your licence gives you access the built-in band plan does not know about —
 an experimental or special allocation, for instance. The table is coarse by
 design, and it has been wrong at a band edge before: until v1.20.3 its 60 m
 upper limit was 500 Hz low, which made the correct WSPR frequency look illegal.</p>
-<p>!!! info "60 m in the United States changed on 13 February 2026"
-    The Tab5's band plan follows the current FCC rules (order 25-60): the
-    contiguous <strong>5351.5–5366.5 kHz</strong> band at 9.15 W ERP, plus the four legacy
-    channels centred on <strong>5332, 5348, 5373 and 5405 kHz</strong> at 100 W ERP. The old
-    5358.5 kHz channel is gone — it now falls inside the new band. All 60 m
-    emissions are limited to 2.8 kHz.</p>
-<div class="highlight"><pre><span></span><code>The WSPR dial of **5.364700 MHz** transmits at 5366.1–5366.3 kHz, which is
+<div class="admonition info">
+<p class="admonition-title">60 m in the United States changed on 13 February 2026</p>
+<p>The Tab5's band plan follows the current FCC rules (order 25-60): the
+contiguous <strong>5351.5–5366.5 kHz</strong> band at 9.15 W ERP, plus the four legacy
+channels centred on <strong>5332, 5348, 5373 and 5405 kHz</strong> at 100 W ERP. The old
+5358.5 kHz channel is gone — it now falls inside the new band. All 60 m
+emissions are limited to 2.8 kHz.</p>
+<p>The WSPR dial of <strong>5.364700 MHz</strong> transmits at 5366.1–5366.3 kHz, which is
 inside the new band, so it is the right choice in Region 2 as well as
-Region 1.
-
-The power limits are **not** enforced by the Tab5 — it checks frequencies.
-A QMX at 5 W is inside the 9.15 W figure anyway.
-</code></pre></div>
-<p>!!! info "What it covers, and the one thing it does not"
-    FT8, FT4, JS8, RTTY and WSPR are checked, and so are <strong>Antenna Tune</strong> and
-    <strong>Calibrate Power</strong>. From <strong>v1.26.0</strong> a <strong>CW message</strong> sent from the Tab5 or
-    the web page is checked too: outside the band, or with no IARU region set,
-    it is refused with a <code>CW not sent:</code> message and any queued text is dropped.</p>
-<div class="highlight"><pre><span></span><code>A **paddle or key connected to the QMX is not checked**. The radio keys
-itself there, and the Tab5 is not in that path.
-</code></pre></div>
+Region 1.</p>
+<p>The power limits are <strong>not</strong> enforced by the Tab5 — it checks frequencies.
+A QMX at 5 W is inside the 9.15 W figure anyway.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">What it covers, and the one thing it does not</p>
+<p>FT8, FT4, JS8, RTTY and WSPR are checked, and so are <strong>Antenna Tune</strong> and
+<strong>Calibrate Power</strong>. From <strong>v1.26.0</strong> a <strong>CW message</strong> sent from the Tab5 or
+the web page is checked too: outside the band, or with no IARU region set,
+it is refused with a <code>CW not sent:</code> message and any queued text is dropped.</p>
+<p>A <strong>paddle or key connected to the QMX is not checked</strong>. The radio keys
+itself there, and the Tab5 is not in that path.</p>
+</div>
 <h2 id="battery-care">Battery Care<a class="headerlink" href="#battery-care" title="Permanent link">&para;</a></h2>
 <p><strong>Charge Limit</strong> — Optionally stop charging once the battery reaches a set percentage (default <strong>80%</strong>), to reduce long-term wear on the pack. Enable it and choose the target in the settings drawer; charging restarts automatically if the level later falls well below the target (5% hysteresis). Leave it off to always charge to 100%.</p>
 <p><strong>Accurate charge reading while charging</strong> — the displayed battery percentage (and the charge-limit trigger) now compensate for the voltage rise that occurs while charging current is flowing. Previously this made the reading jump around while plugged in, and made the charge limit either stick just short of the target or oscillate; both are fixed.</p>
@@ -2740,12 +2769,13 @@ band noise rises and buries the weaker teeth.</p>
 <p>Nothing is lost by its absence, and the work is kept for a future release.</p>
 <p>Wherever something is being removed, the thin line under the frequency labels turns
 teal. You can always see what is being touched.</p>
-<p>!!! note "The 25 Hz nudge is real"</p>
-<div class="highlight"><pre><span></span><code>Learning a frequency briefly moves the radio 25 Hz and puts it back. You may
+<div class="admonition note">
+<p class="admonition-title">The 25 Hz nudge is real</p>
+<p>Learning a frequency briefly moves the radio 25 Hz and puts it back. You may
 hear it on CW. It happens once per frequency, about two seconds after you stop
 tuning, and not at all on a frequency already learned. This is why the feature
-is off by default.
-</code></pre></div>
+is off by default.</p>
+</div>
 <h2 id="panadapter-zoom">Panadapter &amp; Zoom<a class="headerlink" href="#panadapter-zoom" title="Permanent link">&para;</a></h2>
 <p><strong>Server mode</strong> <em>(Device group, off by default; also in the browser menu)</em> — the
 Tab5 stops drawing its screen and stops its own audio, and keeps serving the web
@@ -2765,11 +2795,13 @@ web API can key the radio and has no password. With this on, a request that
 would transmit is refused unless it comes from the Tab5's own network, and the
 caller is told why. Receive, the display and every read-only call are not
 affected. Stopping a transmission is never refused.</p>
-<p>!!! warning "It is not a login"
-    Anyone on the same WiFi still passes. For real remote access, put the Tab5
-    behind a VPN or tunnel and use this as a second lock. Leave it off if you
-    drive this radio from another network on purpose, for example through a
-    shared-radio front end. See <a href="../../reference/web-api/#transmitting-from-off-your-network">Web API</a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">It is not a login</p>
+<p>Anyone on the same WiFi still passes. For real remote access, put the Tab5
+behind a VPN or tunnel and use this as a second lock. Leave it off if you
+drive this radio from another network on purpose, for example through a
+shared-radio front end. See <a href="../../reference/web-api/#transmitting-from-off-your-network">Web API</a>.</p>
+</div>
 <p><strong>CW-Tune</strong> <em>(a long press on the bandwidth in the top bar - not a drawer setting)</em>
 - puts the dial on the nearest CW signal, searching <strong>±400 Hz</strong> either side of where
 you are.</p>
@@ -2806,11 +2838,13 @@ own trace with it too.</p>
 underlying coefficient rather than in time: 50% is 0.14 s, 80% is 0.45 s, 90%
 is 0.95 s and 95% is 1.95 s. Most of the change you can see is in the top fifth
 of the travel.</p>
-<p>!!! note "It used to run the other way"
-    This was labelled <strong>Alpha</strong> and carried the coefficient itself until
-    2026-10-24, so moving it right made the trace <em>less</em> smooth. The stored value is
-    unchanged — <code>display.ema_pct</code> is still the coefficient × 100 and still
-    accepted, so an older config file still means what it meant.</p>
+<div class="admonition note">
+<p class="admonition-title">It used to run the other way</p>
+<p>This was labelled <strong>Alpha</strong> and carried the coefficient itself until
+2026-10-24, so moving it right made the trace <em>less</em> smooth. The stored value is
+unchanged — <code>display.ema_pct</code> is still the coefficient × 100 and still
+accepted, so an older config file still means what it meant.</p>
+</div>
 <p><strong>Peak hold</strong> <em>(Smoothing &amp; peak hold; off by default)</em> — draws a second line over
 the spectrum showing the highest each point of the band reached in the last
 <strong>1, 2, 3 or 5 seconds</strong>. The browser has the same control and the two screens
@@ -2848,36 +2882,36 @@ offset onto one caller's tone needs resolution rather than tidiness.</p>
 decode list <strong>and on the WSPR page</strong> (off by default). Until v1.12.0 the WSPR
 list and its Best DX panel always printed kilometres regardless of this setting,
 and the control was not reachable from the WSPR page at all.</p>
-<p>!!! info "New in v1.20.3 — three more settings reach the browser"</p>
-<div class="highlight"><pre><span></span><code>**SelfSpotter (spot map)** moved into *Spots &amp; reporting*, and **Audio
-source** and **Line-in gain** into *Radio &amp; display*. These were the last
-operator switches the Tab5 had and the web page did not.
-
-⚠ From the browser, **Audio source** is stored and takes effect at the next
-restart; on the Tab5 the Audio Settings window restarts for you.
-</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">New in v1.20.3 — three more settings reach the browser</p>
+<p><strong>SelfSpotter (spot map)</strong> moved into <em>Spots &amp; reporting</em>, and <strong>Audio
+source</strong> and <strong>Line-in gain</strong> into <em>Radio &amp; display</em>. These were the last
+operator switches the Tab5 had and the web page did not.</p>
+<p>⚠ From the browser, <strong>Audio source</strong> is stored and takes effect at the next
+restart; on the Tab5 the Audio Settings window restarts for you.</p>
+</div>
 <p><strong>Band-plan region</strong> — Sets which region's band plan drives the coloured CW/Digi/Phone strip along the bottom of the screen. <strong>Auto</strong> derives it from your grid square; you can also force Region 1/2/3.</p>
 <p><strong>Band Presets</strong> — Add or remove custom bands. Standard bands (160–10 m) are always available.</p>
 <h2 id="bluetooth-mouse-and-keyboard">Bluetooth mouse and keyboard<a class="headerlink" href="#bluetooth-mouse-and-keyboard" title="Permanent link">&para;</a></h2>
-<p>A Bluetooth mouse is the one pointer that works <strong>while the QMX is plugged in</strong>.
-A USB mouse cannot: the radio occupies the Tab5's only USB host, and sharing it
-through a hub does not work on this hardware — both devices end up disabled. A
-Bluetooth mouse never touches that port, so the radio keeps its connection.</p>
+<p>A Bluetooth mouse works <strong>while the QMX is plugged in</strong> and needs no cable. A USB
+mouse and a USB keyboard can do the same through a <strong>USB hub</strong>, with the QMX on the
+same hub: see <a href="../usb-hub/">USB Mouse, Keyboard and QMX on One Port</a> for what to buy
+and how to connect it.</p>
 <p>For anyone operating with cold or unsteady hands, that is the point: every menu,
 button and drawer control becomes a click instead of a precise tap on glass.</p>
-<p>!!! warning "The mouse must be Bluetooth 4.0 or later"
-    Only <strong>Bluetooth Low Energy</strong> mice work. The Tab5 gets its Bluetooth from a
-    co-processor that has no Bluetooth Classic radio in it at all, so an older
-    Classic mouse cannot be made to work by any firmware change.</p>
-<div class="highlight"><pre><span></span><code>Most mice sold since about 2014 are Low Energy. Look for **Bluetooth 4.0** or
-later on the box. A dual-mode mouse works on its Low Energy channel.
-
-**How to tell which problem you have.** A Classic mouse never appears to the
+<div class="admonition warning">
+<p class="admonition-title">The mouse must be Bluetooth 4.0 or later</p>
+<p>Only <strong>Bluetooth Low Energy</strong> mice work. The Tab5 gets its Bluetooth from a
+co-processor that has no Bluetooth Classic radio in it at all, so an older
+Classic mouse cannot be made to work by any firmware change.</p>
+<p>Most mice sold since about 2014 are Low Energy. Look for <strong>Bluetooth 4.0</strong> or
+later on the box. A dual-mode mouse works on its Low Energy channel.</p>
+<p><strong>How to tell which problem you have.</strong> A Classic mouse never appears to the
 Tab5 at all — the Bluetooth symbol keeps looking and never turns blue, because
 the Tab5 listens only for mice that announce themselves the Low Energy way. A
-mouse that *does* connect but moves the pointer oddly is a different matter,
-and that one is worth reporting.
-</code></pre></div>
+mouse that <em>does</em> connect but moves the pointer oddly is a different matter,
+and that one is worth reporting.</p>
+</div>
 <p><strong>Setting it up</strong></p>
 <ol>
 <li>Tick <strong>Bluetooth mouse -&gt; Enable</strong> in the settings drawer.</li>
@@ -2916,11 +2950,13 @@ and has three states:</p>
 scrolls whatever is under the pointer, so the decode list, the settings drawer,
 the manual and an open dropdown list all scroll. A long dropdown list stays on
 screen <em>(v2.1.1)</em>.</p>
-<p>!!! note "The pointer disappears when the mouse sleeps"
-    A Bluetooth mouse switches itself off after about half a minute of not being
-    moved, to save its battery. The pointer vanishes with it and comes back the
-    instant you touch the mouse — reconnecting takes under a third of a second.
-    This is the mouse looking after its own battery, not a fault.</p>
+<div class="admonition note">
+<p class="admonition-title">The pointer disappears when the mouse sleeps</p>
+<p>A Bluetooth mouse switches itself off after about half a minute of not being
+moved, to save its battery. The pointer vanishes with it and comes back the
+instant you touch the mouse — reconnecting takes under a third of a second.
+This is the mouse looking after its own battery, not a fault.</p>
+</div>
 <h3 id="a-bluetooth-keyboard">A Bluetooth keyboard<a class="headerlink" href="#a-bluetooth-keyboard" title="Permanent link">&para;</a></h3>
 <p>A Bluetooth keyboard works the same way and needs no separate setting — the same
 <strong>Bluetooth -&gt; Enable</strong> switch covers both. Pair it and it types into every text
@@ -2931,39 +2967,41 @@ keys move the cursor.</p>
 <p><strong>The on-screen keyboard steps aside</strong> whenever a Bluetooth keyboard is
 connected. That is most of the reason to have one: the on-screen keyboard covers
 a large part of the display, and with a real keyboard you get that space back.</p>
-<p>!!! warning "US keyboard layout only for now"
-    A Bluetooth keyboard sends key <em>positions</em> rather than characters, and the
-    Tab5 currently reads them through a US layout. Letters, digits, <strong>Enter</strong>,
-    <strong>Tab</strong>, <strong>Esc</strong> and the arrow keys are the same on every layout, so typing a
-    callsign, a grid, a frequency or a password works on any keyboard. Some
-    punctuation on a non-US layout will produce a different character. National
-    layouts are planned.</p>
-<p>!!! note "A sleeping keyboard costs you nothing"
-    Like the mouse, a Bluetooth keyboard switches itself off when idle. Pressing
-    any key wakes it, and reconnecting takes a few seconds — but anything you
-    type while it is waking up is held and delivered once the link is back, so
-    you do not lose the first characters.</p>
+<div class="admonition warning">
+<p class="admonition-title">US keyboard layout only for now</p>
+<p>A Bluetooth keyboard sends key <em>positions</em> rather than characters, and the
+Tab5 currently reads them through a US layout. Letters, digits, <strong>Enter</strong>,
+<strong>Tab</strong>, <strong>Esc</strong> and the arrow keys are the same on every layout, so typing a
+callsign, a grid, a frequency or a password works on any keyboard. Some
+punctuation on a non-US layout will produce a different character. National
+layouts are planned.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">A sleeping keyboard costs you nothing</p>
+<p>Like the mouse, a Bluetooth keyboard switches itself off when idle. Pressing
+any key wakes it, and reconnecting takes a few seconds — but anything you
+type while it is waking up is held and delivered once the link is back, so
+you do not lose the first characters.</p>
+</div>
 <hr />
 <h2 id="firmware-updates">Firmware updates<a class="headerlink" href="#firmware-updates" title="Permanent link">&para;</a></h2>
-<p>!!! warning "The next update after v1.14.4 needs a USB-C cable, once"</p>
-<div class="highlight"><pre><span></span><code>v1.14.4 is the last release that installs over the air for a while. The one
+<div class="admonition warning">
+<p class="admonition-title">The next update after v1.14.4 needs a USB-C cable, once</p>
+<p>v1.14.4 is the last release that installs over the air for a while. The one
 after it claims 2.81 MB of flash that no partition has ever used, which
 means rewriting the partition table — and an over-the-air update can only
 ever write the app, never the map of the flash. That is deliberate: it is
-what stops a failed download taking the layout with it.
-
-So the next firmware arrives as a **flasher download** — the same USB-C data
-cable and the same `flash.bat` / `flash.command` you used the first time.
-One time, and everything after it is over the air again.
-
-**Your settings and your log are kept.** Press **Enter** at the flash-type
-prompt. Do *not* press **E** — that erases the whole chip, including your
-QSO log and your LoTW private key, and it is not needed here.
-
-The Tab5 will tell you when the time comes: the update window says so
+what stops a failed download taking the layout with it.</p>
+<p>So the next firmware arrives as a <strong>flasher download</strong> — the same USB-C data
+cable and the same <code>flash.bat</code> / <code>flash.command</code> you used the first time.
+One time, and everything after it is over the air again.</p>
+<p><strong>Your settings and your log are kept.</strong> Press <strong>Enter</strong> at the flash-type
+prompt. Do <em>not</em> press <strong>E</strong> — that erases the whole chip, including your
+QSO log and your LoTW private key, and it is not needed here.</p>
+<p>The Tab5 will tell you when the time comes: the update window says so
 instead of offering a download, and it refuses to fetch an image it cannot
-install.
-</code></pre></div>
+install.</p>
+</div>
 <p><strong>Updating is one route, and you are always asked</strong> <em>(v1.14.4)</em> — when a newer
 release appears, the version at the bottom of the screen changes to show it.
 Tap it, and a window opens with <strong>Download now</strong>. The download runs in the
@@ -3012,16 +3050,17 @@ only place RBN skimmers more precisely.</p>
 <p><strong>Field Day Mode</strong> — ARRL Field Day mode (on/off, class, section).</p>
 <p><strong>Simulation Mode</strong> — Practice QSOs with six phantom stations — no QMX needed at all, radio never keyed (red breathing border on screen). The same setting appears in the WSPR drawer as <strong>Test station (simulation)</strong> and in the web UI as <strong>Simulation mode (practice)</strong>; all three are one flag and move together. See <a href="../ft8-tx/#4-ft8-simulation-mode-practice-qsos">FT8 Transmit</a>.</p>
 <p><strong>Fast pounce (early decode)</strong> — On by default. Decodes surface ~1.8 s <em>before</em> the slot boundary (WSJT-X style), so a fresh CQ can be answered in the very next slot and mid-QSO replies land on the beat. Trade-off: the capture window closes early, so a station transmitting late in the slot can occasionally be missed. ⚠️ <em>Not yet A/B-verified on a live band — if your decodes-per-slot drop with it on, turn it off and please report your numbers.</em></p>
-<p>!!! tip "v1.16.4 made this actually deliver"</p>
-<div class="highlight"><pre><span></span><code>Starting the decode early only helps if the *decision* to transmit is taken
+<div class="admonition tip">
+<p class="admonition-title">v1.16.4 made this actually deliver</p>
+<p>Starting the decode early only helps if the <em>decision</em> to transmit is taken
 early too, and until v1.16.4 only one of the Tab5's two processors was
 allowed to take it. Which one happened to find the station calling you was
 chance — so the same situation answered immediately about half the time and
 a full cycle (30 s) late the rest, which is exactly how it looked from the
-operator's chair *(Gyula HA3HZ: "sometimes it works well, other times the
-transmission is delayed")*. Both halves may now decide. Verified on the air
-over three contacts, every message going out in the immediate slot.
-</code></pre></div>
+operator's chair <em>(Gyula HA3HZ: "sometimes it works well, other times the
+transmission is delayed")</em>. Both halves may now decide. Verified on the air
+over three contacts, every message going out in the immediate slot.</p>
+</div>
 <p><strong>Distance in miles</strong> — Show the decode list's distance column in miles instead of kilometres.</p>
 <p><strong>Report to PSK Reporter</strong> — <strong>On by default.</strong> Uploads the stations you decode to <a href="https://pskreporter.info">PSK Reporter</a>, the same as WSJT-X, so you appear on the map as a monitoring station and other operators can see where they were heard.</p>
 <p>What is sent, over the internet only and <strong>never on the air</strong>: your callsign and grid square, and for each station you decode their callsign, their grid (if their message contained one), the frequency, the signal report and the mode. Reports are batched and sent at most once every five minutes.</p>
@@ -3029,6 +3068,7 @@ over three contacts, every message going out in the immediate slot.
 <blockquote>
 <p>The first report goes out 5–5½ minutes after switching on, so nothing appears immediately. To check it is working, look for <strong>QMX Panadapter</strong> under "Software in use" at <a href="https://pskreporter.info/cgi-bin/pskstats.pl">pskreporter.info/cgi-bin/pskstats.pl</a>.</p>
 </blockquote>
+<p><strong>Band hopping (FT8/FT4)</strong> <em>(v2.2.0)</em> — Shown on the FT8 and FT4 pages. <strong>Choose bands...</strong> opens the band picker: tick two or more bands and the Tab5 moves between them, with a stay time and a CQ period per stay. CQ and auto-answer go with it, so it transmits on every ticked band. See <a href="../ft8-tx/#band-hopping-ft8-and-ft4-v220">Band hopping</a>.</p>
 <p><strong>FT8 Filters</strong> — Include/exclude stations, set auto-reply priority, enable robot mode, grey-listing (see <a href="../ft8-rx/">FT8 Receive</a> for details).</p>
 <p><strong>Keyboard</strong> — M5Stack Tab5 snap-on keyboard support (if connected). See
 <a href="#the-snap-on-keyboard">The snap-on keyboard</a> below for everything it can do.</p>
@@ -3111,10 +3151,12 @@ Keyboard shortcuts</strong>. There are 25 actions to choose from, including zoom
 brightness, releasing the radio to its own front panel, and every setup window.
 <strong>Alt</strong> is left completely unused so you can put your own bindings there without
 disturbing anything. See <a href="../web-ui/">The web interface</a>.</p>
-<p>!!! note "Nothing that transmits can be given a shortcut"
-    Deliberately. A button you deliberately press is one thing; a two-key
-    combination that a slipped finger can produce is another. Calling CQ,
-    transmitting and tuning stay where you can see them.</p>
+<div class="admonition note">
+<p class="admonition-title">Nothing that transmits can be given a shortcut</p>
+<p>Deliberately. A button you deliberately press is one thing; a two-key
+combination that a slipped finger can produce is another. Calling CQ,
+transmitting and tuning stay where you can see them.</p>
+</div>
 <p>This keyboard has no Shift and no Fn key — <strong>Sym</strong> and <strong>Aa</strong> are handled inside
 the keyboard itself, so <strong>Ctrl</strong> and <strong>Alt</strong> are what shortcuts can use.</p>
 <h2 id="audio-dsp">Audio &amp; DSP<a class="headerlink" href="#audio-dsp" title="Permanent link">&para;</a></h2>
@@ -3267,7 +3309,12 @@ sooner.</p>
 <p>The diagnostic log is always-on regardless of whether an SD card is present. If no card is inserted, the log still persists to internal flash (see <a href="#diagnostic-logging">Diagnostic Logging</a> above) and survives a power-off.</p>
 </blockquote>
 <h3 id="taking-the-card-out-and-restarting-the-tab5">Taking the card out, and restarting the Tab5<a class="headerlink" href="#taking-the-card-out-and-restarting-the-tab5" title="Permanent link">&para;</a></h3>
-<p>Two buttons in the settings drawer:</p>
+<p><strong>The quick way: tap the battery</strong> in the bottom bar <em>(v2.2.0)</em>. A window opens with two
+large buttons, a red <strong>Power off</strong> and a blue <strong>Restart</strong>. One tap on either acts
+at once; the window itself is the confirmation. Tap outside the window or
+<strong>Cancel</strong> to close it with nothing done. Power off here is the same safe
+shutdown as the drawer button below: the radio is put back into receive first.</p>
+<p>In the settings drawer:</p>
 <ul>
 <li><strong>Eject microSD</strong> finishes whatever is being written, closes the card and
   tells you when it is safe to pull it out. The confirmation stays on screen
@@ -3289,8 +3336,8 @@ transmit is disarmed, <code>TA0;</code> then <code>RX;</code> go to the radio, a
 flushed - so a transmission in progress cannot be left keyed by shutting the
 Tab5 down. The same control is in the browser, under Misc.</p>
 <p>⚠ The <strong>power button</strong> on the case cuts power in hardware. No firmware runs,
-so none of the above happens. Use the screen button if the radio might be
-transmitting.</p>
+so none of the above happens. Tap the battery and use <strong>Power off</strong> instead,
+above all if the radio might be transmitting.</p>
 </li>
 </ul>
 <p>The card is now also released automatically before a firmware update. Before
@@ -3451,10 +3498,12 @@ key-down, so there is real time to save.</p>
 <p>The latch is deliberately sticky. A bad antenna does not repair itself, and
 resuming automatically would simply transmit into the same fault on the next
 slot.</p>
-<p>!!! note "Set it to Off if you use a tuner"
-    With a matched antenna the protection never fires, but if you are
-    deliberately loading something unusual you may prefer no interference at
-    all.</p>
+<div class="admonition note">
+<p class="admonition-title">Set it to Off if you use a tuner</p>
+<p>With a matched antenna the protection never fires, but if you are
+deliberately loading something unusual you may prefer no interference at
+all.</p>
+</div>
 <hr />
 <h2 id="who-has-heard-me-last-24-h">Who has heard me (last 24 h)<a class="headerlink" href="#who-has-heard-me-last-24-h" title="Permanent link">&para;</a></h2>
 <p>This asks PSK Reporter which receivers have copied <strong>your</strong> callsign recently.
@@ -3473,9 +3522,11 @@ country, distance, bearing and the signal report they gave you, sorted by
 distance.</p>
 <p>It is read-only and asks at most once every five minutes, which is the rate PSK
 Reporter requests.</p>
-<p>!!! note "An empty list is the normal answer if you have not transmitted"
-    Nobody can report hearing you until you have been on the air. Give it a few
-    minutes after a CQ run.</p>
+<div class="admonition note">
+<p class="admonition-title">An empty list is the normal answer if you have not transmitted</p>
+<p>Nobody can report hearing you until you have been on the air. Give it a few
+minutes after a CQ run.</p>
+</div>
 <hr />
 <h2 id="adif-logging">ADIF &amp; Logging<a class="headerlink" href="#adif-logging" title="Permanent link">&para;</a></h2>
 <h3 id="log-a-contact-by-hand-cw-and-ssb">Log a contact by hand (CW and SSB)<a class="headerlink" href="#log-a-contact-by-hand-cw-and-ssb" title="Permanent link">&para;</a></h3>

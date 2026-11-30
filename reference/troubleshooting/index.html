@@ -992,6 +992,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../guide/usb-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB Hub, Mouse & Keyboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../guide/settings/" class="md-nav__link">
         
   
@@ -2283,9 +2311,9 @@ happening right now, and opens this chapter at the matching section. See
 <p>Before v1.3.6, a QMX that vanished mid-session — powered off and on, or present across a Tab5 restart — could stay invisible no matter how many times you restarted the radio, and only a Tab5 reboot recovered. That was two separate bugs, and v1.3.6 handles both:</p>
 <ol>
 <li><strong>Fixed on the Tab5:</strong> powering the QMX off while it streamed could jam the Tab5's USB port with the dead connection. The Tab5 now cleans up properly and additionally "replugs" the port by itself if a device sits unrecognized — turning the QMX off and back on reconnects within a few seconds, hands off.</li>
-<li><strong>Lives in the QMX's own firmware</strong> (reported to QRP Labs; present in v1.03.002 and v1.04.004 alike): after some Tab5 restarts, the QMX answers USB enumeration incorrectly until <em>it</em> is restarted. The Tab5 can't fix this one, but it now detects it and shows <strong>"QMX USB is stuck - power-cycle the QMX to reconnect"</strong> on screen. Do exactly that — radio off for a few seconds, back on — and it connects normally.</li>
+<li><strong>Lives in the QMX's own firmware</strong> (reported to QRP Labs; present in v1.03.002 and v1.04.004 alike): after some Tab5 restarts, the QMX answers USB enumeration incorrectly until <em>it</em> is restarted. The Tab5 can't fix this one. Switch the QMX off for a few seconds and on again, and it connects normally. This is why every Tab5 restart, firmware update or USB hub replug is followed by a QMX power cycle.</li>
 </ol>
-<p>If you ever see <strong>"USB stuck - power-cycle the QMX (reboot Tab5 if that fails)"</strong> instead, the port ended up in a rarer state: try the QMX power cycle first; a Tab5 reboot is the fallback.</p>
+<p>If the QMX still does not connect after a power cycle, restart the Tab5, then power-cycle the QMX once more. <em>(The on-screen "USB stuck" messages that earlier versions showed were removed in v1.8.0.)</em></p>
 <h3 id="spectrum-signal-is-shiftedmirrored-or-slides-across-the-whole-window-as-you-tune">Spectrum signal is shifted/mirrored, or slides across the whole window as you tune<a class="headerlink" href="#spectrum-signal-is-shiftedmirrored-or-slides-across-the-whole-window-as-you-tune" title="Permanent link">&para;</a></h3>
 <p><strong>Symptoms:</strong> The signal isn't where it should be — it appears shifted, and turning the QMX's own VFO knob slides it across the <em>entire</em> 48 kHz window instead of just nudging it. Audio is often silent until you tune the signal back into the visible range.</p>
 <p><strong>Cause:</strong> The QMX never confirmed IQ mode for this session. Without it, the radio streams plain (non-IQ) audio instead of a properly centred baseband, which produces exactly this symptom.</p>
@@ -2295,6 +2323,7 @@ happening right now, and opens this chapter at the matching section. See
 <li>If it still happens, a <strong>red banner appears across the top of the screen</strong> telling you immediately. When you see it:</li>
 <li>Power-cycle the QMX (forces a fresh handshake on reconnect), <strong>or</strong></li>
 <li>Check the QMX's own <strong>System Config -&gt; IQ Mode</strong> setting is enabled</li>
+<li>If the banner instead says <strong>The QMX is still in its menus - IQ mode not checked</strong> <em>(v2.2.0)</em>, the radio was left inside its own menus after a Radio menus session, and a radio in its menus does not answer the IQ check. Open <strong>Radio menus</strong> and tap <strong>Close</strong> again, or power-cycle the QMX.</li>
 <li>On firmware older than v0.19.3, this failure was silent — only visible in the diagnostic log as <code>QMX IQ mode NOT confirmed</code>. Updating is the simplest fix.</li>
 </ol>
 <h3 id="the-radio-jumps-to-160-m-whenever-the-tab5-connects-fixed-in-v11610">The radio jumps to 160 m whenever the Tab5 connects (fixed in v1.16.10)<a class="headerlink" href="#the-radio-jumps-to-160-m-whenever-the-tab5-connects-fixed-in-v11610" title="Permanent link">&para;</a></h3>
@@ -2307,12 +2336,13 @@ Tab5 did not put it back. It happened on every connection, to everyone.</p>
 you transmit on a band you did not choose.</p>
 <p><strong>Update to v1.16.10</strong>, which saves the frequency and mode before the scan and puts
 them back afterwards, and only if the scan actually moved them.</p>
-<p>!!! note "It is easy to blame the wrong thing"</p>
-<div class="highlight"><pre><span></span><code>This was reported as a dead CAT link, and then blamed on the radio's Virtual
+<div class="admonition note">
+<p class="admonition-title">It is easy to blame the wrong thing</p>
+<p>This was reported as a dead CAT link, and then blamed on the radio's Virtual
 U3S beacon — both wrong, and one operator switched off a beacon that was
 innocent. The giveaway is in the timing: the band menus flick past in well
-under two seconds, far faster than any beacon schedule.
-</code></pre></div>
+under two seconds, far faster than any beacon schedule.</p>
+</div>
 <h3 id="qmx-loses-cat-connection-after-12-minutes">QMX loses CAT connection after 1–2 minutes<a class="headerlink" href="#qmx-loses-cat-connection-after-12-minutes" title="Permanent link">&para;</a></h3>
 <p><strong>Symptoms:</strong> Frequency/mode/BW stop updating, FT8 can't transmit.</p>
 <p><strong>Cause:</strong> QMX firmware too old or CDC-ACM driver timeout.</p>

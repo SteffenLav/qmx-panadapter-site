@@ -1221,6 +1221,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../usb-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB Hub, Mouse & Keyboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../settings/" class="md-nav__link">
         
   
@@ -1955,13 +1983,14 @@ recorded before the dial was kept.</p>
 <li><strong>WSPRNET</strong> — whether spots are being published, and how many can be. <strong>"N of M publishable"</strong> is the publication gate: a station is only sent to wsprnet once it has been heard <strong>more than once</strong>, so N is how many of the M calls heard so far are eligible. This is also why a site like wspr.rocks can show fewer unique calls than this page reports hearing — it only ever received the publishable ones. The <strong>sent</strong> count beside it is the total accepted by wsprnet since the Tab5 started <em>(v2.0.0)</em>, so after a night it shows the whole night, not the last two-minute pass. It starts again from zero after a restart. In <code>/api/wspr</code> it is <code>net.sent_total</code>.</li>
 <li><strong>Flush</strong> — empties the decode list. It asks first, because the list is also the upload queue: anything not yet sent to wsprnet goes with it, and the publishable count resets.</li>
 </ul>
-<p>!!! tip "With a mouse, point at a trace to see whose it is"</p>
-<div class="highlight"><pre><span></span><code>Hovering a trace on the waterfall names the station, its tone and its signal
+<div class="admonition tip">
+<p class="admonition-title">With a mouse, point at a trace to see whose it is</p>
+<p>Hovering a trace on the waterfall names the station, its tone and its signal
 report, beside the pointer. It matches within about half a WSPR signal's
 width, so you have to be on the trace rather than near it. There is no hover
 on a touchscreen, so this adds to the list rather than replacing it —
-everything it shows is in the table underneath.
-</code></pre></div>
+everything it shows is in the table underneath.</p>
+</div>
 <p>The right pane shows the captured 200 Hz window for the cycle just decoded. WSPR's whole sub-band is narrower than a single FT8 signal, so this is a very close-up view: individual beacons appear as near-horizontal lines, and a sloping line is a drifting transmitter.</p>
 <p><strong>On a cycle you transmit, the waterfall does not advance</strong> — the receiver is stood down for the whole two minutes, so there is nothing to draw. Rather than leave the previous cycle's picture sitting there looking frozen, the display lays down its cycle-boundary marker and keeps the last received image below it, so you can still see what was there before you transmitted. The status line reads <strong>transmitting</strong> throughout.</p>
 <p><strong>The panadapter spectrum is not available while WSPR runs.</strong> The receiver takes the IQ stream for the whole cycle, so there is nothing left to draw a live spectrum from. This is expected, not a fault.</p>
@@ -2001,21 +2030,21 @@ below it. Touch a line and it lights up; if it is the wrong one, keep your finge
 down and drag until you are on the one you want, then lift to choose it.
 Releasing outside the list chooses nothing. The band you are on is named in
 amber.</p>
-<p>!!! warning "Use <em>this</em> button, not the top bar"
-    On the WSPR page the top bar's <strong>Band</strong>, <strong>Mode</strong>, <strong>BW</strong> and <strong>Zoom</strong> are
-    greyed out and do nothing: they belong to the panadapter's idea of the radio,
-    while this page owns the dial. Only <strong>Freq</strong> stays live, so a beacon found off
-    the standard dial frequency can still be chased by typing it in.</p>
-<div class="highlight"><pre><span></span><code>In the web page *(after v1.26.0)*, **Mode**, **BW**, **Zoom**, **Tune** and
-**RIT** are not shown on the WSPR page, and the top bar's **Band** lists the
-WSPR bands: picking one does exactly what this button does.
-
-On **v1.12.0 only**, the top bar's Band control overlapped this panel and took
+<div class="admonition warning">
+<p class="admonition-title">Use <em>this</em> button, not the top bar</p>
+<p>On the WSPR page the top bar's <strong>Band</strong>, <strong>Mode</strong>, <strong>BW</strong> and <strong>Zoom</strong> are
+greyed out and do nothing: they belong to the panadapter's idea of the radio,
+while this page owns the dial. Only <strong>Freq</strong> stays live, so a beacon found off
+the standard dial frequency can still be chased by typing it in.</p>
+<p>In the web page <em>(after v1.26.0)</em>, <strong>Mode</strong>, <strong>BW</strong>, <strong>Zoom</strong>, <strong>Tune</strong> and
+<strong>RIT</strong> are not shown on the WSPR page, and the top bar's <strong>Band</strong> lists the
+WSPR bands: picking one does exactly what this button does.</p>
+<p>On <strong>v1.12.0 only</strong>, the top bar's Band control overlapped this panel and took
 the touch — picking a band from it wrote an FT8 frequency to the radio while
 WSPR carried on capturing and labelling its spots with the band it thought it
 was on. If you used the WSPR page on that release, check which band your radio
-is actually on.
-</code></pre></div>
+is actually on.</p>
+</div>
 <hr />
 <h3 id="3-settings">3. Settings<a class="headerlink" href="#3-settings" title="Permanent link">&para;</a></h3>
 <p>All of WSPR's settings live in the <strong>settings drawer</strong> (swipe ← from the right edge) under <strong>WSPR</strong>, and appear only while the WSPR page is up. The page itself keeps just one control — the <strong>TX</strong> button — because that is the only one you reach while a session is running.</p>
@@ -2098,24 +2127,23 @@ is actually on.
 <p>Untick it if you would rather not publish. That choice is stored, and it stays off through upgrades.</p>
 <hr />
 <h3 id="4-transmitting">4. Transmitting<a class="headerlink" href="#4-transmitting" title="Permanent link">&para;</a></h3>
-<p>!!! danger "The 60 m dial was wrong, and it transmitted out of band — fixed in v1.20.3"</p>
-<div class="highlight"><pre><span></span><code>The 60 metre entry in the band list was **5.287200 MHz**. WSPR puts its
+<div class="admonition danger">
+<p class="admonition-title">The 60 m dial was wrong, and it transmitted out of band — fixed in v1.20.3</p>
+<p>The 60 metre entry in the band list was <strong>5.287200 MHz</strong>. WSPR puts its
 signal 1400–1600 Hz above the dial, so that dial emitted at about
-**5.2886–5.2888 MHz** — roughly **63 kHz below the bottom of the 60 m
-allocation in all three IARU regions**. If you ran WSPR on 60 m on any
-earlier version, those transmissions were outside the band.
-
-The entry is now **5.364700 MHz**, which emits inside the band in all three
-regions. **A stored 5.287200 is moved for you** when the firmware starts —
+<strong>5.2886–5.2888 MHz</strong> — roughly <strong>63 kHz below the bottom of the 60 m
+allocation in all three IARU regions</strong>. If you ran WSPR on 60 m on any
+earlier version, those transmissions were outside the band.</p>
+<p>The entry is now <strong>5.364700 MHz</strong>, which emits inside the band in all three
+regions. <strong>A stored 5.287200 is moved for you</strong> when the firmware starts —
 changing the list alone would have fixed nobody who had already chosen 60 m,
 because the selection is stored, not read from the list each time. The other
 ten bands were checked the same way and are inside the allocation
-everywhere.
-
-Reported by Wolfgang DF1KZ. From v1.20.3 the firmware also refuses to key
+everywhere.</p>
+<p>Reported by Wolfgang DF1KZ. From v1.20.3 the firmware also refuses to key
 the radio outside your region's allocation at all — see
-[Transmitting outside the band plan](settings.md#transmitting-outside-the-band-plan).
-</code></pre></div>
+<a href="../settings/#transmitting-outside-the-band-plan">Transmitting outside the band plan</a>.</p>
+</div>
 <p>With a callsign and grid set and a transmit count other than <strong>Receive only</strong>, the <strong>TX</strong> button on the page arms the station. Which cycles actually transmit is decided by the transmit schedule, and the button shows what is happening.</p>
 <p><strong>The countdown on the button is the time until a real transmission.</strong> The schedule is worked out in advance, so <code>TX ON next 6:14</code> means a burst is coming in six minutes and fourteen seconds — not that a cycle boundary is due and might or might not be used.</p>
 <p>A few things worth knowing before you leave it running:</p>

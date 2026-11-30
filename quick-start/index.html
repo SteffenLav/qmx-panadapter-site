@@ -1199,6 +1199,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../guide/usb-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB Hub, Mouse & Keyboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../guide/settings/" class="md-nav__link">
         
   
@@ -1842,20 +1870,22 @@
 </ul>
 <h2 id="step-1-verify-qmx-firmware">Step 1: Verify QMX Firmware<a class="headerlink" href="#step-1-verify-qmx-firmware" title="Permanent link">&para;</a></h2>
 <p>Power the QMX on standalone and check the firmware version displayed on its screen. You need <strong>v1.03.002 or newer</strong>. If yours is older, update the QMX first — everything that follows depends on recent firmware. Everything from <strong>v1.03.002</strong> up to and including <strong>v1.04.010</strong> works with the panadapter; on v1.04 you additionally get <strong>AM mode</strong> and an <strong>Antenna Tune</strong> button (SWR tune with a live power/SWR readout). Both stay hidden on v1.03.002, so either firmware is fine.</p>
-<p>!!! warning "Stay on v1.04.010 for now"</p>
-<div class="highlight"><pre><span></span><code>**v1.04.011** (19-Sep-2026) is not recommended with the panadapter yet. One operator reports the radio producing **no transmit output** when keyed over CAT from the Tab5, and others report the radio's own Tune SWR and Hardware Test screens freezing until it is power-cycled — all of which go away on v1.04.010. These are being reported to QRP Labs. If you are already on v1.04.011 and see either, roll back to v1.04.010.
-</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Stay on v1.04.010 for now</p>
+<p><strong>v1.04.011</strong> (19-Sep-2026) is not recommended with the panadapter yet. One operator reports the radio producing <strong>no transmit output</strong> when keyed over CAT from the Tab5, and others report the radio's own Tune SWR and Hardware Test screens freezing until it is power-cycled — all of which go away on v1.04.010. These are being reported to QRP Labs. If you are already on v1.04.011 and see either, roll back to v1.04.010.</p>
+</div>
 <h2 id="step-2-flash-the-tab5">Step 2: Flash the Tab5<a class="headerlink" href="#step-2-flash-the-tab5" title="Permanent link">&para;</a></h2>
 <p>Download the latest flasher from the <a href="https://github.com/SteffenLav/qmx-panadapter/releases">Releases page</a>:</p>
-<p>!!! warning "Use this flasher, not the M5Stack launcher"
-    Install the panadapter with the flasher below, unpacked onto your computer
-    first. <strong>Do not install it with the M5Launcher.</strong></p>
-<div class="highlight"><pre><span></span><code>The launcher writes its own partition layout, which has no place for the
+<div class="admonition warning">
+<p class="admonition-title">Use this flasher, not the M5Stack launcher</p>
+<p>Install the panadapter with the flasher below, unpacked onto your computer
+first. <strong>Do not install it with the M5Launcher.</strong></p>
+<p>The launcher writes its own partition layout, which has no place for the
 panadapter's saved settings and no room for its file storage. A unit
 installed that way can still receive, but your callsign, grid and WiFi
 will not save - and with no callsign stored, every transmit refuses. The
-cure is `flash.bat` with **E**, which rewrites the partition table.
-</code></pre></div>
+cure is <code>flash.bat</code> with <strong>E</strong>, which rewrites the partition table.</p>
+</div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">macOS</label><label for="__tabbed_1_3">Linux</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -1921,18 +1951,17 @@ cure is `flash.bat` with **E**, which rewrites the partition table.
 <li><strong>QMX last</strong> — now turn on the QMX. Until the radio is connected, the Tab5 shows a full-screen <strong>"turn on / reboot your QMX"</strong> prompt — that's normal, not a fault, and it clears automatically once the QMX is talking.</li>
 <li>Within a few seconds the top bar should show Band / Mode / BW, and the spectrum should come alive</li>
 </ol>
-<p>!!! warning "Don't switch the QMX on while the Tab5 is still starting up"</p>
-<div class="highlight"><pre><span></span><code>It is tempting to power everything from one switch, or to turn the radio on straight
-after the Tab5 so it is ready sooner. Avoid it for now.
-
-The Tab5 sets up WiFi, the web server and the decoders in its first few seconds, and a
+<div class="admonition warning">
+<p class="admonition-title">Don't switch the QMX on while the Tab5 is still starting up</p>
+<p>It is tempting to power everything from one switch, or to turn the radio on straight
+after the Tab5 so it is ready sooner. Avoid it for now.</p>
+<p>The Tab5 sets up WiFi, the web server and the decoders in its first few seconds, and a
 radio appearing over USB in the middle of that competes for the same small pool of
 internal memory. The result is a Tab5 that comes up short of memory for the rest of the
-session — the web interface may be unreachable, and it makes a crash more likely.
-
-Waiting a few seconds avoids it completely. This is a limitation of the current
-firmware rather than something you are doing wrong, and it is on the list to fix.
-</code></pre></div>
+session — the web interface may be unreachable, and it makes a crash more likely.</p>
+<p>Waiting a few seconds avoids it completely. This is a limitation of the current
+firmware rather than something you are doing wrong, and it is on the list to fix.</p>
+</div>
 <h2 id="step-5-fill-in-your-settings">Step 5: Fill in Your Settings<a class="headerlink" href="#step-5-fill-in-your-settings" title="Permanent link">&para;</a></h2>
 <p>On first boot you'll be prompted for:</p>
 <ul>
@@ -1990,12 +2019,14 @@ firmware rather than something you are doing wrong, and it is on the list to fix
 </tbody>
 </table>
 <p>You'll see faint "breathing" grip handles on the edges — they show you where to swipe. A tap on the left, right or bottom grip opens the same thing as the swipe.</p>
-<p>!!! note "This is the short version"
-    <a href="../reference/gestures/">Gestures &amp; Controls</a> is the authoritative list and
-    covers the top-bar selectors, the drawer and the spectrum gestures as well.
-    The four rows above are a summary for getting started — <strong>if the two ever
-    disagree, the reference page is right</strong>, and a change to the gestures
-    belongs there first.</p>
+<div class="admonition note">
+<p class="admonition-title">This is the short version</p>
+<p><a href="../reference/gestures/">Gestures &amp; Controls</a> is the authoritative list and
+covers the top-bar selectors, the drawer and the spectrum gestures as well.
+The four rows above are a summary for getting started — <strong>if the two ever
+disagree, the reference page is right</strong>, and a change to the gestures
+belongs there first.</p>
+</div>
 <h2 id="step-7-start-listening">Step 7: Start Listening<a class="headerlink" href="#step-7-start-listening" title="Permanent link">&para;</a></h2>
 <p>You're now receiving. The <strong>spectrum</strong> shows signal strength across the band, and the <strong>waterfall</strong> scrolls down showing signal activity over time.</p>
 <ul>
@@ -2035,25 +2066,22 @@ again unless something goes badly wrong. The version on the bottom bar turns
 amber when a newer one exists; tap it, choose <strong>Download now</strong>, and then
 <strong>Restart now</strong> when it suits you — nothing is fetched or installed until you
 ask for it.</p>
-<p>!!! warning "v1.15.0 needs a USB-C cable, once"</p>
-<div class="highlight"><pre><span></span><code>v1.15.0 reclaims 2.81 MB of flash that had never been used, and that means
+<div class="admonition warning">
+<p class="admonition-title">v1.15.0 needs a USB-C cable, once</p>
+<p>v1.15.0 reclaims 2.81 MB of flash that had never been used, and that means
 rewriting the partition table — something an over-the-air update cannot do,
 by design. It is the only release that needs the cable, and afterwards
-over-the-air updates work as before, with more than twice the room.
-
-So v1.15.0 comes as a **flasher download**: the same USB-C data cable and
-the same script you used to install the firmware the first time.
-
-If you tap the update notice instead, it will simply fail — there is no
-over-the-air image to fetch, on purpose.
-
-**Your settings, memories, QSO log and LoTW certificate are kept.** Press
-**Enter** at the flash-type prompt — not **E**, which erases everything
-including your LoTW private key.
-
-You will not have to remember this. When that release appears, the update
-window tells you instead of offering a download.
-</code></pre></div>
+over-the-air updates work as before, with more than twice the room.</p>
+<p>So v1.15.0 comes as a <strong>flasher download</strong>: the same USB-C data cable and
+the same script you used to install the firmware the first time.</p>
+<p>If you tap the update notice instead, it will simply fail — there is no
+over-the-air image to fetch, on purpose.</p>
+<p><strong>Your settings, memories, QSO log and LoTW certificate are kept.</strong> Press
+<strong>Enter</strong> at the flash-type prompt — not <strong>E</strong>, which erases everything
+including your LoTW private key.</p>
+<p>You will not have to remember this. When that release appears, the update
+window tells you instead of offering a download.</p>
+</div>
 <p>When a newer release is available, the version at the bottom of the screen
 changes to show it, in light green, and breathes gently so you notice it:</p>
 <div class="highlight"><pre><span></span><code>v1.14.3 -&gt; v1.14.4 ?

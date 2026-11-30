@@ -1204,6 +1204,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../usb-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB Hub, Mouse & Keyboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../settings/" class="md-nav__link">
         
   
@@ -1854,12 +1882,13 @@ arrives.</p>
 <li><strong>Manual set</strong> — enter time manually via the settings drawer</li>
 </ol>
 <p>GPS and SNTP are the accurate sources and are used whenever present; if you're offline with neither, the panadapter falls back to the RTC (or FT8-derived / manual). The Unit GPS outranks the others while it has a fresh lock — see <a href="#unit-gps-time-source-porta">Unit GPS Time Source</a>.</p>
-<p>!!! note "Both GPS sources show <code>UTC(GPS)</code>"</p>
-<div class="highlight"><pre><span></span><code>A Unit GPS and a GPS-disciplined QMX are both GPS, so the clock suffix is
-the same word for both. Which one you have is told apart by the **GPS
-indicator** on the bottom bar (see [Bottom Bar Time Display](#7-bottom-bar-time-display))
-and by the apply lines in the log, not by a different suffix.
-</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Both GPS sources show <code>UTC(GPS)</code></p>
+<p>A Unit GPS and a GPS-disciplined QMX are both GPS, so the clock suffix is
+the same word for both. Which one you have is told apart by the <strong>GPS
+indicator</strong> on the bottom bar (see <a href="#7-bottom-bar-time-display">Bottom Bar Time Display</a>)
+and by the apply lines in the log, not by a different suffix.</p>
+</div>
 <h3 id="unit-gps-time-source-porta">Unit GPS Time Source (PORT.A)<a class="headerlink" href="#unit-gps-time-source-porta" title="Permanent link">&para;</a></h3>
 <p>With <strong>Settings -&gt; Device -&gt; Port mode</strong> set to <em>Unit GPS v1.1</em>, the M5Stack Unit GPS on PORT.A disciplines the clock. It is the only offline source that brings the <strong>date</strong> with it, so it answers the "Is today's date right?" question by itself.</p>
 <table>
@@ -1921,32 +1950,28 @@ and by the apply lines in the log, not by a different suffix.
 </table>
 <p>Locking takes 30 s to a few minutes from cold with a clear sky. <strong>Switch the mode before plugging the GPS in</strong> (enable-then-plug); see <a href="../settings/">Settings</a> for why.</p>
 <h3 id="module-gps-v21-on-the-30-pin-bus">Module GPS v2.1 on the 30-pin bus<a class="headerlink" href="#module-gps-v21-on-the-30-pin-bus" title="Permanent link">&para;</a></h3>
-<p>!!! warning "Works, but there is no control for it on screen"</p>
-<div class="highlight"><pre><span></span><code>A **Module GPS v2.1 (M5Stack M003-V21)** stacked on the 30-pin bus is
+<div class="admonition warning">
+<p class="admonition-title">Works, but there is no control for it on screen</p>
+<p>A <strong>Module GPS v2.1 (M5Stack M003-V21)</strong> stacked on the 30-pin bus is
 handled by the same driver as the Unit GPS — it is the same AT6668
 receiver, and the only difference is which pin the data arrives on
 (GPIO38). The receiver has now been run on hardware and delivers NMEA, but
 there is still no control for it on screen: it is switched on over the API
-only:
-
-```
-POST /api/cmd   {"action":"gnss_mbus","on":true}
-```
-
-**Set DIP switch 6 on the module — the first switch of the group the
-silkscreen labels "RXD" — and leave every other switch off.** The groups
+only:</p>
+<div class="highlight"><pre><span></span><code>POST /api/cmd   {"action":"gnss_mbus","on":true}
+</code></pre></div>
+<p><strong>Set DIP switch 6 on the module — the first switch of the group the
+silkscreen labels "RXD" — and leave every other switch off.</strong> The groups
 are named from the host's side, not the module's: the module's data output
-drives the host's *receive* line, so it is the RXD group that selects it.
-The TXD group produces nothing at all.
-
-Being on the 30-pin bus, it does not conflict with the PORT.A relay, so
-both can be fitted at once.
-
-Measured on the bench with the antenna at a window: a lock, a fix 64 ms
+drives the host's <em>receive</em> line, so it is the RXD group that selects it.
+The TXD group produces nothing at all.</p>
+<p>Being on the 30-pin bus, it does not conflict with the PORT.A relay, so
+both can be fitted at once.</p>
+<p>Measured on the bench with the antenna at a window: a lock, a fix 64 ms
 old, about 530 bytes per second of well-formed NMEA, and the clock
 taking it every second. Indoors it sat without a fix for three minutes,
-which is normal for this receiver.
-</code></pre></div>
+which is normal for this receiver.</p>
+</div>
 <h3 id="2-offline-pota-portable">2. Offline (POTA / Portable)<a class="headerlink" href="#2-offline-pota-portable" title="Permanent link">&para;</a></h3>
 <p>If you're operating <strong>without WiFi</strong> (POTA, portable, SOTA):</p>
 <ol>
@@ -1962,53 +1987,49 @@ which is normal for this receiver.
 <li>Optional: if your QMX has GPS, the panadapter syncs the RTC from QMX GPS every 5 minutes</li>
 </ol>
 <p>No internet needed — FT8 timing works offline.</p>
-<p>!!! note "Why step 4 says that"</p>
-<div class="highlight"><pre><span></span><code>Earlier versions took the time from a GPS-less QMX when there was no WiFi,
+<div class="admonition note">
+<p class="admonition-title">Why step 4 says that</p>
+<p>Earlier versions took the time from a GPS-less QMX when there was no WiFi,
 which meant switching the radio on in the field replaced your accurate RTC
 time with the radio's 00:00 — and FT8 stopped decoding. Reported by
 Don WB0LQW. The Tab5's supercap RTC is the better clock of the two offline,
-so it now wins, and the radio gets set from it.
-
-If you have no accurate time at all — the RTC was never set, or it has been
-unpowered for more than a day or two — then a QMX reading *is* used, because
+so it now wins, and the radio gets set from it.</p>
+<p>If you have no accurate time at all — the RTC was never set, or it has been
+unpowered for more than a day or two — then a QMX reading <em>is</em> used, because
 something is better than nothing. Failing that, set the clock by hand
-(**FT8 -&gt; Options -&gt; Sync Time**), which also accepts seconds.
-</code></pre></div>
-<p>!!! warning "The date is checked separately from the time"</p>
-<div class="highlight"><pre><span></span><code>The QMX, its GPS and the hours/minutes/seconds boxes all give only a
-**time of day**. If the Tab5 has been off longer than its clock lasts and
+(<strong>FT8 -&gt; Options -&gt; Sync Time</strong>), which also accepts seconds.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">The date is checked separately from the time</p>
+<p>The QMX, its GPS and the hours/minutes/seconds boxes all give only a
+<strong>time of day</strong>. If the Tab5 has been off longer than its clock lasts and
 there is no internet, the date it has is simply the last day it was used —
 so a perfectly set time can still be logged under the wrong day.
-Reported by Don WB0LQW, whose POTA log came out two days behind.
-
-So when the date cannot be checked, the Tab5 asks about a minute after it
-starts: **"Is today's date right?"** Step it with **- day / + day** if
-needed and tap **This date is right**. If the Tab5 asked by itself and
-WiFi then comes up, the question closes by itself; if **you** opened the
+Reported by Don WB0LQW, whose POTA log came out two days behind.</p>
+<p>So when the date cannot be checked, the Tab5 asks about a minute after it
+starts: <strong>"Is today's date right?"</strong> Step it with <strong>- day / + day</strong> if
+needed and tap <strong>This date is right</strong>. If the Tab5 asked by itself and
+WiFi then comes up, the question closes by itself; if <strong>you</strong> opened the
 window to change the date, it stays open until you are done with it. QSOs
-are still logged if you do not answer — nothing is ever held back.
-
-The Tab5's own clock surviving a power-off is **not** taken as proof that
+are still logged if you do not answer — nothing is ever held back.</p>
+<p>The Tab5's own clock surviving a power-off is <strong>not</strong> taken as proof that
 the date is right. That clock keeps running as long as its small battery
 holds, but it says nothing about who last wrote it — another firmware
 flashed onto the same Tab5 can leave a date decades out with the battery
 perfectly healthy, which is what happened to royord. The clock is trusted
 only when this firmware's own record agrees with it, the clock has not
 gone backwards since that record, and the gap is short enough that
-somebody has plausibly been watching.
-
-The **Unit GPS on PORT.A is the exception**: its sentences carry the
+somebody has plausibly been watching.</p>
+<p>The <strong>Unit GPS on PORT.A is the exception</strong>: its sentences carry the
 satellite date, so the date is verified by the fix itself and the question
 never has to be asked. See
-[Unit GPS Time Source](#unit-gps-time-source-porta).
-
-The **Set and Sync the Clock** window also shows the date on its second
-line, marked *(unverified)* when it has not been checked. Tap that line to
-change it.
-
-**The main screen does not show the date at all.** For every place it
-*is* shown, see [Where to see the DATE](#7b-where-to-see-the-date).
-</code></pre></div>
+<a href="#unit-gps-time-source-porta">Unit GPS Time Source</a>.</p>
+<p>The <strong>Set and Sync the Clock</strong> window also shows the date on its second
+line, marked <em>(unverified)</em> when it has not been checked. Tap that line to
+change it.</p>
+<p><strong>The main screen does not show the date at all.</strong> For every place it
+<em>is</em> shown, see <a href="#7b-where-to-see-the-date">Where to see the DATE</a>.</p>
+</div>
 <h3 id="3-wifi-sntp">3. WiFi + SNTP<a class="headerlink" href="#3-wifi-sntp" title="Permanent link">&para;</a></h3>
 <p>When WiFi is active:</p>
 <ol>
@@ -2017,15 +2038,16 @@ change it.
 <li>Sets the system clock and writes it to the Tab5 RTC</li>
 <li>Checks periodically (~hourly) and re-syncs if time has drifted</li>
 </ol>
-<p>!!! info "New in v1.20.3 — the hourly sync no longer throws away the fraction"</p>
-<div class="highlight"><pre><span></span><code>Each SNTP sync used to set the clock to the **whole second below** the real
+<div class="admonition info">
+<p class="admonition-title">New in v1.20.3 — the hourly sync no longer throws away the fraction</p>
+<p>Each SNTP sync used to set the clock to the <strong>whole second below</strong> the real
 time, so it left you up to a second slow until the next one, with a fresh
 error every hour. On a Tab5 with its own GPS this was invisible: the
 satellite put it right within the second, which is what the hourly
-*"Unit-GPS off SNTP by 890 ms"* line in the log actually was. **A Tab5 with
-no GPS of its own had nothing to put it right**, and that error went
-straight into FT8 and WSPR slot timing. The sub-second is now kept.
-</code></pre></div>
+<em>"Unit-GPS off SNTP by 890 ms"</em> line in the log actually was. <strong>A Tab5 with
+no GPS of its own had nothing to put it right</strong>, and that error went
+straight into FT8 and WSPR slot timing. The sub-second is now kept.</p>
+</div>
 <p>SNTP sync is <strong>automatic</strong> — you don't need to do anything. The bottom bar shows the current time (updates every second).</p>
 <h3 id="4-qmx-gps-time-sync-auto-detected">4. QMX GPS Time Sync (auto-detected)<a class="headerlink" href="#4-qmx-gps-time-sync-auto-detected" title="Permanent link">&para;</a></h3>
 <p>If your QMX has <strong>internal GPS</strong> (QMX+ models often do), there is <strong>nothing to enable</strong> — the Tab5 detects it automatically:</p>
@@ -2034,68 +2056,75 @@ straight into FT8 and WSPR slot timing. The sub-second is now kept.
 <li>It then catches the QMX's <code>TM;</code> seconds <em>flip</em> (the true GPS second boundary) and <strong>phase-locks the clock to that edge</strong> (~10 ms, drift-free), not just to the whole second. Re-locks every 5 minutes.</li>
 <li>On older radio firmware, or a radio with no GPS, there is no <code>GP;</code> answer. Then the <code>TM;</code> flip is compared against SNTP: if they agree tightly — <strong>and the Tab5 has not itself set that radio's clock</strong> — the QMX is flagged GPS-disciplined. If they don't agree (a non-GPS QMX with a free-running RTC), it's used only as a low-priority offline fallback, and the check is <strong>repeated every 5 minutes</strong> until it does agree.</li>
 </ol>
-<p>!!! info "New in v1.20.3 — a receiver that has a fix beats a radio that only claims one"</p>
-<div class="highlight"><pre><span></span><code>Three things changed here, after a QMX+ on the bench ran **3 h 17 m** behind
-for a whole day without the Tab5 correcting it.
-
-- **A GPS that is fitted but never locks no longer blocks the correction.**
+<div class="admonition info">
+<p class="admonition-title">New in v1.20.3 — a receiver that has a fix beats a radio that only claims one</p>
+<p>Three things changed here, after a QMX+ on the bench ran <strong>3 h 17 m</strong> behind
+for a whole day without the Tab5 correcting it.</p>
+<ul>
+<li><strong>A GPS that is fitted but never locks no longer blocks the correction.</strong>
   The radio reports a permanently fitted GPS from its own menu, and that
   report used to stop the Tab5 setting its clock — correctly, because an
   inference of ours once corrupted a good radio's clock. It now asks the
   radio what time it thinks it is, and if that disagrees with ours by more
-  than **60 seconds on two readings five minutes apart**, it sets the clock
+  than <strong>60 seconds on two readings five minutes apart</strong>, it sets the clock
   anyway and says so. Sixty seconds is far enough above the one-second
   write resolution that the disagreement cannot be our own correction
-  coming back.
-- **If your Tab5 has its own GPS and it is locked, the radio's clock is not
-  used at all.** Two receivers were both writing the clock, and the one
+  coming back.</li>
+<li><strong>If your Tab5 has its own GPS and it is locked, the radio's clock is not
+  used at all.</strong> Two receivers were both writing the clock, and the one
   with no fix was dragging the one with a fix — measured at 109 ms in a
-  single step. The locked receiver wins.
-- **A clock the Tab5 set can no longer make a radio look GPS-disciplined.**
+  single step. The locked receiver wins.</li>
+<li><strong>A clock the Tab5 set can no longer make a radio look GPS-disciplined.</strong>
   It never could when the radio stayed silent about its GPS; it could when
-  the radio claimed one.
-
-None of this makes an unlocked GPS work. A QMX+ whose GPS never gets a fix
+  the radio claimed one.</li>
+</ul>
+<p>None of this makes an unlocked GPS work. A QMX+ whose GPS never gets a fix
 is usually an antenna matter, and the firmware was only failing to paper
-over it.
-</code></pre></div>
-<p>!!! note "Why the time still comes from <code>TM;</code> when <code>GP;</code> is the receiver"</p>
-<div class="highlight"><pre><span></span><code>`GP;` is asked for the **date** and for the GPS answer, not for the clock
+over it.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Why the time still comes from <code>TM;</code> when <code>GP;</code> is the receiver</p>
+<p><code>GP;</code> is asked for the <strong>date</strong> and for the GPS answer, not for the clock
 phase. Measured on the bench against a reference: the second boundary
-`GP;` reports is roughly **a second behind** UTC, because a GPS receiver
+<code>GP;</code> reports is roughly <strong>a second behind</strong> UTC, because a GPS receiver
 emits the sentence for one second during the next one. The radio's own
-clock, set from the satellite at power-on, is within about **100 ms** —
+clock, set from the satellite at power-on, is within about <strong>100 ms</strong> —
 an order of magnitude better. So the date comes from the receiver and the
-phase comes from the radio, each from whichever is actually good at it.
-</code></pre></div>
-<p>!!! note "A GPS that locks late is no longer missed (v1.16.3)"
-    Before v1.16.3 that check ran <strong>once</strong>, about 45 seconds after boot, and its
-    verdict stuck for the whole session. A receiver still hunting for satellites
-    at that moment was written off as "no GPS" and never looked at again, short
-    of a reboot. That is not a rare case: a cold start, or an antenna that has
-    just been moved, can easily take longer than 45 seconds.</p>
-<div class="highlight"><pre><span></span><code>Measured on the bench: a QMX+ with a genuine fix failed the one-shot three
-times, then locked — and the panadapter picked it up **25 minutes after
-boot**, which the old code could never have reached. If your GPS takes its
-time, you no longer have to do anything.
-</code></pre></div>
+phase comes from the radio, each from whichever is actually good at it.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">A GPS that locks late is no longer missed (v1.16.3)</p>
+<p>Before v1.16.3 that check ran <strong>once</strong>, about 45 seconds after boot, and its
+verdict stuck for the whole session. A receiver still hunting for satellites
+at that moment was written off as "no GPS" and never looked at again, short
+of a reboot. That is not a rare case: a cold start, or an antenna that has
+just been moved, can easily take longer than 45 seconds.</p>
+<p>Measured on the bench: a QMX+ with a genuine fix failed the one-shot three
+times, then locked — and the panadapter picked it up <strong>25 minutes after
+boot</strong>, which the old code could never have reached. If your GPS takes its
+time, you no longer have to do anything.</p>
+</div>
 <p>A GPS-disciplined QMX shows <strong>UTC(GPS)</strong> in the bottom bar and is a top-tier source (as good as SNTP); a non-GPS QMX shows <strong>UTC(QMX)</strong> and only helps when offline.</p>
-<p>!!! note "Why step 2 asks who set the clock"
-    The Tab5 pushes its own time into a non-GPS QMX to set that radio's clock —
-    which leaves the radio agreeing with the Tab5 <em>because the Tab5 put it
-    there</em>. Until v1.8.5 a close-enough agreement was taken as proof of GPS, so a
-    radio with no GPS at all could be labelled <code>UTC(GPS)</code>, and worse, the Tab5
-    then stopped maintaining the clock of the one radio that had no other source.
-    A clock the Tab5 has set is no longer accepted as evidence about itself. The
-    flag clears when the radio's clock is plainly its own again — a QMX's clock is
-    not kept across a power cycle, so switching it off and on is what re-arms
-    detection.</p>
-<p>!!! note "The label needs the radio to still be there"
-    A remembered verdict says <em>this radio is GPS-disciplined</em>, not <em>GPS is
-    keeping time right now</em>. With the QMX unplugged the Tab5 has no GPS of its
-    own, so the label falls back to whatever is actually in charge — usually
-    <code>UTC(NTP)</code>. Reported by Don N2VGU, whose Tab5 read <code>UTC(GPS)</code> with the radio
-    disconnected; the time was correct throughout, only the label was wrong.</p>
+<div class="admonition note">
+<p class="admonition-title">Why step 2 asks who set the clock</p>
+<p>The Tab5 pushes its own time into a non-GPS QMX to set that radio's clock —
+which leaves the radio agreeing with the Tab5 <em>because the Tab5 put it
+there</em>. Until v1.8.5 a close-enough agreement was taken as proof of GPS, so a
+radio with no GPS at all could be labelled <code>UTC(GPS)</code>, and worse, the Tab5
+then stopped maintaining the clock of the one radio that had no other source.
+A clock the Tab5 has set is no longer accepted as evidence about itself. The
+flag clears when the radio's clock is plainly its own again — a QMX's clock is
+not kept across a power cycle, so switching it off and on is what re-arms
+detection.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">The label needs the radio to still be there</p>
+<p>A remembered verdict says <em>this radio is GPS-disciplined</em>, not <em>GPS is
+keeping time right now</em>. With the QMX unplugged the Tab5 has no GPS of its
+own, so the label falls back to whatever is actually in charge — usually
+<code>UTC(NTP)</code>. Reported by Don N2VGU, whose Tab5 read <code>UTC(GPS)</code> with the radio
+disconnected; the time was correct throughout, only the label was wrong.</p>
+</div>
 <h3 id="5-setting-the-time-by-hand">5. Setting the time by hand<a class="headerlink" href="#5-setting-the-time-by-hand" title="Permanent link">&para;</a></h3>
 <p><strong>There is no "Set Manual Time" control in the settings drawer.</strong> Earlier versions of this
 guide said there was, and there never has been on recent firmware — Don WB0LQW went looking
@@ -2233,11 +2262,13 @@ every fix, the second line carries no <code>(unverified)</code> marker, and the 
 today's date right?"</em> question never appears at all — that question exists for
 stations <strong>without</strong> a GPS.</p>
 <p>Your QSOs are logged with the satellite date whether or not it is on screen.</p>
-<p>!!! tip "If the GPS page shows a dash for the date"
-    <code>UT date</code> is filled from every well-formed RMC sentence, including one sent
-    before the receiver has a fix. So a page showing <strong>Validity A</strong> cannot also
-    show <code>-</code> for the date. If you ever see that combination, it is a fault worth
-    reporting.</p>
+<div class="admonition tip">
+<p class="admonition-title">If the GPS page shows a dash for the date</p>
+<p><code>UT date</code> is filled from every well-formed RMC sentence, including one sent
+before the receiver has a fix. So a page showing <strong>Validity A</strong> cannot also
+show <code>-</code> for the date. If you ever see that combination, it is a fault worth
+reporting.</p>
+</div>
 <p><em>Two operators have gone looking for the date and not found it — Don WB0LQW,
 whose log ran two days behind before the Unit GPS path existed, and Greg ZL4GW,
 who fitted one and reasonably assumed he had missed a setting.</em></p>

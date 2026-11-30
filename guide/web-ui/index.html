@@ -1437,6 +1437,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../usb-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB Hub, Mouse & Keyboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../settings/" class="md-nav__link">
         
   
@@ -2385,7 +2413,7 @@ device - so the two screens can never disagree about who is on the air.</p>
 <ul>
 <li><strong>Amber</strong> is a POTA activation, <strong>green</strong> an RBN (CW skimmer) spot, and <strong>grey</strong>
   a station you have already worked <em>on this band</em>.</li>
-<li>Spots fade with age and are gone at 30 minutes, exactly as on the Tab5.</li>
+<li>Spots fade with age and are gone at 10 minutes, exactly as on the Tab5.</li>
 <li><strong>Click a callsign to tune to it</strong> - frequency <em>and</em> mode (CW, DiGi, or USB/LSB
   by band). Bandwidth is deliberately left alone: the QMX keeps a filter per mode.
   The view centres on the station <em>(v2.1.1)</em>, the same as a spot tap on the Tab5.</li>
@@ -2546,10 +2574,12 @@ Options panel).</p>
 </ul>
 <p>A skipped caller is written to the log with the reason, so a station missing
 from the robot's choices can be explained afterwards rather than guessed at.</p>
-<p>!!! note "Skip is in the browser only, for now"
-    The Tab5's own Mid-QSO row is four buttons wide to the pixel, and a fifth
-    needs the row re-measured on the glass rather than re-guessed. Randy asked
-    for the web page, so that is where it is.</p>
+<div class="admonition note">
+<p class="admonition-title">Skip is in the browser only, for now</p>
+<p>The Tab5's own Mid-QSO row is four buttons wide to the pixel, and a fifth
+needs the row re-measured on the glass rather than re-guessed. Randy asked
+for the web page, so that is where it is.</p>
+</div>
 <p><em>Randy N4OPI asked for Skip, 21 October 2026.</em></p>
 <p><strong>Pause</strong> is the one to reach for when you want to listen on your own slot: to
 check the frequency is still clear, or to hear whether the station is really
@@ -2731,17 +2761,17 @@ stronger alternative whenever it is reachable. Leave it empty and nothing
 changes, so nobody who does not need this is affected.</p>
 <p>Both this field and <strong>Network name</strong> list the networks your Tab5 actually
 remembers, under the field itself. Only a name from that list will work.</p>
-<p>!!! warning "v1.16.3 — the field was there but it did almost nothing"</p>
-<div class="highlight"><pre><span></span><code>In v1.16.3 the preference was only consulted after the Tab5 had **failed**
+<div class="admonition warning">
+<p class="admonition-title">v1.16.3 — the field was there but it did almost nothing</p>
+<p>In v1.16.3 the preference was only consulted after the Tab5 had <strong>failed</strong>
 to connect twice. So it worked when your usual network was down, and did
 nothing in the case it was written for: both networks up, the usual one
 answers immediately, and you wanted the other. It also did not take effect
 until the next reboot. If you set it on v1.16.3 and saw no difference, that
-is why — and it was not something you did wrong.
-
-**Fixed in v1.16.4**: the preference is read when the Tab5 connects, and
-saving it moves the Tab5 straight away *(Randy N4OPI)*.
-</code></pre></div>
+is why — and it was not something you did wrong.</p>
+<p><strong>Fixed in v1.16.4</strong>: the preference is read when the Tab5 connects, and
+saving it moves the Tab5 straight away <em>(Randy N4OPI)</em>.</p>
+</div>
 <p>If the preferred network does not answer, the Tab5 falls back to the strongest
 remembered one after a few seconds, so an unreachable preference costs you
 about ten seconds at start-up and nothing else. It is re-tried on every later
@@ -2824,20 +2854,20 @@ Chromium browsers only; it is not yet confirmed in Firefox <em>(Gyula HA3HZ)</em
 <ul>
 <li>
 <p><strong>Config download ↓</strong> — all settings as a text file (backup or transfer to another Tab5). It is also the way to change a stored credential by hand: an edited file uploaded back takes effect on the next upload with no restart.</p>
-<p>!!! danger "This file contains secrets in clear text"
-    It holds your <strong>WiFi password</strong>, your <strong>QRZ API key</strong>, your <strong>eQSL
-    password</strong> and your <strong>LoTW certificate and private key</strong> - all
-    readable, none of them obscured. Anyone who has the LoTW key can sign
-    contacts as you.</p>
-<div class="highlight"><pre><span></span><code>Treat it exactly like a password list. In particular, **do not attach
+<div class="admonition danger">
+<p class="admonition-title">This file contains secrets in clear text</p>
+<p>It holds your <strong>WiFi password</strong>, your <strong>QRZ API key</strong>, your <strong>eQSL
+password</strong> and your <strong>LoTW certificate and private key</strong> - all
+readable, none of them obscured. Anyone who has the LoTW key can sign
+contacts as you.</p>
+<p>Treat it exactly like a password list. In particular, <strong>do not attach
 it to a forum post, a GitHub issue or an email when asking for
-help** - that has already happened once. If you need to share
-settings for diagnosis, delete the `wifi_pass`, `qrz_key`,
-`eqsl_pass`, `lotw_cert` and `lotw_key` lines first; everything else
-in the file is harmless.
-
-The browser asks you to confirm before the download for this reason.
-</code></pre></div>
+help</strong> - that has already happened once. If you need to share
+settings for diagnosis, delete the <code>wifi_pass</code>, <code>qrz_key</code>,
+<code>eqsl_pass</code>, <code>lotw_cert</code> and <code>lotw_key</code> lines first; everything else
+in the file is harmless.</p>
+<p>The browser asks you to confirm before the download for this reason.</p>
+</div>
 <ul>
 <li><strong>Config upload ↑</strong> — restore settings from a backup file</li>
 <li><strong>SD Files</strong> — opens the <strong>microSD file browser</strong> (<code>http://&lt;tab5-ip&gt;/files</code>): browse the card from your computer without pulling it — download logs and config backups, upload files, delete</li>
@@ -2880,30 +2910,33 @@ The browser asks you to confirm before the download for this reason.
 <li><strong>Port mode</strong> — chooses what owns PORT.A, the same connector the relay below uses: <strong>Relay</strong> or <strong>Unit GPS v1.1</strong>. It sits directly above the relay row because it decides whether that row can do anything. Switching is applied live through the same sequencer the Tab5 drawer uses, so both screens always agree; a refusal comes back as <code>refused: PORT.A mode not changed: a relay pulse or power cycle is running, or the Unit GPS UART failed to start</code>, and the row snaps back to what the device is actually in. When <strong>Unit GPS</strong> owns the port the whole relay row greys out with the reason in its tooltip. See <a href="../settings/#port-mode-porta">Settings ▸ Port mode</a> and <a href="../time-sync/#unit-gps-time-source-porta">Unit GPS Time Source</a>.</li>
 <li>
 <p><strong>Power-cycle relay</strong> — pulses one of two Tab5 GPIO pins (GPIO53 or GPIO54) for a chosen level and duration. Wire an external relay's trigger input to the pin and its contacts to your QMX's PWR_ON/GND <strong>signals</strong>, and this lets you power-cycle the radio remotely — the piece a remote firmware upgrade otherwise needs someone at the bench for, since the QMX always needs a manual power cycle after a Tab5 flash.</p>
-<p>!!! warning "Experimenter feature — you fit the connector yourself"
-    <strong>The QMX does not have a PWR_ON/GND jack.</strong> Those signals have to be
-    extended from the main board out to a connector you add yourself. Do not
-    go looking for an existing socket, and do not connect them to some other
-    connector that looks plausible <em>(Randy N4OPI)</em>. Randy has documented the
-    whole modification, including a schematic — see
-    <a href="#power-cycle-relay-building-the-interface">Power-cycle relay: building the interface</a>
-    below.</p>
-<div class="highlight"><pre><span></span><code>Both pins are held as **driven outputs** from boot — they never float.
-From v1.11.3 they rest on the **inactive side of the active level you
-have chosen**, so a relay wired to them cannot be closed by the Tab5
+<p><strong>Power-cycle QMX</strong> runs the whole sequence: off-press, wait, on-press, then a check over CAT. The result shows beside the button. <strong>QMX responded</strong> means CAT dropped and came back, so the radio really went off and on. <strong>No response from QMX</strong> means it failed: either the radio did not come back, or CAT never dropped, which is what you see when nothing is wired to the relay or the press is too short to switch the QMX off <em>(v2.2.0; before it, an unwired relay also reported success)</em>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Experimenter feature — you fit the connector yourself</p>
+<p><strong>The QMX does not have a PWR_ON/GND jack.</strong> Those signals have to be
+extended from the main board out to a connector you add yourself. Do not
+go looking for an existing socket, and do not connect them to some other
+connector that looks plausible <em>(Randy N4OPI)</em>. Randy has documented the
+whole modification, including a schematic — see
+<a href="#power-cycle-relay-building-the-interface">Power-cycle relay: building the interface</a>
+below.</p>
+<p>Both pins are held as <strong>driven outputs</strong> from boot — they never float.
+From v1.11.3 they rest on the <strong>inactive side of the active level you
+have chosen</strong>, so a relay wired to them cannot be closed by the Tab5
 booting, crashing or being reflashed. Before v1.11.3 they always rested
-LOW, which for an active-Low setting meant the relay was held **closed**
-from power-on until the first pulse released it *(Randy N4OPI)*.
-Changing the active level re-applies the resting level immediately.
-
-!!! warning "Not while Port mode is Unit GPS"
-    The relay and the Unit GPS v1.1 are **the same two pins**, so only
-    one of them can be plugged in. With Port mode on **Unit GPS** the
-    row above is greyed, `gpio_pulse` and `gpio_power_cycle` answer
-    `PORT.A is in Unit GPS mode`, and nothing is driven — including the
-    pins resting. Switch back to **Relay** first (and unplug the GPS).
-    See [Port mode](settings.md#port-mode-porta).
-</code></pre></div>
+LOW, which for an active-Low setting meant the relay was held <strong>closed</strong>
+from power-on until the first pulse released it <em>(Randy N4OPI)</em>.
+Changing the active level re-applies the resting level immediately.</p>
+<div class="admonition warning">
+<p class="admonition-title">Not while Port mode is Unit GPS</p>
+<p>The relay and the Unit GPS v1.1 are <strong>the same two pins</strong>, so only
+one of them can be plugged in. With Port mode on <strong>Unit GPS</strong> the
+row above is greyed, <code>gpio_pulse</code> and <code>gpio_power_cycle</code> answer
+<code>PORT.A is in Unit GPS mode</code>, and nothing is driven — including the
+pins resting. Switch back to <strong>Relay</strong> first (and unplug the GPS).
+See <a href="../settings/#port-mode-porta">Port mode</a>.</p>
+</div>
+</div>
 <ul>
 <li><strong>Keyboard shortcuts</strong> — assign what the Tab5's snap-on keyboard does (see below)</li>
 <li><strong>Reset settings</strong> — clear stored settings back to defaults (see <a href="../../reference/troubleshooting/">Troubleshooting</a>)</li>
@@ -2920,23 +2953,23 @@ into a QMX that switches itself on.</em></p>
 the radio attached always leaves the QMX needing a manual power cycle. That one
 step is what otherwise keeps a remote station from being upgradeable from
 another room — or another country.</p>
-<p>!!! warning "Use G53, not G54 — the drawing below is REV 1.0, corrected"
-    The schematic reproduced here is Randy's <strong>REV 1.0</strong> (2026-09-07) and draws
-    the Grove plug's <strong><code>G54</code></strong> going to R1. <strong>Wire it to <code>G53</code> instead.</strong> The
-    copy below is marked up with that correction — the ring on the P1 pin and
-    the red band along the bottom are added here, not part of his drawing.</p>
-<div class="highlight"><pre><span></span><code>`G54` is the same pin the **M5Stack Unit GPS v1.1** receives on, and both
-are on PORT.A — the one 4-pin socket. A relay interface on `G54` therefore
+<div class="admonition warning">
+<p class="admonition-title">Use G53, not G54 — the drawing below is REV 1.0, corrected</p>
+<p>The schematic reproduced here is Randy's <strong>REV 1.0</strong> (2026-09-07) and draws
+the Grove plug's <strong><code>G54</code></strong> going to R1. <strong>Wire it to <code>G53</code> instead.</strong> The
+copy below is marked up with that correction — the ring on the P1 pin and
+the red band along the bottom are added here, not part of his drawing.</p>
+<p><code>G54</code> is the same pin the <strong>M5Stack Unit GPS v1.1</strong> receives on, and both
+are on PORT.A — the one 4-pin socket. A relay interface on <code>G54</code> therefore
 sits across the GPS's transmitter, and there is no setting that gets you
 out of it: "Relay: drive only the selected pin" protects the pin you did
-**not** select. See
-[Settings ▸ Sharing PORT.A](settings.md#port-mode-porta).
-
-Nothing else in the drawing changes — same two components, same jack, same
+<strong>not</strong> select. See
+<a href="../settings/#port-mode-porta">Settings ▸ Sharing PORT.A</a>.</p>
+<p>Nothing else in the drawing changes — same two components, same jack, same
 patch lead. Randy has issued a revised drawing; look in the
-[QRPLabs groups.io **Files** area](https://groups.io/g/QRPLabs/files) for
-his current version, which will carry the change in the artwork itself.
-</code></pre></div>
+<a href="https://groups.io/g/QRPLabs/files">QRPLabs groups.io <strong>Files</strong> area</a> for
+his current version, which will carry the change in the artwork itself.</p>
+</div>
 <p><img alt="Schematic: M5Stack Tab5 power switch for QRP Labs QMX(+), REV 1.0 with a correction marked on it — wire G53, not the G54 the drawing shows — a 4-pin Grove plug on the Tab5's EXT socket feeds a 100 ohm resistor into a PC817C optoisolator, whose output drives a 3.5 mm stereo jack on the module, reaching a 2.5 mm TRS jack wired to PWR_ON and GND inside the radio through a patch lead" src="../../img/relay-schematic-n4opi.png" /></p>
 <h4 id="parts">Parts<a class="headerlink" href="#parts" title="Permanent link">&para;</a></h4>
 <table>
@@ -3003,18 +3036,19 @@ save; it is remembered from v1.10.9 on.</p>
 <p>If a Unit GPS shares the socket, also tick <strong>Relay: drive only the selected
 pin</strong> (v1.20.2) so relay mode stops holding <code>G54</code> as a driven output against
 the GPS's transmitter.</p>
-<p>!!! note "Why the bottom-edge Dupont pins are not offered"
-    A neater cable run would leave the Tab5's bottom edge rather than the side,
-    and Randy asked about exposing <code>G0</code>, <code>G1</code>, <code>G49</code> and <code>G50</code> for it — then
-    talked himself out of it in the same message: <em>"The Dupont connector isn't
-    keyed, so a person could make a disastrous mistake if they are also trying
-    to power the Tab5 using the 12V IN pin."</em></p>
-<div class="highlight"><pre><span></span><code>There is a second reason he could not have known: **`G0` and `G1` are the
-I2C bus for the snap-on keyboard**, so a relay pulse there would fight a
-keyboard on any Tab5 that has one. `G53` and `G54` are on a keyed connector
+<div class="admonition note">
+<p class="admonition-title">Why the bottom-edge Dupont pins are not offered</p>
+<p>A neater cable run would leave the Tab5's bottom edge rather than the side,
+and Randy asked about exposing <code>G0</code>, <code>G1</code>, <code>G49</code> and <code>G50</code> for it — then
+talked himself out of it in the same message: <em>"The Dupont connector isn't
+keyed, so a person could make a disastrous mistake if they are also trying
+to power the Tab5 using the 12V IN pin."</em></p>
+<p>There is a second reason he could not have known: <strong><code>G0</code> and <code>G1</code> are the
+I2C bus for the snap-on keyboard</strong>, so a relay pulse there would fight a
+keyboard on any Tab5 that has one. <code>G53</code> and <code>G54</code> are on a keyed connector
 and are held as driven outputs from boot, which is what makes them safe to
-hand to people — so those two are the only pins the firmware will pulse.
-</code></pre></div>
+hand to people — so those two are the only pins the firmware will pulse.</p>
+</div>
 <h3 id="keyboard-shortcuts">Keyboard shortcuts<a class="headerlink" href="#keyboard-shortcuts" title="Permanent link">&para;</a></h3>
 <p><strong>Misc ▸ Keyboard shortcuts</strong> assigns what the Tab5's snap-on keyboard
 does. Each row is a modifier, a key and an action; <strong>Add shortcut</strong> makes a new
@@ -3027,17 +3061,21 @@ the defaults, so it is free for your own bindings.</p>
 <p>The editor is here rather than on the Tab5 for a simple reason: assigning
 shortcuts is a setup job done once, and doing it on the Tab5 would mean typing
 on the very keyboard you are configuring.</p>
-<p>!!! note "Nothing that transmits can be bound"
-    A button you deliberately press is one thing; a two-key combination that a
-    slipped finger can produce is another.</p>
+<div class="admonition note">
+<p class="admonition-title">Nothing that transmits can be bound</p>
+<p>A button you deliberately press is one thing; a two-key combination that a
+slipped finger can produce is another.</p>
+</div>
 <h2 id="tab5shot-what-the-screen-looks-like-right-now">Tab5Shot - what the screen looks like right now<a class="headerlink" href="#tab5shot-what-the-screen-looks-like-right-now" title="Permanent link">&para;</a></h2>
 <p><strong>Tab5 screenshot</strong> in the <strong>Misc</strong> menu opens a live <code>/ss.bmp</code> capture of the Tab5's
 screen in a new tab, and <strong>(save PNG)</strong> beside it saves one as a file. It is the quickest way to put what you are seeing into a
 bug report or a message to the group, without a camera and without reaching for
 the device.</p>
-<p>!!! note "It stops animations while it reads"
-    The capture comes from the live framebuffer, so the waterfall pauses for the
-    moment it takes. Nothing else is affected.</p>
+<div class="admonition note">
+<p class="admonition-title">It stops animations while it reads</p>
+<p>The capture comes from the live framebuffer, so the waterfall pauses for the
+moment it takes. Nothing else is affected.</p>
+</div>
 <h2 id="config-backup-restore-and-edit">Config backup, restore and edit<a class="headerlink" href="#config-backup-restore-and-edit" title="Permanent link">&para;</a></h2>
 <p><strong>Config download ↓</strong> and <strong>Config upload ↑</strong> in the <strong>Files</strong> menu save every setting to
 a plain text file, so you can edit it on a PC, put it back, or share part of it.</p>
@@ -3073,10 +3111,12 @@ sections:</p>
 sections actually present in the file change; everything else is left alone, and
 unknown keys are ignored, so a file from a newer firmware still loads. Memory
 channels apply at once, other settings after a restart.</p>
-<p>!!! danger "The file contains your passwords in clear text"
-    It holds your <strong>WiFi password</strong> and your <strong>QRZ and eQSL credentials</strong>
-    unencrypted, because it is meant to work as a complete backup. Keep it
-    private, and strip those lines before sending the file to anyone.</p>
+<div class="admonition danger">
+<p class="admonition-title">The file contains your passwords in clear text</p>
+<p>It holds your <strong>WiFi password</strong> and your <strong>QRZ and eQSL credentials</strong>
+unencrypted, because it is meant to work as a complete backup. Keep it
+private, and strip those lines before sending the file to anyone.</p>
+</div>
 <p>Three things it is good for:</p>
 <ol>
 <li><strong>Back up before a clean flash.</strong> Config down, erase and flash, Config up -

@@ -992,6 +992,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../guide/usb-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB Hub, Mouse & Keyboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../guide/settings/" class="md-nav__link">
         
   
@@ -3124,18 +3152,20 @@ tunnel.</p>
 <p>The actions that <strong>stop</strong> something are never interlocked: <code>tune_stop</code>,
 <code>rtty_stop</code>, <code>cw_cancel</code>, <code>js8_text_cancel</code>, and <code>qso_override</code> with <code>cancel</code>,
 <code>pause</code> or <code>skip</code>. Refusing a stop would leave a transmitter on the air.</p>
-<p>!!! warning "It is not a login"
-    It stops the internet. It does not stop anyone else on your WiFi - they are
-    on the same subnet and they pass. The peer address is read from the TCP
-    connection, so <code>X-Forwarded-For</code> and friends cannot fake it, and that also
-    means a reverse proxy on your LAN passes as a local caller - as does
-    anything behind a router that translates addresses (NAT) on the way in,
-    because the address the Tab5 reads is then the router's. No socket-based
-    check can see past a translating router. For real remote
-    access put the Tab5 behind a VPN, a tunnel or a proxy that does the
-    authentication, and leave this on as the second lock. Over plain HTTP a
-    password would cross in clear and the token could be replayed to key your
-    transmitter.</p>
+<div class="admonition warning">
+<p class="admonition-title">It is not a login</p>
+<p>It stops the internet. It does not stop anyone else on your WiFi - they are
+on the same subnet and they pass. The peer address is read from the TCP
+connection, so <code>X-Forwarded-For</code> and friends cannot fake it, and that also
+means a reverse proxy on your LAN passes as a local caller - as does
+anything behind a router that translates addresses (NAT) on the way in,
+because the address the Tab5 reads is then the router's. No socket-based
+check can see past a translating router. For real remote
+access put the Tab5 behind a VPN, a tunnel or a proxy that does the
+authentication, and leave this on as the second lock. Over plain HTTP a
+password would cross in clear and the token could be replayed to key your
+transmitter.</p>
+</div>
 <h2 id="ft8-endpoints">FT8 Endpoints<a class="headerlink" href="#ft8-endpoints" title="Permanent link">&para;</a></h2>
 <p>The decode list is <code>GET /api/decodes</code> (above). Transmit from the browser is
 limited to <code>POST /api/cmd {"action":"cq_start"}</code>; there is no endpoint that sends
@@ -3388,11 +3418,13 @@ about <strong>10 fps</strong>.</p>
 <p><strong>Audio frame</strong> (sent only while a client has asked to listen): byte <code>0</code> is
 <code>0x03</code>, bytes <code>2–3</code> a sequence number, bytes <code>4–5</code> the sample rate (12000), and
 from byte <code>6</code> the samples, µ-law, mono.</p>
-<p>!!! warning "One client at a time"
-    A second connection takes the stream over from the first, which receives
-    one frame of type <code>0x02</code>. Opening the web UI in two tabs is enough to do it.
-    A connect can also be refused when the Tab5 is short of memory; try again
-    after 2 seconds.</p>
+<div class="admonition warning">
+<p class="admonition-title">One client at a time</p>
+<p>A second connection takes the stream over from the first, which receives
+one frame of type <code>0x02</code>. Opening the web UI in two tabs is enough to do it.
+A connect can also be refused when the Tab5 is short of memory; try again
+after 2 seconds.</p>
+</div>
 <h2 id="noise-reduction">Noise reduction<a class="headerlink" href="#noise-reduction" title="Permanent link">&para;</a></h2>
 <h3 id="get-rnnoisewasm">GET /rnnoise.wasm<a class="headerlink" href="#get-rnnoisewasm" title="Permanent link">&para;</a></h3>
 <p>The speech model for the browser's noise reduction, as WebAssembly. The page
@@ -3405,9 +3437,11 @@ They run in the browser and their settings are stored in the browser. See
 <p>Returns what is on the Tab5's screen right now, as a BMP.</p>
 <div class="highlight"><pre><span></span><code><span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="s2">"http://192.168.1.213/ss.bmp"</span> <span class="n">-OutFile</span> <span class="n">screenshot</span><span class="p">.</span><span class="n">bmp</span>
 </code></pre></div>
-<p>!!! note "It freezes animations while it reads"
-    The screen is captured from the live framebuffer, so a waterfall or a
-    blinking indicator stops for the duration of the read.</p>
+<div class="admonition note">
+<p class="admonition-title">It freezes animations while it reads</p>
+<p>The screen is captured from the live framebuffer, so a waterfall or a
+blinking indicator stops for the duration of the read.</p>
+</div>
 <h2 id="error-responses">Error Responses<a class="headerlink" href="#error-responses" title="Permanent link">&para;</a></h2>
 <p>There is no single error format. An error is one of two things:</p>
 <ul>

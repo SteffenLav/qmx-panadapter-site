@@ -992,6 +992,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../guide/usb-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB Hub, Mouse & Keyboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../guide/settings/" class="md-nav__link">
         
   
@@ -1913,12 +1941,14 @@
 
 <h1 id="gestures-controls">Gestures &amp; Controls<a class="headerlink" href="#gestures-controls" title="Permanent link">&para;</a></h1>
 <p>The entire app is controlled via <strong>one-finger swipes from screen edges</strong> and <strong>taps on the top bar</strong>.</p>
-<p>!!! info "This page is the authoritative list"
-    <a href="../../quick-start/">Step 6 of the Quick Start</a> repeats the three edge
-    swipes as a summary, deliberately — a reader setting the device up should
-    not have to leave that page. Change the gestures <strong>here</strong> first, and check
-    that summary afterwards. The duplication is allowed; the two disagreeing
-    is not.</p>
+<div class="admonition info">
+<p class="admonition-title">This page is the authoritative list</p>
+<p><a href="../../quick-start/">Step 6 of the Quick Start</a> repeats the three edge
+swipes as a summary, deliberately — a reader setting the device up should
+not have to leave that page. Change the gestures <strong>here</strong> first, and check
+that summary afterwards. The duplication is allowed; the two disagreeing
+is not.</p>
+</div>
 <h2 id="edge-swipes">Edge Swipes<a class="headerlink" href="#edge-swipes" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1951,12 +1981,14 @@ From <strong>v1.26.0</strong> a <strong>tap on the left or right grip</strong> o
 swipe, as a Bluetooth mouse click always did. From <strong>v2.0.2</strong> a tap on the
 bottom grip opens the memory channel picker, and on the SelfSpotter map a tap on
 the right grip opens its drawer.</p>
-<p>!!! note "There is no top-edge swipe any more"
-    Earlier versions opened the <a href="../../guide/spot-map/">spot map</a> with a swipe
-    down from the top edge. Removed — it collided with the top bar's own
-    Band/Mode/BW/Zoom taps and was easy to trigger by accident. The spot map
-    now opens from a <strong>SelfSpotter</strong> button in the settings drawer, right
-    below <strong>Need guidance?</strong> — see the Settings Drawer section below.</p>
+<div class="admonition note">
+<p class="admonition-title">There is no top-edge swipe any more</p>
+<p>Earlier versions opened the <a href="../../guide/spot-map/">spot map</a> with a swipe
+down from the top edge. Removed — it collided with the top bar's own
+Band/Mode/BW/Zoom taps and was easy to trigger by accident. The spot map
+now opens from a <strong>SelfSpotter</strong> button in the settings drawer, right
+below <strong>Need guidance?</strong> — see the Settings Drawer section below.</p>
+</div>
 <h2 id="top-bar-taps">Top Bar Taps<a class="headerlink" href="#top-bar-taps" title="Permanent link">&para;</a></h2>
 <p>Tap any item on the top bar to open its selector:</p>
 <h2 id="audio-panel">Audio panel<a class="headerlink" href="#audio-panel" title="Permanent link">&para;</a></h2>
@@ -2054,11 +2086,11 @@ spectrum gesture.</p>
 <td>Toggle <strong>Simulation Mode</strong> on/off - FT8's own simulator on the Panadapter page, CW's on the CW page</td>
 </tr>
 <tr>
-<td><strong>Right-drag</strong> (BLE mouse)</td>
+<td><strong>Right-drag</strong> (mouse)</td>
 <td><strong>Pan the window</strong> without moving the dial — the same gesture as the browser, and the same direction: drag right to bring lower frequencies into view. The picture slides under the pointer while the button is down and the pan is applied when you let go. Left-drag is unchanged. Works on the CW page too</td>
 </tr>
 <tr>
-<td><strong>Wheel</strong> (BLE mouse)</td>
+<td><strong>Wheel</strong> (mouse)</td>
 <td>Tune in fixed steps: 10 Hz a click in CW and the digital modes, 100 Hz in SSB</td>
 </tr>
 <tr>
@@ -2076,12 +2108,14 @@ spectrum gesture.</p>
 </tbody>
 </table>
 <p>Taps snap to a grid set by the <strong>mode</strong>, not the zoom level: 10 Hz in CW, the <strong>Tune snap</strong> setting (500 Hz unless you change it) in USB/LSB and the digital modes, 1 kHz in AM.</p>
-<p>!!! note "Two-finger pan is live, not buttery"
-    Unlike the one-finger drag (a local preview, settled on release), the
-    pinch gesture recomputes the real spectrum on every tick because zoom
-    cannot be faked locally. On this hardware a new frame can take
-    200-800 ms to render, so a fast two-finger drag can look like it jumps
-    rather than slides. It is correct, just not smooth yet.</p>
+<div class="admonition note">
+<p class="admonition-title">Two-finger pan is live, not buttery</p>
+<p>Unlike the one-finger drag (a local preview, settled on release), the
+pinch gesture recomputes the real spectrum on every tick because zoom
+cannot be faked locally. On this hardware a new frame can take
+200-800 ms to render, so a fast two-finger drag can look like it jumps
+rather than slides. It is correct, just not smooth yet.</p>
+</div>
 <h2 id="band-plan-strip-panadapter">Band-Plan Strip (Panadapter)<a class="headerlink" href="#band-plan-strip-panadapter" title="Permanent link">&para;</a></h2>
 <p>The thin coloured strip just above the bottom status bar shows where you are within the band. The framed <strong>visible-span block</strong> on it is a slider handle you can drag to retune.</p>
 <table>

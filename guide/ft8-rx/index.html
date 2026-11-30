@@ -1171,6 +1171,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../usb-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB Hub, Mouse & Keyboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../settings/" class="md-nav__link">
         
   
@@ -1858,6 +1886,7 @@ information sits in the same place whichever screen you are on.</p>
 <li><strong>Everything else, strongest signal first.</strong></li>
 </ol>
 <p><strong>Stale entries</strong> — the list is a live picture of who's on frequency now; stations not heard again within <strong>2 minutes</strong> drop off automatically.</p>
+<p><strong>After a band hop</strong> <em>(v2.2.0)</em> — the stations heard on the previous band stay in the list, in darker grey under a line such as <code>20m - before the hop - 14:32 UTC</code>. They cannot be answered from the new band. See <a href="../ft8-tx/#band-hopping-ft8-and-ft4-v220">Band hopping</a>.</p>
 <p><strong>During your own CQ run</strong> — stations transmitting on <em>your</em> transmit slot (which you can't hear while transmitting) are hidden from the list and return when the run ends; other stations' CQ rows are hidden during a run as before.</p>
 <p><strong>Nonstandard callsigns</strong> — special-event and compound calls now resolve to the full callsign instead of showing <code>&lt;...&gt;</code>, once the station has been heard in full.</p>
 <h3 id="3-ft8-options">3. FT8 Options<a class="headerlink" href="#3-ft8-options" title="Permanent link">&para;</a></h3>
@@ -1907,11 +1936,13 @@ one button should not quietly undo both.</p>
 the robot passes over a CQ aimed at a different US state. Leave it empty — as
 everyone outside the USA should — and every state call is answered as before,
 because the radio knows which country you are in but not which state.</p>
-<p>!!! warning "<code>CQ DE</code> is never read as Delaware"
-    On the air <code>DE</code> almost always means <em>from</em>, not the state. In one operator's
-    log there were fifty-one <code>CQ DE</code> decodes, from Florida, New York and
-    California, and none from Delaware — so treating it as a state call would
-    have cost every one of those contacts.</p>
+<div class="admonition warning">
+<p class="admonition-title"><code>CQ DE</code> is never read as Delaware</p>
+<p>On the air <code>DE</code> almost always means <em>from</em>, not the state. In one operator's
+log there were fifty-one <code>CQ DE</code> decodes, from Florida, New York and
+California, and none from Delaware — so treating it as a state call would
+have cost every one of those contacts.</p>
+</div>
 <h3 id="4-decoding-performance">4. Decoding Performance<a class="headerlink" href="#4-decoding-performance" title="Permanent link">&para;</a></h3>
 <p>On a reasonably busy band, expect roughly <strong>15–20 distinct messages per slot</strong> in
 either mode. That is messages, not contacts — one QSO produces several.</p>

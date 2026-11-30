@@ -1388,6 +1388,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../usb-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB Hub, Mouse & Keyboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../settings/" class="md-nav__link">
         
   
@@ -2262,12 +2290,14 @@ the radio and painted once, while the answer arrives on the CAT poll a moment
 later with nothing left running to draw it. It now keeps looking for about ten
 seconds and re-asks if the first query was lost to a busy CAT link.</p>
 <p>A tap anywhere outside closes it.</p>
-<p>!!! warning "Mute is not the RX audio switch"
-    <strong>Mute</strong> silences the speaker at once and brings it back at once. The
-    drawer's <strong>RX audio</strong> switch is different: the audio hardware is opened
-    when the Tab5 boots, or not at all, so turning that switch on part-way
-    through a session does nothing until you restart. The panel says so when
-    that is the case, rather than letting you move sliders against silence.</p>
+<div class="admonition warning">
+<p class="admonition-title">Mute is not the RX audio switch</p>
+<p><strong>Mute</strong> silences the speaker at once and brings it back at once. The
+drawer's <strong>RX audio</strong> switch is different: the audio hardware is opened
+when the Tab5 boots, or not at all, so turning that switch on part-way
+through a session does nothing until you restart. The panel says so when
+that is the case, rather than letting you move sliders against silence.</p>
+</div>
 <h3 id="4-know-which-volume-control-does-what">4. Know which volume control does what<a class="headerlink" href="#4-know-which-volume-control-does-what" title="Permanent link">&para;</a></h3>
 <p>There are three, and they act in different places — see
 <a href="#getting-audio-start-here-if-you-hear-nothing">the chain above</a> for where:</p>
@@ -2299,33 +2329,34 @@ seconds and re-asks if the first query was lost to a busy CAT link.</p>
 </table>
 <p><strong>QMX RF gain</strong> (Drawer → Radio, or the audio panel) is per band, 0–99 dB, QMX
 default 54. It looks like a fourth control in this chain. It is not:</p>
-<p>!!! warning "RF gain does not change what the Tab5 shows or plays"
-    Measured 2026-10-27: taking the RF gain from 54 to 0 moved the spectrum
-    noise floor by <strong>0.06 dB</strong> over 81 frames. The radio accepts the command
-    and reads the new value back, so it is a real setting in the QMX - it just
-    does not reach the I/Q the Tab5 receives. The spectrum, the waterfall, the
-    decoders and the Tab5's own audio are all derived from that one stream, so
-    none of them can respond to it. If signals sound weak, the control that
-    acts is the <a href="#the-agc-controls">AGC ceiling</a>. Reported by Samuel W7STF,
-    who was right; announced in v1.21.0 as a way to change what reaches your
-    ears, which was wrong.</p>
-<div class="highlight"><pre><span></span><code>**Why, from QRP Labs.** Stan KC7XE, 2026-10-28: I/Q mode delivers the raw
+<div class="admonition warning">
+<p class="admonition-title">RF gain does not change what the Tab5 shows or plays</p>
+<p>Measured 2026-10-27: taking the RF gain from 54 to 0 moved the spectrum
+noise floor by <strong>0.06 dB</strong> over 81 frames. The radio accepts the command
+and reads the new value back, so it is a real setting in the QMX - it just
+does not reach the I/Q the Tab5 receives. The spectrum, the waterfall, the
+decoders and the Tab5's own audio are all derived from that one stream, so
+none of them can respond to it. If signals sound weak, the control that
+acts is the <a href="#the-agc-controls">AGC ceiling</a>. Reported by Samuel W7STF,
+who was right; announced in v1.21.0 as a way to change what reaches your
+ears, which was wrong.</p>
+<p><strong>Why, from QRP Labs.</strong> Stan KC7XE, 2026-10-28: I/Q mode delivers the raw
 48 kHz sampled stream from the PCM1804 converter, and every adjustment
 and all the DSP happen further down the radio's own processing chain. So
 the control is real and it works - on the QMX's own headphone and speaker
-output. It is kept for that reason rather than removed.
-
-It is deliberately **not** faked by scaling the samples on the Tab5.
+output. It is kept for that reason rather than removed.</p>
+<p>It is deliberately <strong>not</strong> faked by scaling the samples on the Tab5.
 Multiplying every sample by the same number scales the signal and the
 noise together, so the signal-to-noise ratio does not change and nothing
 becomes audible that was not already there - it would only move the trace
-up and down the dB scale, which the floor and ceiling controls already do.
-</code></pre></div>
-<p>!!! note "Full volume and still quiet?"</p>
-<div class="highlight"><pre><span></span><code>The level is governed by an **automatic gain control**, not by the volume slider.
+up and down the dB scale, which the floor and ceiling controls already do.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Full volume and still quiet?</p>
+<p>The level is governed by an <strong>automatic gain control</strong>, not by the volume slider.
 If a signal is quieter than you expect at full volume, the AGC ceiling is holding
-it back — see [The AGC controls](#the-agc-controls).
-</code></pre></div>
+it back — see <a href="#the-agc-controls">The AGC controls</a>.</p>
+</div>
 <h3 id="5-the-speaker-and-the-browser-are-exclusive">5. The speaker and the browser are exclusive<a class="headerlink" href="#5-the-speaker-and-the-browser-are-exclusive" title="Permanent link">&para;</a></h3>
 <p>While a browser is listening, the Tab5 <strong>mutes its own speaker</strong>, and hands the audio
 back when you stop listening or close the page. One listener at a time is deliberate.
@@ -2349,46 +2380,43 @@ the stream.</p>
 <li>Open the settings drawer and tap <strong>Audio Settings</strong> (just below SelfSpotter)</li>
 <li>Tick <strong>RX Audio (speaker/headphone)</strong>, then <strong>Binaural CW (stereo separation)</strong></li>
 </ol>
-<p>!!! warning "Switching RX audio on needs a restart of the Tab5"</p>
-<div class="highlight"><pre><span></span><code>The audio hardware claims its memory during start-up, before the USB host
+<div class="admonition warning">
+<p class="admonition-title">Switching RX audio on needs a restart of the Tab5</p>
+<p>The audio hardware claims its memory during start-up, before the USB host
 takes that pool, so it is started at boot or not at all. If you boot with
-**RX Audio** off and tick it later, the setting is saved but you will hear
+<strong>RX Audio</strong> off and tick it later, the setting is saved but you will hear
 nothing until the Tab5 is restarted — it tells you so on screen when you
 tick it. Your QMX will need a power cycle after that restart, as it does
-after any Tab5 restart.
-</code></pre></div>
-<p>!!! note "Which modes produce audio"</p>
-<div class="highlight"><pre><span></span><code>**CW, CW-R, USB, LSB and AM.** There is no FM demodulator and none is planned,
-so an FM signal has to be listened to in USB or not at all.
-
-AM is demodulated on the Tab5 itself, from the I/Q the radio sends, so the
-bandwidth is set by the Tab5 and not by the filter in the radio. Tap **BW**
-in the top bar to choose it: **2.0, 3.0, 4.0, 6.0, 8.0 or 9.6 kHz**,
+after any Tab5 restart.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Which modes produce audio</p>
+<p><strong>CW, CW-R, USB, LSB and AM.</strong> There is no FM demodulator and none is planned,
+so an FM signal has to be listened to in USB or not at all.</p>
+<p>AM is demodulated on the Tab5 itself, from the I/Q the radio sends, so the
+bandwidth is set by the Tab5 and not by the filter in the radio. Tap <strong>BW</strong>
+in the top bar to choose it: <strong>2.0, 3.0, 4.0, 6.0, 8.0 or 9.6 kHz</strong>,
 quoted as the width of the whole signal, the way amateur AM
 figures always are. 6.0 kHz is the default and the standard — 3 kHz per
 sideband, what most commercial rigs hard-code. The same list is on the
-web page's **BW** button.
-
-Go **narrower** when someone is sitting on top of you: 2.0 and 3.0 kHz
+web page's <strong>BW</strong> button.</p>
+<p>Go <strong>narrower</strong> when someone is sitting on top of you: 2.0 and 3.0 kHz
 sound like a telephone line and that is the point, they keep a signal
 copyable in heavy QRM. 6.0 kHz is the widest on offer and the one to use
 on a clear channel. Broadcast channels are spaced 5 kHz, so 6.0 already
-reaches into the neighbour's carrier on a crowded shortwave evening.
-
-**9.6 kHz is the widest the Tab5 offers, from v1.20.2.** Two wider
-settings were available earlier and have been withdrawn: **10.0 and
-20.0 kHz** ran the receive chain at half the decimation the others use,
+reaches into the neighbour's carrier on a crowded shortwave evening.</p>
+<p><strong>9.6 kHz is the widest the Tab5 offers, from v1.20.2.</strong> Two wider
+settings were available earlier and have been withdrawn: <strong>10.0 and
+20.0 kHz</strong> ran the receive chain at half the decimation the others use,
 and measured on the bench that leaves the second CPU core with no idle
-time at all and the audio stutters.
-
-**8.0 and 9.6 kHz cost nothing extra** - matched 60-second windows
+time at all and the audio stutters.</p>
+<p><strong>8.0 and 9.6 kHz cost nothing extra</strong> - matched 60-second windows
 measured AM at 4.0 and at 6.0 kHz at the same processor load, so width is
 free up to that point. They were briefly withdrawn in v1.20.1 as
 unproven and are back in v1.20.2: one operator runs 9.6 kHz daily and
-another asked for 8.0 kHz, which settles whether they work.
-
-CW and SSB are untouched at any setting.
-</code></pre></div>
+another asked for 8.0 kHz, which settles whether they work.</p>
+<p>CW and SSB are untouched at any setting.</p>
+</div>
 <p>The three pan controls sit directly under the Binaural CW row in the same window. They stay greyed out until both boxes above are ticked, because they shape a split that is not being produced otherwise.</p>
 <h3 id="on-the-air">On the Air<a class="headerlink" href="#on-the-air" title="Permanent link">&para;</a></h3>
 <p>All three controls are <strong>live-tunable</strong> during an exchange:
@@ -2429,18 +2457,20 @@ CW and SSB are untouched at any setting.
 </table>
 <h2 id="audio-settings">Audio Settings<a class="headerlink" href="#audio-settings" title="Permanent link">&para;</a></h2>
 <p>Audio decoding shares the Tab5's compute and memory budget with the spectrum, waterfall, and FT8/FT4 decode paths. Not all features can run simultaneously.</p>
-<p>!!! note "Renamed in v1.16.4"</p>
-<div class="highlight"><pre><span></span><code>This window used to be called **Resource Management**. It is **Audio
-Settings** now, because that is what it is — volume, AGC, binaural and the
-panoramic split. The old name described how it works rather than what it does.
-</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Renamed in v1.16.4</p>
+<p>This window used to be called <strong>Resource Management</strong>. It is <strong>Audio
+Settings</strong> now, because that is what it is — volume, AGC, binaural and the
+panoramic split. The old name described how it works rather than what it does.</p>
+</div>
 <h3 id="opening-audio-settings">Opening Audio Settings<a class="headerlink" href="#opening-audio-settings" title="Permanent link">&para;</a></h3>
 <p>Open the <strong>settings drawer</strong> and tap <strong>Audio Settings</strong>, directly below SelfSpotter.</p>
-<p>!!! note "Top-bar shortcut removed in v1.16.8"</p>
-<div class="highlight"><pre><span></span><code>A long-press on the top bar used to open Audio Settings too. It shared its
+<div class="admonition note">
+<p class="admonition-title">Top-bar shortcut removed in v1.16.8</p>
+<p>A long-press on the top bar used to open Audio Settings too. It shared its
 area with the Band, Mode, BW and Frequency pickers, so it was easy to open
-the wrong thing by accident. The drawer button is now the only way in.
-</code></pre></div>
+the wrong thing by accident. The drawer button is now the only way in.</p>
+</div>
 <p>The window lists RX audio and the background network feeds that compete with it for the same scarce memory, each with a tick box:</p>
 <ul>
 <li><strong>RX Audio (speaker/headphone)</strong> — with RX Volume and the three AGC controls described below</li>
@@ -2461,12 +2491,13 @@ the wrong thing by accident. The drawer button is now the only way in.
 quiet on its own</strong>. Unplug them and it comes back. Nothing to switch.</p>
 <p>Before v1.16.4 you heard both at once, which made headphones close to useless in
 a quiet shack <em>(Roy KI0ER)</em>.</p>
-<p>!!! tip "The internal speaker is small and trebly"</p>
-<div class="highlight"><pre><span></span><code>Several operators have said so, and they are right — it is a tablet
+<div class="admonition tip">
+<p class="admonition-title">The internal speaker is small and trebly</p>
+<p>Several operators have said so, and they are right — it is a tablet
 speaker. Headphones or a powered external speaker on the jack are a large
 improvement, and now that the internal one mutes itself either is
-practical.
-</code></pre></div>
+practical.</p>
+</div>
 <h2 id="which-modes-produce-audio">Which modes produce audio<a class="headerlink" href="#which-modes-produce-audio" title="Permanent link">&para;</a></h2>
 <p>Audio and the panoramic split are not the same thing, and it is worth being clear about which you get where.</p>
 <table>
@@ -2668,16 +2699,16 @@ band plan and no RF frequency. The frequency axis under the display reads audio 
 correct and it is the honest picture: the jack carries one real channel, the second is
 synthesised, and a synthesised channel cannot recover what the missing one would have
 told you. The step sits at audio 0 Hz, which is the centre of the span.</p>
-<p>!!! info "New in v1.20.3 — the source and its gain are in the browser too"</p>
-<div class="highlight"><pre><span></span><code>**Audio source** and **Line-in gain** are on the web Settings page, under
-*Radio &amp; display*. Gain moves in the 3 dB steps the codec actually has, and
-takes effect immediately while line-in is running.
-
-⚠ Changing the **source** from the browser only **stores** the choice — it
-takes effect at the next restart. The Tab5's own *Audio Settings* window
+<div class="admonition info">
+<p class="admonition-title">New in v1.20.3 — the source and its gain are in the browser too</p>
+<p><strong>Audio source</strong> and <strong>Line-in gain</strong> are on the web Settings page, under
+<em>Radio &amp; display</em>. Gain moves in the 3 dB steps the codec actually has, and
+takes effect immediately while line-in is running.</p>
+<p>⚠ Changing the <strong>source</strong> from the browser only <strong>stores</strong> the choice — it
+takes effect at the next restart. The Tab5's own <em>Audio Settings</em> window
 restarts for you; the browser deliberately does not reboot your radio's
-host from across the house.
-</code></pre></div>
+host from across the house.</p>
+</div>
 <h2 id="listen-in-the-browser">Listen in the browser<a class="headerlink" href="#listen-in-the-browser" title="Permanent link">&para;</a></h2>
 <p>From <strong>v1.20.0</strong> the panadapter streams its own demodulated audio to any browser on
 your network. Open the web page and click the <strong>▶</strong> button at the top right, just to

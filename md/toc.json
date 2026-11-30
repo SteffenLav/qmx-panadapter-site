@@ -101,6 +101,11 @@
       "level": 1
     },
     {
+      "title": "USB Hub, Mouse & Keyboard",
+      "path": "guide/usb-hub.md",
+      "level": 1
+    },
+    {
       "title": "Settings",
       "path": "guide/settings.md",
       "level": 1

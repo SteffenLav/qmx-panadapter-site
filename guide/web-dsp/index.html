@@ -1143,6 +1143,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../usb-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB Hub, Mouse & Keyboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../settings/" class="md-nav__link">
         
   
@@ -1875,16 +1903,17 @@ to tell speech from everything else.</p>
 of what is removed there is that noise. On a test voice with a 20 dB
 signal-to-noise ratio, High made the result worse than no processing. That is
 why Med is the default.</p>
-<p>!!! note "Why NR sounds quieter, and what is done about it"
-    Most of the level you lose with NR on is the noise itself. On a weak signal
-    the band noise is most of what you hear, so removing it makes the whole
-    stream quieter. That is the intended effect.</p>
-<div class="highlight"><pre><span></span><code>The voice also loses a little. Measured on the speech alone (speech-block
+<div class="admonition note">
+<p class="admonition-title">Why NR sounds quieter, and what is done about it</p>
+<p>Most of the level you lose with NR on is the noise itself. On a weak signal
+the band noise is most of what you hear, so removing it makes the whole
+stream quieter. That is the intended effect.</p>
+<p>The voice also loses a little. Measured on the speech alone (speech-block
 power minus pause power): about 1 dB with Spectral, and 1.5 / 2.7 / 3.4 dB
 with the speech model at Low / Med / High. From the next release that loss
 is added back after NR, so the voice keeps its loudness and only the
-background goes down. CW gets no make-up: its note loses 0.3 dB.
-</code></pre></div>
+background goes down. CW gets no make-up: its note loses 0.3 dB.</p>
+</div>
 <h2 id="spectral">Spectral<a class="headerlink" href="#spectral" title="Permanent link">&para;</a></h2>
 <p>This is classic spectral noise reduction, written in plain JavaScript as part of
 the page. Nothing is fetched.</p>

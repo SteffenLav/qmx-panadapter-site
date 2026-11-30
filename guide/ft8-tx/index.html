@@ -1055,6 +1055,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#band-hopping-ft8-and-ft4-v220" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Band hopping (FT8 and FT4) (v2.2.0)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#11-adif-logging" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1301,6 +1312,34 @@
     
   
     Radio Menus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usb-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    USB Hub, Mouse & Keyboard
   
 
     
@@ -1995,6 +2034,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#band-hopping-ft8-and-ft4-v220" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Band hopping (FT8 and FT4) (v2.2.0)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#11-adif-logging" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2238,9 +2288,11 @@ colour is the quickest read; the text says which station and which tone.</p>
 </tr>
 </tbody>
 </table>
-<p>!!! note "Amber means armed, not transmitting"
-    An armed burst has not keyed the radio yet. Cancelling an amber line costs
-    nothing; cancelling a red one aborts a transmission in progress.</p>
+<div class="admonition note">
+<p class="admonition-title">Amber means armed, not transmitting</p>
+<p>An armed burst has not keyed the radio yet. Cancelling an amber line costs
+nothing; cancelling a red one aborts a transmission in progress.</p>
+</div>
 <p><strong>CQ auto-stop</strong> — by default the panadapter keeps calling until someone answers. If you'd rather call a few times and then pause (a common courtesy on a quiet band), long-press <strong>Call CQ</strong> and tap the <strong>CQ stop</strong> button at the top-right of the preset editor: it cycles through never / 1 / 2 / 3 / 4 / 5 / 10 calls and applies immediately, no Save needed. While calling, the TX status shows the progress ("call 2 of 4"); after the last unanswered call the panadapter listens through one more receive slot (an answer to your final call still starts the QSO normally), then stops and goes idle. Applies to every CQ run, including the automatic resume after a completed or timed-out QSO — each fresh CQ sequence starts the count over.</p>
 <p><strong>Listening slot</strong> - while you are transmitting you are deaf to your own time window, so
 the occupancy picture for the window you transmit in is the one that goes stale. The
@@ -2330,12 +2382,14 @@ transmitting when you did not expect it (Roy KI0ER):</p>
 </ul>
 <p>Each of these says on screen why it stood down.</p>
 <h3 id="4-ft8-simulation-mode-practice-qsos">4. FT8 Simulation Mode (Practice QSOs)<a class="headerlink" href="#4-ft8-simulation-mode-practice-qsos" title="Permanent link">&para;</a></h3>
-<p>!!! info "Also labelled <strong>Test station</strong>"
-    This is <strong>one setting with two checkboxes</strong>. The FT8 settings drawer calls it
-    <strong>Simulation Mode</strong>; the WSPR settings drawer calls it <strong>Test station
-    (simulation)</strong>, because on that page it is the WSPR transmitter it holds down.
-    The web UI calls it <strong>Simulation mode (practice)</strong>. Tick any one of them and
-    all of them move together — there is no separate WSPR simulator.</p>
+<div class="admonition info">
+<p class="admonition-title">Also labelled <strong>Test station</strong></p>
+<p>This is <strong>one setting with two checkboxes</strong>. The FT8 settings drawer calls it
+<strong>Simulation Mode</strong>; the WSPR settings drawer calls it <strong>Test station
+(simulation)</strong>, because on that page it is the WSPR transmitter it holds down.
+The web UI calls it <strong>Simulation mode (practice)</strong>. Tick any one of them and
+all of them move together — there is no separate WSPR simulator.</p>
+</div>
 <p>⚠️ <strong>For practice only</strong> — no real stations involved, radio never keys up. Since v1.3.0 the simulator needs <strong>no QMX connected at all</strong> — no radio, no antenna, zero RF.</p>
 <p>Enable <strong>FT8 Simulation Mode</strong> in the settings drawer to practice everything: manual step-by-step Transmit, Auto Pounce, CQ-runs, pileups, and Field Day exchanges. Useful for:</p>
 <ul>
@@ -2351,8 +2405,10 @@ transmitting when you did not expect it (Roy KI0ER):</p>
 - Their replies match <strong>what you actually transmitted</strong> — grid gets a report, a report gets a roger, <code>RR73</code> gets a courtesy <code>73</code>
 - The <strong>Fast pounce</strong> toggle is honoured, so you can watch what it changes: decodes surface just before the slot boundary with it on, just after with it off
 - Swiping to the Panadapter and back clears the phantom rows and pileup for a fresh session, and <strong>turning simulation mode off also clears them</strong> (v1.3.3) — phantom stations no longer linger in a list that is supposed to be real, where they were still tappable</p>
-<p>!!! note "Fixed in v1.3.3"
-    With <strong>Fast pounce</strong> turned <em>off</em> — which is the default — the phantoms never answered at all, so every practice pounce simply timed out. If you tried the simulator before v1.3.3 and concluded the phantom stations were ignoring you, that was this, not you.</p>
+<div class="admonition note">
+<p class="admonition-title">Fixed in v1.3.3</p>
+<p>With <strong>Fast pounce</strong> turned <em>off</em> — which is the default — the phantoms never answered at all, so every practice pounce simply timed out. If you tried the simulator before v1.3.3 and concluded the phantom stations were ignoring you, that was this, not you.</p>
+</div>
 <p><strong>Visual indicator:</strong> When simulation mode is active, a <strong>10 px red border pulses around the entire screen</strong> (breathing red frame). This is your visual reminder that you're in practice mode — if the red frame is gone, simulation is off and real stations are in play.</p>
 <p><strong>The interlock is in the firmware, not just the UI.</strong> While simulation is on, every CAT command that would key the radio is skipped and logged instead — so a QMX that happens to be connected is never keyed, regardless of what the screen is showing.</p>
 <p><strong>Important:</strong>
@@ -2415,10 +2471,12 @@ three would otherwise work against you:</p>
 </ul>
 <p>Automatic mode will not call a Fox already in your log on that band, so it works one
 contact and then leaves the DXpedition alone.</p>
-<p>!!! note "Hound only — the Tab5 cannot be a Fox"
-    A Fox transmits up to five signals simultaneously. The Tab5 keys the QMX one
-    tone at a time over CAT, so a multi-signal transmission is not something this
-    radio can be asked for. This is a hardware limit, not a missing feature.</p>
+<div class="admonition note">
+<p class="admonition-title">Hound only — the Tab5 cannot be a Fox</p>
+<p>A Fox transmits up to five signals simultaneously. The Tab5 keys the QMX one
+tone at a time over CAT, so a multi-signal transmission is not something this
+radio can be asked for. This is a hardware limit, not a missing feature.</p>
+</div>
 <h3 id="7-message-status">7. Message Status<a class="headerlink" href="#7-message-status" title="Permanent link">&para;</a></h3>
 <p>The FT8 left pane shows a <strong>status label</strong> indicating what's happening:</p>
 <table>
@@ -2474,27 +2532,33 @@ contact and then leaves the DXpedition alone.</p>
 <li>Type your message: callsign, modifier (optional), grid</li>
 <li>Tap <strong>Save</strong></li>
 </ol>
-<p>Presets persist across power cycles. Common modifiers:</p>
+<p>Presets persist across power cycles.</p>
+<p><strong>When you change your callsign or grid, the presets follow</strong> <em>(v2.2.0)</em>. The old
+callsign and the old 4-character grid are replaced in all three presets, also
+when the grid comes from the GPS. The <strong>Call CQ</strong> button shows the new text at
+once, also after a change made in the browser or by a config import.</p>
+<p>Common modifiers:</p>
 <ul>
 <li><strong>DX</strong> — calling DX only</li>
 <li><strong>POTA</strong> — Parks on the Air activation</li>
 <li><strong>SOTA</strong> — Summits on the Air activation</li>
 <li><em>(blank)</em> — standard CQ</li>
 </ul>
-<p>!!! tip "From v1.20.5 you do not have to set the modifier by hand"
-    While an <strong>activation is running</strong>, your CQ carries that programme's own
-    token — <code>CQ POTA</code>, <code>CQ SOTA</code>, <code>CQ WWFF</code>, <code>CQ IOTA</code>, <code>CQ GMA</code>, <code>CQ WCA</code> —
-    whatever the preset says, and goes back to normal when you stop the
-    session. Before this, starting an activation left the CQ unchanged, so
-    nobody hunting parks knew you were in one <em>(Bruce N9JCV)</em>. Field Day mode
-    has always worked this way and still outranks it: FT8 has room for exactly
-    one modifier.</p>
-<div class="highlight"><pre><span></span><code>⚠ **WWBOTA goes out as a plain `CQ`.** FT8's modifier is at most four
+<div class="admonition tip">
+<p class="admonition-title">From v1.20.5 you do not have to set the modifier by hand</p>
+<p>While an <strong>activation is running</strong>, your CQ carries that programme's own
+token — <code>CQ POTA</code>, <code>CQ SOTA</code>, <code>CQ WWFF</code>, <code>CQ IOTA</code>, <code>CQ GMA</code>, <code>CQ WCA</code> —
+whatever the preset says, and goes back to normal when you stop the
+session. Before this, starting an activation left the CQ unchanged, so
+nobody hunting parks knew you were in one <em>(Bruce N9JCV)</em>. Field Day mode
+has always worked this way and still outranks it: FT8 has room for exactly
+one modifier.</p>
+<p>⚠ <strong>WWBOTA goes out as a plain <code>CQ</code>.</strong> FT8's modifier is at most four
 characters and WWBOTA is six, so it cannot be encoded. A plain CQ tells
-hunters nothing; `CQ POTA` during a bunker activation would tell them
-something untrue, so it does not do that. Fixed in **v1.23.0** — before it,
-every programme past SOTA called `CQ POTA`.
-</code></pre></div>
+hunters nothing; <code>CQ POTA</code> during a bunker activation would tell them
+something untrue, so it does not do that. Fixed in <strong>v1.23.0</strong> — before it,
+every programme past SOTA called <code>CQ POTA</code>.</p>
+</div>
 <p>The preset editor's top-right <strong>CQ stop</strong> button sets the CQ auto-stop limit (see <a href="#2-call-cq">Call CQ</a> above) — it cycles never / 1–5 / 10 and applies on tap, independent of Save/Cancel.</p>
 <h3 id="10-frequency-tone-control">10. Frequency &amp; Tone Control<a class="headerlink" href="#10-frequency-tone-control" title="Permanent link">&para;</a></h3>
 <p>Your transmit tone is chosen for you by default — the nearest clear 50 Hz slot, scanned against the stations currently decoded. You can see it, move it, and from v1.3.4 pin it.</p>
@@ -2545,28 +2609,88 @@ seconds rather than being overwritten by the next repaint.</p>
 <p>That used to be a refusal, and it mattered more than it sounds (Roy KI0ER). A burst covers about 12.6 s of a 15 s slot and you transmit every other slot, so roughly four attempts in ten landed mid-burst and were rejected — leaving the QSO running on the offset it started with. Your choice depended on your timing, which is not a choice.</p>
 <p>Slot parity is untouched, so moving your tone mid-QSO does not disturb the exchange — your partner tracks the slot, not the frequency. Nothing in FT8 requires either station to stay on the offset it began on, only to stay in its time window. This is the same freedom WSJT-X gives you, and it is the way out from under a station that has landed on top of you.</p>
 <p><strong>TX Hold</strong> is WSJT-X's "Hold Tx Freq". With it <strong>off</strong> — the default — each transmission takes the nearest clear slot, and a CQ that gets clashed relocates itself on the next cycle. With it <strong>on</strong>, the tone you picked is the tone used for everything, a clash is reported but never acted on, and nothing moves you off the slot you chose. The line under the checkbox says which of the two you are getting. Both the tone and the hold setting survive a power cycle.</p>
-<p>!!! note "The strip shows decoded stations, not raw spectrum"
-    A station too weak to decode will not appear as occupied, and an all-grey strip means nothing has been heard yet rather than "the band is clear".</p>
-<p>!!! note "Occupancy is per time window"
-    Two stations only collide if they transmit in the <em>same</em> slot, so a tone busy in the odd window may be completely free for you in the even one. The strip accounts for this whenever your own transmit window is known — that is, once a reply or a CQ is armed, since a reply inherits the opposite of your partner's slot and a CQ carries your <code>TXCQ EVEN</code>/<code>ODD</code> choice. With <code>TXCQ ANY</code> and nothing armed there is nothing to work from, so both windows are shown combined. When the window <em>is</em> known, the free-slot line names it.</p>
+<div class="admonition note">
+<p class="admonition-title">The strip shows decoded stations, not raw spectrum</p>
+<p>A station too weak to decode will not appear as occupied, and an all-grey strip means nothing has been heard yet rather than "the band is clear".</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Occupancy is per time window</p>
+<p>Two stations only collide if they transmit in the <em>same</em> slot, so a tone busy in the odd window may be completely free for you in the even one. The strip accounts for this whenever your own transmit window is known — that is, once a reply or a CQ is armed, since a reply inherits the opposite of your partner's slot and a CQ carries your <code>TXCQ EVEN</code>/<code>ODD</code> choice. With <code>TXCQ ANY</code> and nothing armed there is nothing to work from, so both windows are shown combined. When the window <em>is</em> known, the free-slot line names it.</p>
+</div>
 <h3 id="waiting-for-a-busy-station">Waiting for a busy station<a class="headerlink" href="#waiting-for-a-busy-station" title="Permanent link">&para;</a></h3>
 <p>On a crowded band several stations answer the same CQ and the caller works one of them. If that is not you, the Tab5 no longer keeps calling: while their last decoded message is addressed to somebody else, <strong>nothing is transmitted</strong>, and the status line shows <code>working &lt;call&gt; - waiting</code>. As soon as they send <code>73</code> or <code>RR73</code>, or call CQ again, it picks up where it left off.</p>
 <p><strong>You are not committed to the wait</strong> (Roy KI0ER's report). The status line carries a <strong>TAP TO CANCEL</strong> line while the hold is on; tapping it drops the pounce so you are free to work somebody else. The abandoned exchange stays resumable for a few minutes, in case the station frees up and you want back in.</p>
 <p>This also protects the grey-list. Giving up on a station used to count against it, so a popular station could end up permanently skipped by the robot and Auto-work-pileup for no reason other than being busy. A wait is not a failed attempt. The wait is capped at about six minutes so a station that vanishes mid-exchange still times out normally.</p>
-<p>!!! warning "Fixed in v1.16.4 — the six-minute cap did not work"</p>
-<div class="highlight"><pre><span></span><code>Before v1.16.4 that cap never actually took effect: the counter reset
-itself instead of stopping, so the Tab5 could wait **more than half an
-hour** for a station working somebody else. Worse, each held slot cancelled
+<div class="admonition warning">
+<p class="admonition-title">Fixed in v1.16.4 — the six-minute cap did not work</p>
+<p>Before v1.16.4 that cap never actually took effect: the counter reset
+itself instead of stopping, so the Tab5 could wait <strong>more than half an
+hour</strong> for a station working somebody else. Worse, each held slot cancelled
 the call it had just queued, so it never got back to calling them either —
 which is why it could look like the radio had simply given up and gone
-quiet *(Gyula HA3HZ)*. Both are the same fault, and both are fixed.
-</code></pre></div>
+quiet <em>(Gyula HA3HZ)</em>. Both are the same fault, and both are fixed.</p>
+</div>
 <p>To tune to a different frequency while CQ is running:</p>
 <ol>
 <li>Tap the <strong>Freq</strong> label on the top bar</li>
 <li>Enter a new frequency</li>
 <li>The CQ continues on the new frequency next slot</li>
 </ol>
+<h3 id="band-hopping-ft8-and-ft4-v220">Band hopping (FT8 and FT4) <em>(v2.2.0)</em><a class="headerlink" href="#band-hopping-ft8-and-ft4-v220" title="Permanent link">&para;</a></h3>
+<p>The Tab5 can move between bands by itself: it listens, or calls CQ, on one band
+for a set time and then moves to the next band you ticked. It is the same idea as
+WSPR band hopping, and it uses the same band picker.</p>
+<p><strong>Switch it on:</strong></p>
+<ol>
+<li>Open the FT8 or FT4 page. The control is not shown on the JS8 page, because
+   JS8 does not hop.</li>
+<li>Open the settings drawer and find <strong>Band hopping (FT8/FT4)</strong> in the FT8 group.</li>
+<li>Tap <strong>Choose bands...</strong> and tick <strong>two or more</strong> bands. Ticking a second band
+   turns hopping on; leaving one band ticked switches it off. Only the bands your
+   radio has are offered.</li>
+<li>On the right side of the picker, set <strong>Stay on each band</strong> (1, 2, 4, 6, 10, 15
+   or 30 minutes; default 2). The hop is on a UTC multiple of this time, so two
+   Tab5s with the same setting change band together.</li>
+<li>Set the <strong>CQ period</strong> for a CQ run while hopping:<ul>
+<li><strong>ANY</strong> — the TXCQ button on the FT8 page decides, for the whole stay.</li>
+<li><strong>EVEN, then ODD</strong> — the first half of each stay calls in the even slots,
+  the second half in the odd slots.</li>
+</ul>
+</li>
+</ol>
+<p>The same three settings are in the web page under <strong>Settings → FT8 filters</strong>:
+<strong>FT8/FT4 band hopping</strong> (a list such as <code>20,40,15</code>), <strong>Hop: stay on each band</strong>
+and <strong>Hop: CQ EVEN in the 1st half of each stay, ODD in the 2nd</strong>.</p>
+<p><strong>What you see.</strong> The Preset button shows the band and frequency, and the line
+under it counts down to the next hop: <code>Hop: next 40m in 1:23</code>, or during a CQ run
+<code>Next 40m in 1:23, CQ EVEN</code>. When a hop has to wait, the line turns amber and says
+why, for example <code>Hop paused: QSO in progress</code>.</p>
+<p><strong>What it does:</strong></p>
+<ul>
+<li>The hop happens in the short gap just before a slot starts, so no slot is lost.</li>
+<li><strong>CQ, auto-answer and auto-work go with it.</strong> The Tab5 therefore <strong>transmits on
+  every ticked band</strong>. The band guard checks every band before each transmission,
+  the same as without hopping.</li>
+<li><strong>A QSO finishes before a hop.</strong> A hop also waits while a reply is armed, while
+  the Tab5 waits for a 73, while Hound mode is on, and while the radio is busy.</li>
+<li>Before it transmits on the new band, the Tab5 waits for the radio to confirm
+  the new frequency. If the radio has not confirmed it within 1 second, that one
+  transmission is skipped.</li>
+<li>The decode list keeps the stations heard on the previous band, under a line
+  such as <code>20m - before the hop - 14:32 UTC</code>, in darker grey. Tapping one of them
+  does not start a QSO; it shows <code>Heard on 20m - not on this band</code>.</li>
+<li>Spots sent to PSK Reporter carry the band each station was actually heard on.</li>
+<li>Hopping does not change your saved FT8 frequency. When you switch hopping off,
+  the radio stays where the last hop put it.</li>
+<li>FT4 has no 160 m or 60 m frequency, so FT4 skips those two bands.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">You need an antenna for every ticked band</p>
+<p>With CQ or auto-answer running, the Tab5 keys the radio on each band in the
+list. Tick only bands your antenna takes.</p>
+<p>Tested so far: hops and transmissions on two bands into a dummy load. A
+complete QSO on the air while hopping has not been seen yet.</p>
+</div>
 <h3 id="11-adif-logging">11. ADIF Logging<a class="headerlink" href="#11-adif-logging" title="Permanent link">&para;</a></h3>
 <p>Every completed QSO is <strong>automatically logged to ADIF</strong> on the Tab5's internal storage:</p>
 <ul>
