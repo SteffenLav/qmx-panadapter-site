@@ -169,7 +169,7 @@ off the list. Clicking one during that window used to answer "Busy: working X"
 and discard the choice. It is now **held** and acted on the moment the machine
 is free, reported as "Queued: X, after this exchange". The callsign is what is
 remembered, not the prepared message, so the reply is built fresh from the live
-decode when it is actually sent. **Auto Pounce** on the Tab5 itself behaves the
+decode when it is actually sent. **Work station** on the Tab5 itself behaves the
 same way.
 
 **Who is calling you.** Below the table, the **pileup** - stations answering you
@@ -620,7 +620,7 @@ The bottom bar groups its actions into four popup menus, plus a battery indicato
 - **Config upload ↑** — restore settings from a backup file
 - **SD Files** — opens the **microSD file browser** (`http://<tab5-ip>/files`): browse the card from your computer without pulling it — download logs and config backups, upload files, delete
 
-- **Diagnostic download ↓** — downloads **both** diagnostic logs: the live session log (always on, nothing to enable) and the flash-persisted copy from before the last reboot/power-off
+- **Diagnostic download ↓** — downloads **both** diagnostic logs: the live session log (always on, nothing to enable) and the flash-persisted copy from before the last reboot/power-off, in one `.zip` file. Chrome may say "Insecure download blocked" for this and other downloads from the Tab5 (a saved screenshot, for example), because the Tab5 page is plain http: choose **Keep**
 
 **Misc ▲** also carries **Prepare for flashing** — closes the USB host cleanly before you unplug the radio or reflash the Tab5, so the QMX is not left half-open.
 

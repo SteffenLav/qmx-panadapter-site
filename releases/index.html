@@ -1495,6 +1495,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#v220-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v2.2.0 - 2026-11-30
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#v212-2026-11-26" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2664,6 +2675,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#v220-2026-11-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v2.2.0 - 2026-11-30
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#v212-2026-11-26" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3809,7 +3831,30 @@
 <h1 id="version-history">Version History<a class="headerlink" href="#version-history" title="Permanent link">&para;</a></h1>
 <p>All releases are available on <a href="https://github.com/SteffenLav/qmx-panadapter/releases">GitHub Releases</a>.</p>
 <h2 id="latest-release">Latest Release<a class="headerlink" href="#latest-release" title="Permanent link">&para;</a></h2>
-<p><strong>v2.2.0</strong> - 2026-11-30</p>
+<p><strong>v2.2.1</strong> - 2026-12-04</p>
+<p><strong>FT8 Fox/Hound and re-call fixes, the right country for a slashed call, and WSPR that reports every decode.</strong></p>
+<ul>
+<li><strong>FT8 Fox/Hound</strong> <em>(Dan AD8LV)</em>. The Fox's two-in-one message <code>c1 RR73; c2 &lt;fox&gt; rpt</code> is now read as the Fox's, so a report to you inside it is recognised and the Fox's answer resolves. A station counts as a Fox only after it has sent that message. A recalled hound session keeps its hound state. In Guided mode a Fox's row is cyan with FOX in the country column.</li>
+<li><strong>Re-calls you can see and cancel</strong> <em>(Dan AD8LV)</em>. A station dropped as busy is now also called again when it starts working someone new. Pending re-calls show on the Tab5 (<strong>Re-call if free - tap to cancel</strong>) and in the browser, each with the time left. <strong>Cancel now empties the list</strong> <em>(Randy N4OPI)</em>: before, a remembered station could be called again after a Cancel.</li>
+<li><strong>Keep calling while the station is busy</strong> (Options, off by default) <em>(Dan AD8LV)</em>. With it on, your own pounce keeps calling every cycle until the normal timeout.</li>
+<li><strong>FT8 transmit timing</strong> <em>(Randy N4OPI)</em>. A burst that can no longer fit its slot is not sent, and a reply that waits for the decoder is never dropped without a trace.</li>
+<li><strong>The right country for a slashed call</strong> <em>(Dan AD8LV)</em>. <code>VP2V/WE9G</code> is Br. Virgin Is., <code>G0XYZ/W3</code> is USA and <code>AD8LV/P</code> stays USA. The map and the CQ DX check use the same rule, and a call ending in <code>/QRP</code> now gets a country.</li>
+<li><strong>WSPR reports every decode to wsprnet</strong> <em>(Bryan N0LUF)</em>, as WSJT-X does. The rule that held back a call heard only once is gone: over 5568 decodes on the air it never caught a false one. The WSPR page shows "N calls heard".</li>
+<li><strong>The screen task no longer keeps a raised priority until the next restart</strong> <em>(Mark N8MH)</em>. Once raised, it ran above the USB tasks, and on Mark's station every WSPR burst after that had gaps in its audio.</li>
+<li><strong>No restart loop when the Tab5 boots into the FT8 page with Simulation Mode on.</strong> About 1 in 10 Panadapter boots could hit the same memory shortage.</li>
+<li><strong>Diagnostic download works on the WSPR page</strong> <em>(Mark N8MH)</em>. It failed there with a bare error before.</li>
+<li><strong>The browser says "waiting for the spectrum"</strong> when no spectrum has arrived for 2 seconds <em>(Mark N8MH)</em>.</li>
+<li><strong>rigctld no longer floods the diagnostic log</strong> when a logger such as WaveLogGate polls it <em>(Dan AD8LV)</em>.</li>
+<li><strong>Docs:</strong> the FT8 chapters match the current behaviour (busy stations, re-calls, columns), and Chrome's "Insecure download blocked" for a download from the Tab5 is explained: choose <strong>Keep</strong>.</li>
+</ul>
+<p><strong>Known, not fixed</strong></p>
+<ul>
+<li>The two transmit-timing guards have not been triggered on a Tab5. On a busy 20 m band all 10 test bursts went out on time and one QSO completed.</li>
+<li>The country rule for slashed calls is tested off the device; a live slashed call has not been seen on a Tab5 yet.</li>
+</ul>
+<p><strong>What can key the radio</strong> - no new arming site. A re-call can now also follow a station that starts working someone new, and Cancel clears every pending re-call; the <a href="https://github.com/SteffenLav/qmx-panadapter/blob/main/docs/unattended-tx-inventory.md">unattended-TX inventory</a> says so.</p>
+<p>Commits: <code>v2.2.0..v2.2.1</code>.</p>
+<h3 id="v220-2026-11-30">v2.2.0 - 2026-11-30<a class="headerlink" href="#v220-2026-11-30" title="Permanent link">&para;</a></h3>
 <p><strong>A USB mouse and keyboard beside the QMX, FT8/FT4 band hopping, and Radio menus that never press Enter blind.</strong></p>
 <ul>
 <li><strong>USB hub: the QMX, a USB mouse and a USB keyboard on one port.</strong> Put any USB hub on the Tab5's USB-A port, powered or not. A USB receiver never sleeps and needs no pairing, so Bluetooth can stay off. The mouse wheel tunes and scrolls, right-drag pans the spectrum, and the keyboard types in every field. Use wireless devices with a USB receiver: behind a hub a low-speed device, such as many cheap wired mice, is not detected. The idea came from Steve N9SZ's KX3 build. New chapter: <a href="../guide/usb-hub/">USB Hub, Mouse &amp; Keyboard</a>.</li>
@@ -5142,7 +5187,7 @@ install already uses the flasher.</p>
 <ul>
 <li><strong>Source code:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter">GitHub Repository</a></li>
 <li><strong>Releases:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter/releases">GitHub Releases</a></li>
-<li><strong>User Guide:</strong> <a href="../QMX-Panadapter-UserGuide-v2.2.0.pdf">PDF</a> or <a href="../quick-start/">Web</a></li>
+<li><strong>User Guide:</strong> <a href="../QMX-Panadapter-UserGuide-v2.2.1.pdf">PDF</a> or <a href="../quick-start/">Web</a></li>
 <li><strong>Build Guide:</strong> <a href="../build/build/">Build from Source</a></li>
 <li><strong>Technical Details:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter/blob/main/CLAUDE.md">CLAUDE.md</a></li>
 </ul>

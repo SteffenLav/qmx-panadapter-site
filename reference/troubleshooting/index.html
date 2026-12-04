@@ -2670,9 +2670,9 @@ serial monitor still holding the port.</p>
 <p>The diagnostic log is <strong>always on</strong> — nothing to enable.</p>
 <ol>
 <li>Reproduce the issue (let it sit for 30 seconds)</li>
-<li>In the web UI bottom bar, open the <strong>Files</strong> menu and click <strong>Diagnostic download ↓</strong> — it downloads both the live session log and the copy persisted from before the last reboot (useful if the device crashed or was power-cycled)</li>
+<li>In the web UI bottom bar, open the <strong>Files</strong> menu and click <strong>Diagnostic download ↓</strong> — it downloads both the live session log and the copy persisted from before the last reboot (useful if the device crashed or was power-cycled), in one <code>.zip</code> file. Chrome may say "Insecure download blocked", because the Tab5 page is plain http: choose <strong>Keep</strong></li>
 <li>Alternatively, if a microSD card is inserted, pull <code>/qmx-panadapter/qmx-log.txt</code> from the card. With WiFi on it is written every 30 seconds, and those writes wait while a browser is watching the spectrum (never longer than three minutes) — so the card copy can lag by a few minutes. The web download above is always the complete one</li>
-<li>Post the <code>.txt</code> file on <a href="https://github.com/SteffenLav/qmx-panadapter/issues">GitHub Issues</a> or the <a href="https://groups.io/g/QRPLabs/topic/119565643">QRPLabs Groups.io thread</a></li>
+<li>Post the <code>.zip</code> file on <a href="https://github.com/SteffenLav/qmx-panadapter/issues">GitHub Issues</a> or the <a href="https://groups.io/g/QRPLabs/topic/119565643">QRPLabs Groups.io thread</a></li>
 </ol>
 <h3 id="from-serial-console-offline">From Serial Console (Offline)<a class="headerlink" href="#from-serial-console-offline" title="Permanent link">&para;</a></h3>
 <p>If WiFi isn't working:</p>

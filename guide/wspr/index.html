@@ -1980,8 +1980,8 @@ recorded before the dial was kept.</p>
 <p>Below the list:</p>
 <ul>
 <li><strong>DX</strong> — the furthest station of the session, which is usually the number you actually want.</li>
-<li><strong>WSPRNET</strong> — whether spots are being published, and how many can be. <strong>"N of M publishable"</strong> is the publication gate: a station is only sent to wsprnet once it has been heard <strong>more than once</strong>, so N is how many of the M calls heard so far are eligible. This is also why a site like wspr.rocks can show fewer unique calls than this page reports hearing — it only ever received the publishable ones. The <strong>sent</strong> count beside it is the total accepted by wsprnet since the Tab5 started <em>(v2.0.0)</em>, so after a night it shows the whole night, not the last two-minute pass. It starts again from zero after a restart. In <code>/api/wspr</code> it is <code>net.sent_total</code>.</li>
-<li><strong>Flush</strong> — empties the decode list. It asks first, because the list is also the upload queue: anything not yet sent to wsprnet goes with it, and the publishable count resets.</li>
+<li><strong>WSPRNET</strong> — whether spots are being published. <strong>"N calls heard"</strong> is the number of different callsigns in the decode list. Every decode is sent to wsprnet, the same as WSJT-X does. Up to v2.2.0 a station was only sent after it had been heard twice, which with band hopping left most single sightings unreported. The <strong>sent</strong> count beside it is the total accepted by wsprnet since the Tab5 started <em>(v2.0.0)</em>, so after a night it shows the whole night, not the last two-minute pass. It starts again from zero after a restart. In <code>/api/wspr</code> it is <code>net.sent_total</code>.</li>
+<li><strong>Flush</strong> — empties the decode list. It asks first, because the list is also the upload queue: anything not yet sent to wsprnet goes with it.</li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">With a mouse, point at a trace to see whose it is</p>
@@ -2123,7 +2123,7 @@ is actually on.</p>
 <p>Hopping changes band <strong>between</strong> cycles, never during one, and the waterfall's noise floor is reset on each hop so a quiet band is not painted against the last one's noise.</p>
 <h4 id="publish-spots-to-wsprnet">Publish spots to wsprnet<a class="headerlink" href="#publish-spots-to-wsprnet" title="Permanent link">&para;</a></h4>
 <p>On by default. The stations you hear are uploaded to <strong>wsprnet.org</strong>, where they join the public database. This is how WSPR is useful to anyone other than you: your receiver becomes one of the reporting stations that lets other operators see where <em>their</em> signals went.</p>
-<p>It needs WiFi and your callsign and grid. Without them nothing is sent and the status line reads <code>no call/grid</code>. A callsign is only uploaded once it has been heard more than once, so a single stray decode is never published.</p>
+<p>It needs WiFi and your callsign and grid. Without them nothing is sent and the status line reads <code>no call/grid</code>. Every decode is uploaded, the same as WSJT-X does.</p>
 <p>Untick it if you would rather not publish. That choice is stored, and it stays off through upgrades.</p>
 <hr />
 <h3 id="4-transmitting">4. Transmitting<a class="headerlink" href="#4-transmitting" title="Permanent link">&para;</a></h3>

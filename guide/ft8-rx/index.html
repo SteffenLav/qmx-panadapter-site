@@ -877,10 +877,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-real-time-waterfall" class="md-nav__link">
+  <a href="#5-no-waterfall-on-the-ft8-page" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Real-Time Waterfall
+        5. No Waterfall on the FT8 Page
       
     </span>
   </a>
@@ -1723,10 +1723,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-real-time-waterfall" class="md-nav__link">
+  <a href="#5-no-waterfall-on-the-ft8-page" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Real-Time Waterfall
+        5. No Waterfall on the FT8 Page
       
     </span>
   </a>
@@ -1798,7 +1798,7 @@
 
 
 <h1 id="ft8ft4-receive-decode-list">FT8/FT4 Receive &amp; Decode List<a class="headerlink" href="#ft8ft4-receive-decode-list" title="Permanent link">&para;</a></h1>
-<p>The panadapter includes <strong>on-device FT8 and FT4 decoders</strong> with real-time spectrum waterfall and a live list of heard stations.</p>
+<p>The panadapter includes <strong>on-device FT8 and FT4 decoders</strong> and a live list of heard stations.</p>
 <h3 id="1-ft8-ft4-view">1. FT8 &amp; FT4 View<a class="headerlink" href="#1-ft8-ft4-view" title="Permanent link">&para;</a></h3>
 <p>Swipe → from the left edge to open the <strong>page picker</strong>, then tap <strong>MODE: FT8</strong> or <strong>MODE: FT4</strong>. The picker lists all seven pages - Panadapter, CW, RTTY, FT8, FT4, JS8 and WSPR - so each one is a single tap rather than a sequence of swipes. The same decode list and waterfall serve all three modes — FT8, FT4 and <strong>JS8</strong> — switched with the <strong>Preset</strong> dropdown in the left pane (top). JS8 adds a Conversation tab and free-text sending; see <a href="../js8/">JS8</a>.</p>
 <p><strong>FT4 notes:</strong>
@@ -1809,8 +1809,8 @@
 - <strong>v0.19.4 made FT4 reliable</strong>: a memory-placement fault previously killed decoding on every other slot (FT8's longer slots mostly hid it), the EVEN/ODD slot markers were on the wrong 15-second grid, and the slot clock could visibly jump between slots — all fixed; if FT4 seemed deaf or erratic on an earlier version, update the firmware</p>
 <p>You'll see:</p>
 <ul>
-<li><strong>Decode list</strong> (left pane) — every station heard, ordered so the ones that matter to you are at the top (see <a href="#2-decode-list">Decode List</a> below)</li>
-<li><strong>Waterfall</strong> (right pane) — same real-time spectrum as panadapter mode</li>
+<li><strong>Decode list</strong> (right pane) — every station heard, ordered so the ones that matter to you are at the top (see <a href="#2-decode-list">Decode List</a> below)</li>
+<li><strong>Slot countdown, TX status line and occupancy strip</strong> (left pane) — the strip shows which audio tones the decoded stations use, in each time window. The FT8 page has <strong>no waterfall</strong> (see <a href="#5-no-waterfall-on-the-ft8-page">No waterfall</a>). The browser shows the same strip.</li>
 <li><strong>Call CQ button</strong> — start a CQ (requires QMX on the air)</li>
 <li><strong>Options button</strong> — include/exclude stations, prioritise by SNR/distance, show only CQ callers</li>
 </ul>
@@ -1844,7 +1844,7 @@ consensus, so the shared latency cancels and an on-time station reads about zero
 </tr>
 <tr>
 <td><strong>COUNTRY</strong></td>
-<td>Country, spelled out where it fits and shortened where it does not - never a 3-letter code (v1.15.0)</td>
+<td>Country, spelled out where it fits and shortened where it does not - never a 3-letter code (v1.15.0). For a call with a slash, the half that names a place counts: <code>VP2V/WE9G</code> is Br. Virgin Is., <code>G0XYZ/W3</code> is USA, <code>AD8LV/P</code> is USA (v2.2.1)</td>
 </tr>
 <tr>
 <td><strong>SNR</strong></td>
@@ -1852,7 +1852,7 @@ consensus, so the shared latency cancels and an on-time station reads about zero
 </tr>
 <tr>
 <td><strong>TONE</strong></td>
-<td>The station's audio tone within the FT8 passband (v1.3.1)</td>
+<td>The station's audio tone within the FT8 passband (v1.3.1). Called <strong>HZ</strong> in the browser</td>
 </tr>
 <tr>
 <td><strong>DT</strong></td>
@@ -1867,13 +1867,17 @@ consensus, so the shared latency cancels and an on-time station reads about zero
 <td>Great-circle distance from your grid. A <code>~</code> means the station never sent a grid, so the distance is worked out from its country and is approximate (v1.14.4)</td>
 </tr>
 <tr>
-<td><strong>HRD</strong></td>
-<td>Times decoded since last appearance</td>
+<td><strong>BRG</strong></td>
+<td><em>Browser only.</em> Bearing from your grid. Removed from the Tab5 list in v1.14.4 to make room for spelled-out country names</td>
+</tr>
+<tr>
+<td><strong>AGE</strong></td>
+<td>Seconds since the station was last decoded</td>
 </tr>
 </tbody>
 </table>
-<p>The <strong>BRG</strong> column was removed in v1.14.4 to make room for spelled-out country
-names; a bearing is derivable from the distance and the map.</p>
+<p>The Tab5 shows <code>SL CALL MESSAGE COUNTRY SNR TONE DT KM AGE</code>. The browser shows
+<code>SL CALL MESSAGE COUNTRY SNR DT DTR HZ KM BRG AGE</code>.</p>
 <p>All three lists — this one, the SelfSpotter LIST tab and WSPR — use the same
 column order and capitalised headings since v1.15.1, so the same kind of
 information sits in the same place whichever screen you are on.</p>
@@ -1975,19 +1979,18 @@ instead of most of the way through it.</p>
 </ul>
 <p><strong>FT4 advantage:</strong> because FT4 slots are half as long (7.5 s vs 15 s), you get refresh feedback roughly twice as fast, which feels snappier on a crowded band even though the per-slot decode count is the same.</p>
 <p>The panadapter prioritises <strong>receive latency</strong> (decode every 15 s, not accumulate) over volume.</p>
-<h3 id="5-real-time-waterfall">5. Real-Time Waterfall<a class="headerlink" href="#5-real-time-waterfall" title="Permanent link">&para;</a></h3>
-<p>Unlike WSJT-X (which buffers a whole 15-second capture), the Tab5 <strong>builds the waterfall on-the-fly</strong> as audio arrives. You see CW and other traffic in real time, and FT8 stations appear instantly as their symbol blocks are decoded.</p>
-<p>The waterfall also shows <strong>non-FT8 activity</strong>:
-- CW (carrier lines)
-- SSB (broader vertical smears)
-- RTTY (FSK sidebands)
-- Interference (wideband noise)</p>
+<h3 id="5-no-waterfall-on-the-ft8-page">5. No Waterfall on the FT8 Page<a class="headerlink" href="#5-no-waterfall-on-the-ft8-page" title="Permanent link">&para;</a></h3>
+<p>The FT8 and FT4 pages do not draw a waterfall, on the Tab5 or in the browser.
+FT8 has the tightest slot-timing budget in the firmware, so the spectrum is not
+drawn there, and the browser's spectrum stream is paused while the page is open.
+The occupancy strip in the left pane shows where decoded stations are. To see
+other traffic (CW, SSB, interference), use the Panadapter page.</p>
 <h3 id="6-tap-to-reply">6. Tap to Reply<a class="headerlink" href="#6-tap-to-reply" title="Permanent link">&para;</a></h3>
 <p>Tap any FT8 row in the decode list to <strong>prepare a reply</strong>:</p>
 <ol>
 <li>A confirmation modal pops up showing your message</li>
 <li>You can review the target callsign, grid, and SNR</li>
-<li>Tap <strong>Transmit</strong> to send, or <strong>Cancel</strong> to abort</li>
+<li>Tap <strong>Send once</strong> to send this one message, <strong>Work station</strong> to run the whole QSO, or <strong>Cancel</strong> to abort</li>
 </ol>
 <p>The reply always follows FT8 protocol (correct parity, proper message sequence) — you can't accidentally send a garbled or out-of-order message.</p>
 <p><strong>Pile-up list.</strong> If a station answers you while you're busy with another contact, they used to disappear from the list once they stopped transmitting. They're now remembered in a <strong>Pileup</strong> list — the <strong>ADIF-log</strong> button on the FT8 screen turns into a <strong>Pileup</strong> button (a different colour) whenever callers are waiting. Tap it to see who's called you, tap a station to work them, or tap the ✕ to dismiss one. See <a href="../ft8-tx/">FT8 Transmit</a> for the full workflow.</p>
