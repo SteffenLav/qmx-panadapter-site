@@ -839,6 +839,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#roster-v230" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roster (v2.3.0)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#stations-you-skipped-v1205" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1685,6 +1696,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#roster-v230" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roster (v2.3.0)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#stations-you-skipped-v1205" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1812,7 +1834,7 @@
 <li><strong>Decode list</strong> (right pane) — every station heard, ordered so the ones that matter to you are at the top (see <a href="#2-decode-list">Decode List</a> below)</li>
 <li><strong>Slot countdown, TX status line and occupancy strip</strong> (left pane) — the strip shows which audio tones the decoded stations use, in each time window. The FT8 page has <strong>no waterfall</strong> (see <a href="#5-no-waterfall-on-the-ft8-page">No waterfall</a>). The browser shows the same strip.</li>
 <li><strong>Call CQ button</strong> — start a CQ (requires QMX on the air)</li>
-<li><strong>Options button</strong> — include/exclude stations, prioritise by SNR/distance, show only CQ callers</li>
+<li><strong>Options button</strong> — include/exclude stations, prioritise by SNR/distance, show only CQ callers, and the <strong>Roster</strong> (DXCC, States, LoTW)</li>
 </ul>
 <h3 id="2-decode-list">2. Decode List<a class="headerlink" href="#2-decode-list" title="Permanent link">&para;</a></h3>
 <p>The list shows every decoded FT8 message:</p>
@@ -1844,7 +1866,7 @@ consensus, so the shared latency cancels and an on-time station reads about zero
 </tr>
 <tr>
 <td><strong>COUNTRY</strong></td>
-<td>Country, spelled out where it fits and shortened where it does not - never a 3-letter code (v1.15.0). For a call with a slash, the half that names a place counts: <code>VP2V/WE9G</code> is Br. Virgin Is., <code>G0XYZ/W3</code> is USA, <code>AD8LV/P</code> is USA (v2.2.1)</td>
+<td>Country, spelled out where it fits and shortened where it does not - never a 3-letter code (v1.15.0). For a call with a slash, the half that names a place counts: <code>VP2V/WE9G</code> is Br. Virgin Is., <code>G0XYZ/W3</code> is USA, <code>AD8LV/P</code> is USA (v2.2.1). From v2.3.0 the cell's colour shows whether the entity is new, worked or confirmed, see <a href="#roster-v230">Roster</a></td>
 </tr>
 <tr>
 <td><strong>SNR</strong></td>
@@ -1894,12 +1916,69 @@ information sits in the same place whichever screen you are on.</p>
 <p><strong>During your own CQ run</strong> — stations transmitting on <em>your</em> transmit slot (which you can't hear while transmitting) are hidden from the list and return when the run ends; other stations' CQ rows are hidden during a run as before.</p>
 <p><strong>Nonstandard callsigns</strong> — special-event and compound calls now resolve to the full callsign instead of showing <code>&lt;...&gt;</code>, once the station has been heard in full.</p>
 <h3 id="3-ft8-options">3. FT8 Options<a class="headerlink" href="#3-ft8-options" title="Permanent link">&para;</a></h3>
-<p>Tap the <strong>Options</strong> button to open the Options modal:</p>
+<p>Tap the <strong>Options</strong> button to open the Options window. From v2.3.0 it fills the
+whole screen and has three parts:</p>
 <ul>
-<li><strong>Include callsigns</strong> — only show these calls (space or comma-separated)</li>
-<li><strong>Include callsigns containing</strong> — show any call with these substrings (e.g., <code>/P</code> for portable)</li>
-<li><strong>Exclude callsigns</strong> — hide these calls</li>
-<li><strong>Exclude if contains</strong> — hide any call matching these substrings</li>
+<li><strong>Top left: four text filters.</strong> Two <em>Include</em> rows and two <em>Exclude</em> rows,
+  each with a checkbox to turn it on and a text field.</li>
+<li><strong>Top right: four buttons in a 2 x 2 block.</strong> <strong>Save</strong> and <strong>Cancel</strong> beside
+  the Include rows, <strong>Sync Time</strong> and <strong>Roster</strong> beside the Exclude rows.</li>
+<li><strong>Below: the options in three columns of five rows.</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Column 1</th>
+<th>Column 2</th>
+<th>Column 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Never auto-call worked-before</td>
+<td>Hide worked-before</td>
+<td>Auto-work pileup</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Show only CQ callers, Max age</td>
+<td>Exclude plain CQ callers</td>
+<td>Pick callers myself</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Skip TX1 (send report first, no grid)</td>
+<td>Show CQs in my run</td>
+<td>Allow grey-listing</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Auto-answer CQ: (priority)</td>
+<td>Skip CQs not for me</td>
+<td>Tap to Auto-work</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Field Day: (class, section)</td>
+<td>Fox/Hound:</td>
+<td>Keep calling if busy</td>
+</tr>
+</tbody>
+</table>
+<p>When <strong>Auto-answer CQ</strong> or <strong>Auto-work pileup</strong> is ticked, a warning line under
+the rows says that the Tab5 transmits unattended.</p>
+<p><strong>Roster</strong> opens a second window over this one, for the DXCC, State, LoTW and
+new-call filters. See <a href="#roster-v230">Roster</a> below. Each window saves only its
+own settings, so a Save in one does not undo a change in the other.</p>
+<p><strong>Text filters.</strong> The Include rows show only decodes that match <em>any</em> word in
+them; the Exclude rows hide decodes that match any word. The match is on the
+whole message text, so <code>POTA</code> finds <code>CQ POTA ...</code> and <code>/P</code> finds a portable call.
+Separate the words with spaces or commas. A row works only while its checkbox
+is ticked, so you can turn a row off without erasing the text.</p>
+<p>The options, one by one:</p>
+<ul>
 <li><strong>Never auto-call worked-before</strong> — the one entry in this list that does <em>not</em>
   change the list. Every other filter here hides rows; this one only stops the
   <strong>machine</strong> calling a station already in your log on this band — CQ answers,
@@ -1915,7 +1994,15 @@ information sits in the same place whichever screen you are on.</p>
   separate on purpose - working duplicates by hand while the machine leaves
   them alone is a perfectly normal way to operate. The station you are
   mid-exchange with is never hidden.</li>
-<li><strong>Show only CQ callers</strong> — hide replies, show only CQ messages</li>
+<li><strong>Show only CQ callers</strong> — hide replies, show only CQ messages. With
+  <strong>RR73 counts as CQ</strong> ticked in the Roster window, a station's sign-off
+  (<code>RR73</code>, <code>RRR</code> or <code>73</code> as the last of three words) also counts, because a
+  station that has just finished a QSO usually calls CQ next. A message to
+  you, and the station you are working, always show</li>
+<li><strong>Max age</strong> — how long a station stays in the list after its last decode:
+  30, 45, 60, 75 or 90 seconds. It does not change the pile-up list</li>
+<li><strong>Exclude plain CQ callers</strong> — hide a plain <code>CQ</code> call. A directed CQ, such
+  as <code>CQ POTA</code> or <code>CQ DX</code>, still shows</li>
 <li><strong>Show CQs in my run</strong> — off by default. While you are running your own CQ, other
   stations' plain CQ calls are hidden so that replies addressed to you are not buried
   under unrelated traffic. Turn this on to keep seeing them, so you can spot a station
@@ -1923,10 +2010,168 @@ information sits in the same place whichever screen you are on.</p>
   not change who the robot or Auto-work-pileup will answer</li>
 <li><strong>Skip TX1</strong> — when you pounce a station, open with your signal report straight away instead of the grid exchange, for a quicker QSO (falls back to the normal grid exchange if the station has dropped out of the decode list)</li>
 <li><strong>Allow grey-listing</strong> — off by default. A station that times out two of your pounces in a row is set aside: the robot and Auto-work-pileup skip it, its decode row turns <strong>violet</strong>, and tapping it offers to clear it from the grey-list instead of opening the TX dialog. Handy on a busy band where one station simply never comes back. The list is held in memory only and forgotten at power-off</li>
-<li><strong>Auto-reply priority</strong> — Strongest SNR, Weakest SNR, Most distant grid</li>
-<li><strong>Robot mode</strong> — auto-answer CQ (disabled by default; see <a href="../ft8-tx/">FT8 Transmit</a>)</li>
+<li><strong>Auto-answer CQ</strong> — the robot: it answers CQ calls on its own. The dropdown
+  beside it picks whom: <strong>Strongest</strong>, <strong>Weakest</strong> or <strong>Most distant</strong>. Off by
+  default; see <a href="#7-auto-reply-robot-mode">Auto-Reply</a> and <a href="../ft8-tx/">FT8 Transmit</a></li>
+<li><strong>Auto-work pileup</strong>, <strong>Pick callers myself</strong>, <strong>Tap to Auto-work</strong>,
+  <strong>Skip CQs not for me</strong>, <strong>Keep calling if busy</strong>, <strong>Field Day</strong> and
+  <strong>Fox/Hound</strong> change how the Tab5 transmits. They are described in
+  <a href="../ft8-tx/">FT8 Transmit</a></li>
 </ul>
 <p>All filters persist across sessions. Toggle any filter on/off to enable or disable it without erasing the criteria.</p>
+<p>In the browser, the same settings are behind the <strong>Settings</strong> button in the
+bottom bar, in the group <em>FT8 filters</em>. The Roster settings are in that group
+too; there is no separate Roster window in the browser.</p>
+<h4 id="roster-v230">Roster (v2.3.0)<a class="headerlink" href="#roster-v230" title="Permanent link">&para;</a></h4>
+<p>The roster tells you which stations are worth working for an award, and can hide
+the rest. It answers <em>"is this a new country, a new State, or a station that will
+confirm?"</em> for every row. It was asked for by Dan AD8LV, after the roster in
+GridTracker.</p>
+<p>It has two parts:</p>
+<ul>
+<li><strong>The COUNTRY cell shows the DXCC state of each station.</strong> This is always on.
+  It changes nothing in the list, only the colour of that one cell.</li>
+<li><strong>The Roster window hides stations you do not need.</strong> All of it is off by
+  default.</li>
+</ul>
+<p><strong>COUNTRY cell colours.</strong> The same colours are used on the Tab5 and in the
+browser.</p>
+<table>
+<thead>
+<tr>
+<th>Cell</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Magenta fill, white text</strong></td>
+<td>A new DXCC entity: not in your log on any band</td>
+</tr>
+<tr>
+<td><strong>Orange text</strong></td>
+<td>New on this band. Shown only when <strong>Count</strong> is set to <strong>This band</strong></td>
+</tr>
+<tr>
+<td><strong>White text</strong></td>
+<td>Worked, not confirmed</td>
+</tr>
+<tr>
+<td><strong>Grey text</strong></td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td><strong>Teal fill</strong></td>
+<td>A new State or province in an entity you have worked. Shown only while that country is chased, see <a href="#states-and-provinces">States and provinces</a></td>
+</tr>
+<tr>
+<td>Plain colour</td>
+<td>Not known: the call has no DXCC entity, the Tab5 is still reading your log, or the row is from the band before a hop</td>
+</tr>
+</tbody>
+</table>
+<p>"Worked" comes from the Tab5's own QSO log. "Confirmed" comes from a list of
+confirmations that you load, see <a href="#where-confirmations-come-from">Where confirmations come from</a>.
+Without that list every worked entity reads as worked, never as confirmed.</p>
+<p>While a State group is chased, the cell also carries the State code, for example
+<code>USA TX</code>.</p>
+<p><strong>The Roster window.</strong> Open it with <strong>Options → Roster</strong>. Left column, top to
+bottom:</p>
+<ul>
+<li><strong>Only wanted entities</strong> — hide every station whose entity you do not need.
+  What counts as <em>needed</em> is set by the next two rows. A station whose entity
+  is not known is never hidden.</li>
+<li><strong>Wanted:</strong> — <strong>New entity</strong> (not worked) or <strong>Not confirmed</strong> (not worked,
+  or worked and not confirmed).</li>
+<li><strong>Count:</strong> — <strong>Mixed bands</strong>: an entity counts once, on any band. <strong>This
+  band</strong>: each band counts on its own, so an entity worked only on 40 m is new
+  on 20 m.</li>
+<li><strong>Also new calls</strong> — with Only wanted entities: also show a station you have
+  never worked on any band, even in an entity you do not need.</li>
+<li><strong>LoTW users only</strong> — hide a station that has not uploaded to ARRL's Logbook
+  of The World in the last 6 months (183 days). A new entity, or a new band
+  with Count set to This band, is always let through: a DXpedition on a local
+  call often never uploads to LoTW, and a first QSO with a new entity is worth
+  having anyway. The list of LoTW users comes from ARRL
+  (<code>lotw-user-activity.csv</code>, about 6.4 MB). The Tab5 downloads it when you
+  save with this box ticked, at start, and then every 24 hours. It is not
+  downloaded while the box is off. No station is hidden by this box until the
+  list has loaded.</li>
+<li><strong>RR73 counts as CQ</strong> — changes <strong>Show only CQ callers</strong> in the Options
+  window, see above. It has no effect on its own.</li>
+<li><strong>Confirmations from Wavelog</strong> — read your confirmations from your own
+  Wavelog server, see below.</li>
+</ul>
+<p>Under them, <strong>Chase States/provinces in:</strong> has eight buttons: <strong>US, CA, AU, JA,
+RU, CN, MX, DE</strong>. See <a href="#states-and-provinces">States and provinces</a>.</p>
+<p>The right column is a summary, updated every 2 seconds while the window is
+open:</p>
+<ul>
+<li>the scope (<strong>All bands</strong> or <strong>This band</strong>), and how many entities you have
+  worked and confirmed in it,</li>
+<li>the confirmation source and its date, for example <code>LoTW report 05 Dec</code>, or
+  <code>No LoTW report</code>,</li>
+<li><strong>LoTW users</strong>: the number of LoTW users loaded, or <code>off</code>, <code>save</code>,
+  <code>loading</code> or <code>failed</code>,</li>
+<li><strong>Wavelog</strong>: the number of rows read, or <code>off</code>, <code>save</code>, <code>waiting</code>,
+  <code>pulling</code>, or <code>failed:</code> with the reason,</li>
+<li><strong>States wkd/cfm</strong>: worked and confirmed States for each chased country.</li>
+</ul>
+<p><code>save</code> means the box is ticked but not saved yet: the download starts when you
+tap <strong>Save</strong>.</p>
+<p><strong>Who is never hidden.</strong> The station you are working, and any station whose
+message contains your callsign, always show, whatever the roster settings are.</p>
+<p><strong>Where confirmations come from.</strong> You load them in one of two ways. Each one
+replaces the list loaded before it.</p>
+<ol>
+<li><strong>A file.</strong> In the browser, open <strong>QSO Logs → DXCC confirmations ↑</strong> and
+   pick an ADIF file: your LoTW QSL report (<em>Your QSOs → Download Report</em> on
+   the LoTW site, with QSL details), or an export from your logger. A QSO
+   counts as confirmed when it has <code>LOTW_QSL_RCVD:Y</code> or <code>QSL_RCVD:Y</code> (paper).
+   The browser then asks whether eQSL confirmations (<code>EQSL_QSL_RCVD:Y</code>)
+   should count too; most award programmes do not accept them. The file is
+   read once; only a table of entities and States is kept on the Tab5, not
+   the file. The table survives a restart.</li>
+<li><strong>Wavelog.</strong> Tick <strong>Confirmations from Wavelog</strong>. The Tab5 reads worked and
+   confirmed QSOs from the Wavelog server set under <strong>QSO Logs → Cloudlog
+   upload ↑</strong> (server address, API key and station profile), at start and
+   then every 6 hours. If a pull fails, the last good list stays and the
+   summary shows why.</li>
+</ol>
+<p><strong>States and provinces.</strong> With <strong>Only wanted entities</strong> on, a button under
+<em>Chase States/provinces in:</em> also shows a station from a State or province you
+need, in that country, even when you no longer need the country itself.</p>
+<p>The Tab5 finds the State of a station from, in this order:</p>
+<ul>
+<li>the call itself (Canada, Australia and China use the call area),</li>
+<li>the station's grid,</li>
+<li>your own log and your loaded confirmations (the ADIF <code>STATE</code> field),</li>
+<li>a callbook: <strong>callook.info</strong> for US calls, and <strong>HamQTH</strong> for US and Russian
+  stations. HamQTH needs a free account: set it in the browser under
+  <strong>QSO Logs → Set HamQTH login</strong>. The link then shows the login state. The
+  callbooks are asked only while a State group is chased. Data provided by
+  HamQTH.com.</li>
+</ul>
+<p>Japan, Mexico and Germany have no callbook source. A station there gets a State
+only when your log or confirmations name it.</p>
+<p>A State whose source is unknown does not show a row: the entity alone decides.</p>
+<div class="admonition note">
+<p class="admonition-title">Load the confirmations again after you turn on a State group</p>
+<p>A confirmations file loaded before v2.3.0, or before you chased any
+State, holds entities only. The summary then says
+<code>States: load report again</code>. Load the same file again.</p>
+</div>
+<p><strong>JS8.</strong> The JS8 page uses the same decode list, but the roster filters do not
+apply there: in JS8 the Stations list ignores Show only CQ callers, RR73 counts
+as CQ, Only wanted entities, Also new calls, LoTW users only and the State
+buttons. JS8 stations seldom send <code>CQ</code>, so those filters emptied the list. The
+COUNTRY colours and Hide worked-before still apply.</p>
+<p><strong>In the browser.</strong> The decode list carries the same colours. The settings are
+in <strong>Settings → FT8 filters</strong>. Each one has a help text when you hover over it.</p>
+<p><strong>In the config file.</strong> The keys are <code>roster_only_wanted</code>, <code>roster_wanted</code>
+(<code>new</code> or <code>not_confirmed</code>), <code>roster_count</code> (<code>mixed</code> or <code>band</code>),
+<code>roster_new_calls</code>, <code>roster_lotw_only</code>, <code>roster_rr73_cq</code>, <code>roster_wavelog</code> and
+<code>roster_states</code> (for example <code>US,CA</code>, or <code>none</code>).</p>
 <h4 id="stations-you-skipped-v1205">Stations you skipped (v1.20.5)<a class="headerlink" href="#stations-you-skipped-v1205" title="Permanent link">&para;</a></h4>
 <p>The <strong>Skip</strong> button ends the exchange in progress and leaves the robot running;
 the station is not called again this session. From v1.20.5 the web FT8 page

@@ -1495,6 +1495,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#v221-2026-12-04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v2.2.1 - 2026-12-04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#v220-2026-11-30" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2675,6 +2686,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#v221-2026-12-04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v2.2.1 - 2026-12-04
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#v220-2026-11-30" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3831,7 +3853,42 @@
 <h1 id="version-history">Version History<a class="headerlink" href="#version-history" title="Permanent link">&para;</a></h1>
 <p>All releases are available on <a href="https://github.com/SteffenLav/qmx-panadapter/releases">GitHub Releases</a>.</p>
 <h2 id="latest-release">Latest Release<a class="headerlink" href="#latest-release" title="Permanent link">&para;</a></h2>
-<p><strong>v2.2.1</strong> - 2026-12-04</p>
+<p><strong>v2.3.0</strong> - 2026-12-06</p>
+<p><strong>An FT8 Roster for DXCC, States and LoTW users, and a rebuilt FT8 Options window.</strong></p>
+<ul>
+<li><strong>FT8/FT4 Roster</strong> <em>(Dan AD8LV)</em>. The COUNTRY cell now shows the DXCC state of each station, on the Tab5 and in the browser: <strong>magenta</strong> for a new entity, <strong>orange</strong> text for new on this band, <strong>white</strong> for worked, <strong>grey</strong> for confirmed. It is always on. See <a href="../guide/ft8-rx/#roster-v230">Roster</a>.</li>
+<li><strong>Roster window</strong>: FT8 page → <strong>Options</strong> → <strong>Roster</strong>. All of it is off by default.<ul>
+<li><strong>Only wanted entities</strong>, where <em>wanted</em> is a new entity or one not confirmed, counted over all bands or per band. <strong>Also new calls</strong> adds any call you have never worked.</li>
+<li><strong>LoTW users only</strong> hides a station that has not uploaded to LoTW in the last 6 months. A new entity or a new band is always let through, so a DXpedition that never uploads still shows. The list comes from ARRL once a day, only while the box is ticked.</li>
+<li><strong>RR73 counts as CQ</strong>: with <em>Show only CQ callers</em>, a station that just signed off shows too.</li>
+<li><strong>Chase States/provinces</strong> in US, CA, AU, JA, RU, CN, MX and DE. A new State in a worked entity gets a teal cell and its code, for example <code>USA TX</code>. The State comes from the call, the grid, your log, callook.info (US) and HamQTH (US, Russia, with your own free login).</li>
+<li>A summary shows how many entities you have worked and confirmed, and the state of each download.</li>
+<li>The station you are working and anyone calling you are never hidden.</li>
+</ul>
+</li>
+<li><strong>Confirmations</strong> come from your LoTW QSL report or a logger's ADIF export, loaded in the browser under <strong>QSO Logs → DXCC confirmations ↑</strong>, or from your own <strong>Wavelog</strong> server, read at start and every 6 hours. LoTW and paper QSLs count; eQSL counts only if you say so. Only a table of entities is kept on the Tab5, not the file.</li>
+<li><strong>The FT8 Options window is rebuilt.</strong> It fills the screen: the four include and exclude filters at the top, Save, Cancel, Sync Time and Roster beside them, and the options in three columns of five rows. See <a href="../guide/ft8-rx/#3-ft8-options">FT8 Options</a>.</li>
+<li><strong>JS8 ignores the roster filters.</strong> JS8 stations seldom send CQ, so the filters emptied the Stations list. The COUNTRY colours and <em>Hide worked-before</em> stay.</li>
+<li><strong>An answer to your CQ found by the second decode pass is answered</strong> <em>(Dan AD8LV)</em>. Before, only a re-call followed such a decode. The reply goes out one slot later than for a first-pass decode. A nonstandard call shown as <code>&lt;...&gt;</code> in such a decode now resolves.</li>
+<li><strong>A resumed partner is called in the right slot</strong> <em>(Dan AD8LV)</em>: opposite to the slot they were last heard in, not the one saved when they were dropped.</li>
+<li><strong>The more specific prefix names the country</strong> <em>(Dan AD8LV)</em>. EC6DX is Balearic Is., KG4ABC stays USA, T32 is E. Kiribati, and IT9 is Italy (Sicily is not a DXCC entity). 9W is West Malaysia.</li>
+<li><strong>A browser action the Tab5 could not take now says so</strong> <em>(Dan AD8LV)</em>. 16 of 20 browser zooms were dropped while the answer said ok. Zoom is now queued and always applied; help, drawer and the other display actions answer <code>ok:false</code> when refused.</li>
+<li><strong>Browser Tune works while the display is busy.</strong> Before, every press could answer "display busy - press again".</li>
+<li><strong>A long press on BW in the browser zero-beats</strong>, as on the Tab5.</li>
+<li><strong>The band-plan slider grabs anywhere on its strip.</strong> A drag at the bottom of the strip moved the spectrum cursor and retuned instead.</li>
+<li><strong>WSPR band hopping sends on every band</strong> <em>(Mark N8MH)</em>. With some stay and TX settings every burst after the first went out on the same band.</li>
+<li><strong>Only the FT8 page hops</strong> <em>(Mark N8MH)</em>. A page change at the wrong moment let an FT8 hop retune the radio under the WSPR page.</li>
+<li><strong>RTTY opens on the panadapter's band</strong> <em>(Mark N8MH)</em>, not the band of the page you just left.</li>
+<li><strong>The browser shows "paused"</strong> during a diagnostic download, not a red "reconnecting" <em>(Mark N8MH)</em>.</li>
+</ul>
+<p><strong>Known, not fixed</strong></p>
+<ul>
+<li>The Wavelog pull and the HamQTH lookup are built but have not run against a real Wavelog server or a HamQTH account here.</li>
+<li>An answer found by the second decode pass, and a resume that changes slot, have not happened on the air yet.</li>
+</ul>
+<p><strong>What can key the radio</strong> - no new arming site. An answer from the second decode pass joins the existing pile-up, which the <a href="https://github.com/SteffenLav/qmx-panadapter/blob/main/docs/unattended-tx-inventory.md">unattended-TX inventory</a> already covers.</p>
+<p>Commits: <code>v2.2.1..v2.3.0</code>.</p>
+<h3 id="v221-2026-12-04">v2.2.1 - 2026-12-04<a class="headerlink" href="#v221-2026-12-04" title="Permanent link">&para;</a></h3>
 <p><strong>FT8 Fox/Hound and re-call fixes, the right country for a slashed call, and WSPR that reports every decode.</strong></p>
 <ul>
 <li><strong>FT8 Fox/Hound</strong> <em>(Dan AD8LV)</em>. The Fox's two-in-one message <code>c1 RR73; c2 &lt;fox&gt; rpt</code> is now read as the Fox's, so a report to you inside it is recognised and the Fox's answer resolves. A station counts as a Fox only after it has sent that message. A recalled hound session keeps its hound state. In Guided mode a Fox's row is cyan with FOX in the country column.</li>
@@ -5187,7 +5244,7 @@ install already uses the flasher.</p>
 <ul>
 <li><strong>Source code:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter">GitHub Repository</a></li>
 <li><strong>Releases:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter/releases">GitHub Releases</a></li>
-<li><strong>User Guide:</strong> <a href="../QMX-Panadapter-UserGuide-v2.2.1.pdf">PDF</a> or <a href="../quick-start/">Web</a></li>
+<li><strong>User Guide:</strong> <a href="../QMX-Panadapter-UserGuide-v2.3.0.pdf">PDF</a> or <a href="../quick-start/">Web</a></li>
 <li><strong>Build Guide:</strong> <a href="../build/build/">Build from Source</a></li>
 <li><strong>Technical Details:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter/blob/main/CLAUDE.md">CLAUDE.md</a></li>
 </ul>

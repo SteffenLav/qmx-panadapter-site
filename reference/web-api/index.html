@@ -1367,6 +1367,39 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#get-apiaward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /api/award
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apiawardimport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /api/award/import
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apihamqth_creds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /api/hamqth_creds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#get-apihelp" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2232,6 +2265,39 @@
     <span class="md-ellipsis">
       
         GET /api/decodes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-apiaward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /api/award
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apiawardimport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /api/award/import
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apihamqth_creds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /api/hamqth_creds
       
     </span>
   </a>
@@ -3111,6 +3177,99 @@ entirely when either grid is missing</strong> — there is no null and no zero, 
 should render an absent field as "unknown" rather than as a distance. <code>km</code> is in
 miles when the top-level <code>miles</code> flag is true, which mirrors the <em>Distance in
 miles</em> setting.</p>
+<p><code>band</code> is the band the row was heard on. <code>ob</code> (other band) is <code>true</code> for a row
+kept from the band before a band hop; a reply to such a row is refused. <code>wk</code> is
+<code>true</code> when the call is in your log on the current band.</p>
+<p><strong>Roster fields (v2.3.0).</strong> All of them are omitted when not known, never sent as
+null:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Values</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aw</code></td>
+<td><code>new</code>, <code>band</code>, <code>wkd</code>, <code>cfm</code></td>
+<td>DXCC state of the entity: new, new on this band (only with Count: This band), worked, confirmed. Omitted for an unknown entity, while the own log is still being read, and on an <code>ob</code> row</td>
+</tr>
+<tr>
+<td><code>st</code></td>
+<td>e.g. <code>TX</code>, <code>ON</code></td>
+<td>State/province code. Sent only while that country is chased and the State is known</td>
+</tr>
+<tr>
+<td><code>as</code></td>
+<td><code>new</code>, <code>band</code>, <code>wkd</code>, <code>cfm</code></td>
+<td>The same state as <code>aw</code>, for the State in <code>st</code></td>
+</tr>
+<tr>
+<td><code>lw</code></td>
+<td><code>true</code> / <code>false</code></td>
+<td>The call uploaded to LoTW within 183 days. Omitted while the LoTW user list is not loaded</td>
+</tr>
+</tbody>
+</table>
+<p>The roster filters themselves (<em>Only wanted entities</em>, <em>LoTW users only</em> and so
+on) are applied before the list is sent, as for the Tab5. In JS8 mode they are
+skipped; <code>aw</code> and the hide-worked-before filter still apply.</p>
+<h3 id="get-apiaward">GET /api/award<a class="headerlink" href="#get-apiaward" title="Permanent link">&para;</a></h3>
+<p>The DXCC counts behind the roster, from your own log merged with the loaded
+confirmations. Read-only. Optional query: <code>band=20m</code> (default: all bands,
+returned as <code>"mixed"</code>), and <code>call=K1ABC</code> to get one call's state.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"band"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mixed"</span><span class="p">,</span><span class="w"> </span><span class="nt">"worked"</span><span class="p">:</span><span class="w"> </span><span class="mi">142</span><span class="p">,</span><span class="w"> </span><span class="nt">"confirmed"</span><span class="p">:</span><span class="w"> </span><span class="mi">118</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"own_ready"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"own_pairs"</span><span class="p">:</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span><span class="w"> </span><span class="nt">"ref_loaded"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"ref_records"</span><span class="p">:</span><span class="w"> </span><span class="mi">5120</span><span class="p">,</span><span class="w"> </span><span class="nt">"ref_confirmed_qsos"</span><span class="p">:</span><span class="w"> </span><span class="mi">3300</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"ref_worked"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span><span class="w"> </span><span class="nt">"ref_confirmed"</span><span class="p">:</span><span class="w"> </span><span class="mi">118</span><span class="p">,</span><span class="w"> </span><span class="nt">"ref_eqsl"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"ref_time"</span><span class="p">:</span><span class="w"> </span><span class="mi">1765000000</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"wavelog"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"busy"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"when"</span><span class="p">:</span><span class="w"> </span><span class="mi">1765010000</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"rows"</span><span class="p">:</span><span class="w"> </span><span class="mi">5200</span><span class="p">,</span><span class="w"> </span><span class="nt">"worked"</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span><span class="w"> </span><span class="nt">"confirmed"</span><span class="p">:</span><span class="w"> </span><span class="mi">119</span><span class="p">,</span><span class="w"> </span><span class="nt">"msg"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"call"</span><span class="p">:</span><span class="w"> </span><span class="s2">"K1ABC"</span><span class="p">,</span><span class="w"> </span><span class="nt">"dxcc"</span><span class="p">:</span><span class="w"> </span><span class="mi">291</span><span class="p">,</span><span class="w"> </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"confirmed"</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>own_ready</code> is <code>false</code> while the Tab5 still reads its own log at start.
+  <code>own_pairs</code> is the number of entity/band pairs found in it.</li>
+<li>The <code>ref_*</code> fields are present only when confirmations are loaded.
+  <code>ref_records</code> and <code>ref_confirmed_qsos</code> count QSOs; <code>ref_worked</code> and
+  <code>ref_confirmed</code> count entities. <code>ref_eqsl</code> is <code>true</code> when eQSL counted.
+  <code>ref_time</code> is the load time (Unix seconds).</li>
+<li><code>wavelog</code> is the last Wavelog pull: <code>busy</code> while it runs, <code>ok</code> for the last
+  result, <code>when</code> (Unix seconds), and <code>msg</code> with the reason for a failure.</li>
+<li><code>call</code>, <code>dxcc</code> and <code>state</code> (<code>unknown</code>, <code>new</code>, <code>worked</code>, <code>confirmed</code>) are
+  present only with <code>call=</code>.</li>
+</ul>
+<p>An unknown <code>band</code> answers <code>{"ok":false,"error":"Unknown band."}</code>.</p>
+<h3 id="post-apiawardimport">POST /api/award/import<a class="headerlink" href="#post-apiawardimport" title="Permanent link">&para;</a></h3>
+<p>Loads DXCC confirmations from an ADIF file. The body is the file itself
+(<code>Content-Type: text/plain</code>), up to 64 MB. The Tab5 reads it in 8 KB pieces and
+keeps only the entity table; the file is not stored. The new table replaces the
+old one. If the upload fails, the old table stays.</p>
+<p>A QSO counts as confirmed with <code>LOTW_QSL_RCVD:Y</code> or <code>QSL_RCVD:Y</code>. Add <code>?eqsl=1</code> to
+also count <code>EQSL_QSL_RCVD:Y</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">2483112</span><span class="p">,</span><span class="w"> </span><span class="nt">"ms"</span><span class="p">:</span><span class="w"> </span><span class="mi">4100</span><span class="p">,</span><span class="w"> </span><span class="nt">"records"</span><span class="p">:</span><span class="w"> </span><span class="mi">5120</span><span class="p">,</span><span class="w"> </span><span class="nt">"added"</span><span class="p">:</span><span class="w"> </span><span class="mi">5098</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"no_entity"</span><span class="p">:</span><span class="w"> </span><span class="mi">22</span><span class="p">,</span><span class="w"> </span><span class="nt">"confirmed_qsos"</span><span class="p">:</span><span class="w"> </span><span class="mi">3300</span><span class="p">,</span><span class="w"> </span><span class="nt">"dxcc_field"</span><span class="p">:</span><span class="w"> </span><span class="mi">5120</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"dxcc_disagree"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">"ref_worked"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span><span class="w"> </span><span class="nt">"ref_confirmed"</span><span class="p">:</span><span class="w"> </span><span class="mi">118</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p><code>no_entity</code> counts QSOs whose call has no DXCC entity; they are not counted.
+<code>dxcc_field</code> counts records that carry a <code>DXCC</code> field, and <code>dxcc_disagree</code> those
+where it differs from the entity the Tab5 finds from the call.</p>
+<p>Two other forms take no body:</p>
+<ul>
+<li><code>?clear=1</code> removes the loaded confirmations: <code>{"ok":true,"cleared":true}</code>.</li>
+<li><code>?wavelog=1</code> starts a Wavelog pull now, in the background:
+  <code>{"ok":true,"pulling":true}</code>. Read the result from <code>GET /api/award</code>.</li>
+</ul>
+<p>An error answers <code>{"ok":false,"error":"..."}</code>, for example for a file with no
+<code>&lt;EOR&gt;</code> in the first 32 KB.</p>
+<h3 id="post-apihamqth_creds">POST /api/hamqth_creds<a class="headerlink" href="#post-apihamqth_creds" title="Permanent link">&para;</a></h3>
+<p>Stores the HamQTH.com login the roster uses to find the State of US and Russian
+stations. Body: <code>{"user":"...","pass":"..."}</code>. Answers <code>{"ok":true}</code>. HamQTH is
+asked only while a State group is chased.</p>
 <h3 id="get-apihelp">GET /api/help<a class="headerlink" href="#get-apihelp" title="Permanent link">&para;</a></h3>
 <p>The guidance rows, ranked by the device from its own live state. <code>flagged</code> marks a
 row the firmware can see is happening right now.</p>

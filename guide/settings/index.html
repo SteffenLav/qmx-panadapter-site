@@ -3070,6 +3070,69 @@ over three contacts, every message going out in the immediate slot.</p>
 </blockquote>
 <p><strong>Band hopping (FT8/FT4)</strong> <em>(v2.2.0)</em> — Shown on the FT8 and FT4 pages. <strong>Choose bands...</strong> opens the band picker: tick two or more bands and the Tab5 moves between them, with a stay time and a CQ period per stay. CQ and auto-answer go with it, so it transmits on every ticked band. See <a href="../ft8-tx/#band-hopping-ft8-and-ft4-v220">Band hopping</a>.</p>
 <p><strong>FT8 Filters</strong> — Include/exclude stations, set auto-reply priority, enable robot mode, grey-listing (see <a href="../ft8-rx/">FT8 Receive</a> for details).</p>
+<p><strong>FT8 Roster</strong> <em>(v2.3.0)</em> — DXCC, State, LoTW and new-call filters, in their own window: FT8 page → <strong>Options</strong> → <strong>Roster</strong>. See <a href="../ft8-rx/#roster-v230">Roster</a>. In the config file:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Values</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>roster_only_wanted</code></td>
+<td><code>yes</code> / <code>no</code></td>
+<td>Only wanted entities</td>
+</tr>
+<tr>
+<td><code>roster_wanted</code></td>
+<td><code>new</code> / <code>not_confirmed</code></td>
+<td>Wanted: New entity, or Not confirmed</td>
+</tr>
+<tr>
+<td><code>roster_count</code></td>
+<td><code>mixed</code> / <code>band</code></td>
+<td>Count: Mixed bands, or This band</td>
+</tr>
+<tr>
+<td><code>roster_new_calls</code></td>
+<td><code>yes</code> / <code>no</code></td>
+<td>Also new calls</td>
+</tr>
+<tr>
+<td><code>roster_lotw_only</code></td>
+<td><code>yes</code> / <code>no</code></td>
+<td>LoTW users only</td>
+</tr>
+<tr>
+<td><code>roster_rr73_cq</code></td>
+<td><code>yes</code> / <code>no</code></td>
+<td>RR73 counts as CQ</td>
+</tr>
+<tr>
+<td><code>roster_wavelog</code></td>
+<td><code>yes</code> / <code>no</code></td>
+<td>Confirmations from Wavelog</td>
+</tr>
+<tr>
+<td><code>roster_states</code></td>
+<td>e.g. <code>US,CA</code>, or <code>none</code></td>
+<td>Chase States/provinces in: any of <code>US</code>, <code>CA</code>, <code>AU</code>, <code>JA</code>, <code>RU</code>, <code>CN</code>, <code>MX</code>, <code>DE</code></td>
+</tr>
+<tr>
+<td><code>only_cq</code></td>
+<td><code>yes</code> / <code>no</code></td>
+<td>Show only CQ callers (Options window)</td>
+</tr>
+<tr>
+<td><code>hamqth_user</code>, <code>hamqth_pass</code></td>
+<td>text</td>
+<td>HamQTH.com login for the State lookup. Set it in the browser: <strong>QSO Logs → Set HamQTH login</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The loaded DXCC confirmations are not in the config file. Load them again on a new Tab5.</p>
 <p><strong>Keyboard</strong> — M5Stack Tab5 snap-on keyboard support (if connected). See
 <a href="#the-snap-on-keyboard">The snap-on keyboard</a> below for everything it can do.</p>
 <h2 id="wspr">WSPR<a class="headerlink" href="#wspr" title="Permanent link">&para;</a></h2>
