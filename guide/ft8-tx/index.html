@@ -1192,6 +1192,118 @@
   
   
     <li class="md-nav__item">
+      <a href="../keyboard-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PSK31, Olivia, NavTex, WeFax, SSTV
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activations - Self-spot, Places
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wsjtx-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSJT-X UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../voice-recording/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSB voice messages, RX recorder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../webradio/" class="md-nav__link">
         
   
@@ -2572,8 +2684,8 @@ every programme past SOTA called <code>CQ POTA</code>.</p>
 <h3 id="10-frequency-tone-control">10. Frequency &amp; Tone Control<a class="headerlink" href="#10-frequency-tone-control" title="Permanent link">&para;</a></h3>
 <p>Your transmit tone is chosen for you by default — the nearest clear 50 Hz slot, scanned against the stations currently decoded. You can see it, move it, and from v1.3.4 pin it.</p>
 <p><strong>The TX tone button</strong> is in the FT8 left pane, to the right of the <code>TXCQ</code> parity button, and always shows a number (1500 Hz until you change it). Tap it to open the picker.</p>
-<p><strong>The mini occupancy strip</strong> sits directly under the slot countdown in the same pane: the same 50 Hz grid and the same colours as the picker's full-size strip, so where the band is busy — and where you are in it — is answerable at a glance without opening anything.</p>
-<p><strong>Both time windows, always</strong> (asked for by Roy KI0ER). The strip is <strong>two rows — EVEN above, ODD below</strong>, marked <code>E</code> and <code>O</code> in the same blue/orange the slot countdown uses. Two stations only collide if they transmit in the <em>same</em> window, and only you know which window you are about to pounce into — so both pictures are on screen <strong>before</strong> you choose, not after a transmission has fixed your window. Your white marker sits on your own window's row once one is locked (both rows until then), and your partner's pink sits in <em>their</em> window. The picker's full-size strip is split the same way, and its verdict says where your pick stands: <em>"Clear in EVEN — busy in ODD"</em>.</p>
+<p><strong>The waterfall</strong> in the same pane shows where the band is busy and where your tone is. Your deep pink marker sits on your transmit tone, and your partner's light pink marker sits on theirs. See <a href="../ft8-rx/#5-waterfall-on-the-ft8-page">Waterfall on the FT8 page</a>.</p>
+<p><strong>Both time windows, always</strong> (asked for by Roy KI0ER). The picker's strip has <strong>two rows, EVEN above and ODD below</strong>, marked <code>E</code> and <code>O</code> in blue and orange. Two stations only collide if they transmit in the <em>same</em> window, and only you know which window you are about to use. So both pictures are on screen <strong>before</strong> you choose. Your white marker sits on your own window's row once one is locked (both rows until then), and your partner's pink sits in <em>their</em> window.</p>
 <p>The picker <strong>repaints every second while it is open</strong>, so the occupancy you are choosing
 against is the live picture rather than a snapshot taken when you tapped the button.
 If it has just told you something in words, that message stays on screen for a few
@@ -2682,6 +2794,7 @@ WSPR band hopping, and it uses the same band picker.</p>
 <p>The same three settings are in the web page under <strong>Settings → FT8 filters</strong>:
 <strong>FT8/FT4 band hopping</strong> (a list such as <code>20,40,15</code>), <strong>Hop: stay on each band</strong>
 and <strong>Hop: CQ EVEN in the 1st half of each stay, ODD in the 2nd</strong>.</p>
+<p><strong>Hold band and Next band.</strong> While hopping is on, two buttons appear on the FT8 page and on the web page. <strong>Hold band</strong> keeps the current band: no hop happens and transmission carries on there. While held the button reads <strong>Resume</strong>. <strong>Next band</strong> hops at the next slot, and it waits for a running QSO like any hop. The web API is <code>{"action":"hop","page":"ft8","op":"hold"}</code> with <code>op</code> set to <code>hold</code>, <code>resume</code> or <code>next</code>. The buttons key nothing by themselves. Asked for by Mark N8MH. They are not shown when hopping is off.</p>
 <p><strong>What you see.</strong> The Preset button shows the band and frequency, and the line
 under it counts down to the next hop: <code>Hop: next 40m in 1:23</code>, or during a CQ run
 <code>Next 40m in 1:23, CQ EVEN</code>. When a hop has to wait, the line turns amber and says

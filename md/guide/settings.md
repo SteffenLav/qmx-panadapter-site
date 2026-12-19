@@ -1026,6 +1026,8 @@ browser, or a card reader) and restore it with **ADIF restore ↑**.
 
 ## Activation (POTA / SOTA / WWFF and four more)
 
+*The drawer now lists the station sections in this order: **Activation (POTA, SOTA etc...)**, **Log a contact**, **Callsign & Grid square**, **Web radio**.*
+
 When you are activating a park, a summit, a nature reserve or a castle, every
 contact you make has to be logged as belonging to **that reference** — it is
 what the programme reads to credit the activation, for you and for the people
@@ -1078,6 +1080,10 @@ Stopping from the web UI does exactly the same thing as stopping on the Tab5.
 The session persists across a restart on purpose — a battery change in the field
 should not lose it — but it is deliberately **not** included in a config backup,
 so restoring an old backup can never re-activate a park you are nowhere near.
+
+### Places nearby, On air now and Self-spot
+
+The Activation window also has **Places nearby** (parks, summits and other places around your grid, 20 kinds of place), **On air now** (activators spotted in the last 30 minutes) and, for POTA, **Self-spot**. A tap on a place fills in the programme and the reference. See [Activations: Self-spot, On air now, Places nearby and Spot alerts](field-work.md).
 
 ### Scheduled events — what is on
 

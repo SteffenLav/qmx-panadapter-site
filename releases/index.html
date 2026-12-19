@@ -850,6 +850,118 @@
   
   
     <li class="md-nav__item">
+      <a href="../guide/keyboard-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PSK31, Olivia, NavTex, WeFax, SSTV
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/field-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activations - Self-spot, Places
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/wsjtx-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSJT-X UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/voice-recording/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSB voice messages, RX recorder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../guide/webradio/" class="md-nav__link">
         
   
@@ -1493,6 +1605,17 @@
   
     <nav class="md-nav" aria-label="Latest Release">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v230-2026-12-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v2.3.0 - 2026-12-06
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#v221-2026-12-04" class="md-nav__link">
@@ -2686,6 +2809,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#v230-2026-12-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v2.3.0 - 2026-12-06
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#v221-2026-12-04" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3853,7 +3987,96 @@
 <h1 id="version-history">Version History<a class="headerlink" href="#version-history" title="Permanent link">&para;</a></h1>
 <p>All releases are available on <a href="https://github.com/SteffenLav/qmx-panadapter/releases">GitHub Releases</a>.</p>
 <h2 id="latest-release">Latest Release<a class="headerlink" href="#latest-release" title="Permanent link">&para;</a></h2>
-<p><strong>v2.3.0</strong> - 2026-12-06</p>
+<p><strong>v2.4.0</strong> - 2026-12-19</p>
+<p><strong>New modes, new tools for portable activation, voice messages and a rebuilt Web Radio.</strong></p>
+<p><strong>A new mode picker</strong></p>
+<ul>
+<li><strong>All 12 modes on one screen.</strong> Swipe in from the left edge, tap the left grip, or tap the <strong>MODE:</strong> title of a page, and a wall of tiles opens: one tile per mode, in four colour groups (Operate, Weak signal, Keyboard text, Pictures and charts). One tap opens the mode. A gold dot marks the page you came from. The browser has the same board: click the <strong>MODE:</strong> heading.</li>
+</ul>
+<p><strong>New modes</strong></p>
+<ul>
+<li><strong>PSK31 and PSK63</strong>: receive, transmit and log contacts on the digital-text page.</li>
+<li><strong>Olivia</strong>: receive, transmit, a mode picker, and logging.</li>
+<li><strong>SSTV</strong>: receive Martin, Scottie and Robot 36. Send a generated card or a picture of your own (14 MHz and up). A gallery keeps the pictures.</li>
+<li><strong>WeFax</strong>: receive weather charts, with a station list and slant correction.</li>
+<li><strong>NavTex</strong>: receive maritime messages on 4209.5 kHz, with channel buttons and a message list.</li>
+</ul>
+<p><strong>Portable activation and spots</strong></p>
+<ul>
+<li><strong>Activation window</strong>: one button per kind of place (20 kinds: parks, summits, castles, nature reserves and more), with matching list filters and sortable columns. Close, Self-spot and Start sit together.</li>
+<li><strong>Places nearby</strong>: lists the activation places around your grid square, with distance. The list is stored on the SD card per grid square, so it works with no internet. <strong>Delete</strong> removes a stored grid. <strong>Make mine</strong> sets a stored grid as your own.</li>
+<li><strong>On air now</strong>: the activators spotted in the last 30 minutes. A tap tunes the radio to the station.</li>
+<li><strong>Self-spot</strong>: post your own POTA activation as a spot from the Activation window, from the Tab5 or the browser.</li>
+<li><strong>Spot alerts</strong>: enter up to 16 calls or prefixes. You get an alert (no sound) when one of them is spotted or heard.</li>
+<li><strong>NCDXF beacons on the spot map</strong>: a new <strong>BCN</strong> tab shows the five beacons that are on air now. A tap on a band tunes the radio to the beacon. A <strong>Beacons</strong> box (off by default) draws all 18 beacon sites on the map.</li>
+<li><strong>Grey line on the spot map</strong>: the night side of the world map is shaded, so you can see where the day/night boundary lies.</li>
+<li><strong>SelfSpotter owns the board while it is open</strong>: the speaker steps aside so the spot feeds can run. It comes back when you leave.</li>
+</ul>
+<p><strong>Web Radio</strong></p>
+<ul>
+<li><strong>It plays only while its window is open.</strong> Closing the window stops the stream.</li>
+<li><strong>Two-column window</strong>: search, genres, volume and favourites on the left; now playing and a taller station list on the right.</li>
+<li><strong>Ten genre buttons</strong> and <strong>six favourite tiles</strong>.</li>
+<li><strong>More stations found</strong>: the list covers both countries when your grid square is near a border, and it includes stations that carry no position.</li>
+<li><strong>Search runs when you press the keyboard check mark</strong>, and ignores accents.</li>
+<li><strong>320 kbps streams play.</strong></li>
+</ul>
+<p><strong>Other features</strong></p>
+<ul>
+<li><strong>Four SSB voice messages</strong> (CQ, Report, QRZ, 73). You record them on the browser page. SEND plays one to the radio, from the Tab5 or the browser.</li>
+<li><strong>FT8/FT4 waterfall</strong>: the last two cycles, on the FT8 page and in the tone picker. Your TX tone is marked.</li>
+<li><strong>FT8/FT4 shows two counts</strong>: the stations decoded in the last cycle, and the stations in the list <em>(Randy N4OPI)</em>.</li>
+<li><strong>WSJT-X UDP output</strong>: sends your decodes and logged QSOs to a program on a PC, such as GridTracker or JTAlert. You set the PC address and port in the drawer.</li>
+<li><strong>RX audio recorder</strong>: records the received audio to a WAV file on the SD card.</li>
+<li><strong>WSPR reports every decode to PSK Reporter</strong>, not only to WSPRnet.</li>
+<li><strong>Hold band</strong> and <strong>Next band</strong> buttons for FT8/FT4 and WSPR band hopping. Hold stays on the band. Next goes at the next slot <em>(Mark N8MH)</em>.</li>
+<li><strong>Radio menus no longer time out and no longer refuse a key.</strong> Use a dummy load when you run a tool that transmits.</li>
+<li><strong>CW page</strong>: a Clear button for the decoded text <em>(Mark N8MH)</em>, a keyboard send speed that is separate from the paddle speed, and a reference button that reads <strong>Ref:</strong> because it holds SOTA, WWFF and other references too.</li>
+<li><strong>Name, QTH and Remarks</strong> fields in the Tab5 log window.</li>
+<li><strong>Drawer order</strong>: Activation, Log, Callsign and grid square, Web Radio.</li>
+<li><strong>Browser pages and controls</strong> for the new modes, Self-spot, Places nearby, On air now and WSJT-X UDP.</li>
+</ul>
+<p><strong>Fixes: transmit and decode</strong></p>
+<ul>
+<li><strong>A tone move during an FT8 QSO</strong> now applies to the report it was made for. Before, the first message after the move still used the old tone.</li>
+<li><strong>Transmit audio is keyed again</strong> when the radio drops back to receive.</li>
+<li><strong>WSPR shows SWR TRIP on the TX button</strong> and a tap clears it <em>(Bryan N0LUF, Mark N8MH)</em>. Before, the page counted down while every transmission was refused.</li>
+<li><strong>WSPR no longer decodes your own second burst</strong> <em>(Bryan N0LUF)</em>. It no longer shows a false dial mismatch after a hop <em>(Mark N8MH)</em> and repaints the spot list after TX.</li>
+<li><strong>With no radio connected, FT8 and WSPR say "no radio"</strong> instead of counting down <em>(Mark N8MH)</em>.</li>
+<li><strong>SSTV finds the sync pulse again</strong> after the audio drops out, and ends the picture when the signal goes.</li>
+</ul>
+<p><strong>Fixes: USB, radio and stability</strong></p>
+<ul>
+<li><strong>Receive audio restarts</strong> by itself if the stream stops <em>(Mark N8MH)</em>.</li>
+<li><strong>CAT recovers</strong> after a USB transfer error, without a restart <em>(Mark N8MH)</em>.</li>
+<li><strong>The radio is set to 2 USB serial ports</strong> when it connects, which the radio menus need.</li>
+<li><strong>CAT polling pauses</strong> while a radio menu is open, so the menu does not compete with it.</li>
+<li><strong>More free internal memory</strong>: buffers that are not time-critical moved to PSRAM.</li>
+<li><strong>The update window no longer opens by itself</strong> from a false touch at the bottom edge of the screen.</li>
+</ul>
+<p><strong>Fixes: display, browser and logging</strong></p>
+<ul>
+<li><strong>USA, Alaska or Hawaii is picked from the grid square</strong>, so a station in Alaska is not shown as California.</li>
+<li><strong>The spot lane shows only spots on the displayed band.</strong></li>
+<li><strong>The FT8 list keeps the last good table</strong> when the browser read times out. Before, the list went blank for one refresh.</li>
+<li><strong>A large tune re-frames a still display</strong>: when the new frequency lies outside the frozen view, the view moves to it.</li>
+<li><strong>A mouse that reports a keyboard</strong> no longer hides the on-screen keyboard <em>(Peter WK8S)</em>.</li>
+<li><strong>No text selection on touch screens</strong> in the browser.</li>
+<li><strong>The Flat Spectrum keyboard shortcut is saved</strong>, as the drawer and the browser do. The F key does nothing while you type.</li>
+<li><strong>The diagnostic log is saved to the SD card</strong> at boot.</li>
+</ul>
+<p><strong>Built, not proven on air</strong></p>
+<ul>
+<li>PSK31, PSK63 and Olivia transmit: no distant station has confirmed copy.</li>
+<li>NavTex has not decoded a real message here.</li>
+<li>Self-spot has not run against the real POTA service.</li>
+<li>WSJT-X UDP has not run against GridTracker or JTAlert.</li>
+<li>The Wavelog live link has not run against a real Wavelog server.</li>
+<li>Voice messages: level and quality on air are not judged.</li>
+</ul>
+<p><strong>What can key the radio</strong> - SSTV adds two arming sites, the Tab5 panel and the browser. Each sends one picture after you press the button. Voice messages send on the SEND button only. See the <a href="https://github.com/SteffenLav/qmx-panadapter/blob/main/docs/unattended-tx-inventory.md">unattended-TX inventory</a>.</p>
+<p>Commits: <code>v2.3.0..v2.4.0</code>.</p>
+<h3 id="v230-2026-12-06">v2.3.0 - 2026-12-06<a class="headerlink" href="#v230-2026-12-06" title="Permanent link">&para;</a></h3>
 <p><strong>An FT8 Roster for DXCC, States and LoTW users, and a rebuilt FT8 Options window.</strong></p>
 <ul>
 <li><strong>FT8/FT4 Roster</strong> <em>(Dan AD8LV)</em>. The COUNTRY cell now shows the DXCC state of each station, on the Tab5 and in the browser: <strong>magenta</strong> for a new entity, <strong>orange</strong> text for new on this band, <strong>white</strong> for worked, <strong>grey</strong> for confirmed. It is always on. See <a href="../guide/ft8-rx/#roster-v230">Roster</a>.</li>
@@ -5244,7 +5467,7 @@ install already uses the flasher.</p>
 <ul>
 <li><strong>Source code:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter">GitHub Repository</a></li>
 <li><strong>Releases:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter/releases">GitHub Releases</a></li>
-<li><strong>User Guide:</strong> <a href="../QMX-Panadapter-UserGuide-v2.3.0.pdf">PDF</a> or <a href="../quick-start/">Web</a></li>
+<li><strong>User Guide:</strong> <a href="../QMX-Panadapter-UserGuide-v2.4.0.pdf">PDF</a> or <a href="../quick-start/">Web</a></li>
 <li><strong>Build Guide:</strong> <a href="../build/build/">Build from Source</a></li>
 <li><strong>Technical Details:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter/blob/main/CLAUDE.md">CLAUDE.md</a></li>
 </ul>

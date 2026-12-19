@@ -1114,6 +1114,118 @@
   
   
     <li class="md-nav__item">
+      <a href="../keyboard-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PSK31, Olivia, NavTex, WeFax, SSTV
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activations - Self-spot, Places
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wsjtx-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSJT-X UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../voice-recording/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSB voice messages, RX recorder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../webradio/" class="md-nav__link">
         
   
@@ -1964,7 +2076,7 @@
 
 
 <h1 id="cw">CW<a class="headerlink" href="#cw" title="Permanent link">&para;</a></h1>
-<p>To open the CW page, open the <strong>page picker</strong> (swipe right from the left edge, or tap the left grip) and tap <strong>MODE: CW</strong>. The spectrum and waterfall keep running behind it, so you still see the band while you operate. The page ships <strong>on</strong>. Turn it off with <code>cw_page_enabled = no</code> in a config file, or <code>{"action":"cw_enable","on":false}</code> over the API, if you would rather not have it yet.</p>
+<p>To open the CW page, open the <strong>page picker</strong> (swipe right from the left edge, or tap the left grip) and tap the <strong>CW</strong> tile. The spectrum and waterfall keep running behind it, so you still see the band while you operate. The page ships <strong>on</strong>. Turn it off with <code>cw_page_enabled = no</code> in a config file, or <code>{"action":"cw_enable","on":false}</code> over the API, if you would rather not have it yet.</p>
 <div class="admonition warning">
 <p class="admonition-title">There is no abort for a message in progress</p>
 <p><code>KY</code> has no abort in the QMX's CAT manual. Tested on the bench: neither sending <code>RX;</code> nor bouncing the mode away from CW and back stops an in-flight send - both were tried and both simply had no effect, the keyer ran to completion either way. Once the radio holds a message, it sends to the end. What you <em>can</em> stop is text that is still queued on the Tab5 - see <a href="#stop-and-the-send-queue">STOP</a>. Keying the radio itself <strong>is</strong> confirmed working, off air, by the operator.</p>
@@ -1994,8 +2106,8 @@ all from a browser.</p>
 <td>Keyer speed, read back from the radio so the number always matches what the QMX itself thinks. <strong>Tap the number itself</strong> <em>(v1.24.2)</em> for a numeric keypad instead of stepping one WPM at a time.</td>
 </tr>
 <tr>
-<td><strong>Park</strong></td>
-<td>Your POTA park reference, used by the <code>{PARK}</code> macro. Tap to edit.</td>
+<td><strong>Ref:</strong></td>
+<td>Your activation reference (POTA, SOTA, WWFF and the other programmes), used by the <code>{PARK}</code> macro. The button shows <code>Ref: --</code> when none is set. Tap to edit.</td>
 </tr>
 <tr>
 <td><strong>TX offset</strong> <em>(v1.24.2)</em></td>

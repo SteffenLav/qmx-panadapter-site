@@ -715,10 +715,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-the-three-tabs" class="md-nav__link">
+  <a href="#3-the-four-tabs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. The three tabs
+        3. The four tabs
       
     </span>
   </a>
@@ -950,6 +950,118 @@
     
   
     RTTY
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../keyboard-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PSK31, Olivia, NavTex, WeFax, SSTV
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activations - Self-spot, Places
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wsjtx-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSJT-X UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../voice-recording/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSB voice messages, RX recorder
   
 
     
@@ -1612,10 +1724,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-the-three-tabs" class="md-nav__link">
+  <a href="#3-the-four-tabs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. The three tabs
+        3. The four tabs
       
     </span>
   </a>
@@ -1752,7 +1864,7 @@ fresh picture — useful when you change band. It does not stop any of the feeds
 they simply begin filling it again. <em>(Contributed by Uwe DL8UG. It was in the
 sidebar until v1.14.4.)</em></p>
 <hr />
-<h3 id="3-the-three-tabs">3. The three tabs<a class="headerlink" href="#3-the-three-tabs" title="Permanent link">&para;</a></h3>
+<h3 id="3-the-four-tabs">3. The four tabs<a class="headerlink" href="#3-the-four-tabs" title="Permanent link">&para;</a></h3>
 <p><strong>MAP</strong> draws a line from your position to each station that reported you, over a
 world map — filled land, lighter than the sea, with a coastline outline on top.
 Line colour matches the source: <strong>blue</strong> for CW, <strong>amber</strong> for digital, <strong>green</strong>
@@ -1764,6 +1876,7 @@ drawn on top of everything.</p>
 <li><strong>Pinch</strong> with two fingers to zoom, up to 50×. Zoom is anchored on your own
   station, so your QTH stays put while the world grows around it.</li>
 </ul>
+<p><strong>The grey line.</strong> The night side of the world is drawn at half brightness. The edge is the day/night boundary for the time now, worked out from the date and time. It is always on and has no setting. It needs the clock to be set: before the Tab5 knows the time, the map shows no shading.</p>
 <p><strong>LIST</strong> is the same data as a table — <strong>RECEIVER, GRID, COUNTRY, MODE, BAND,
 FREQUENCY, SNR, KM</strong> and <strong>AGE</strong> — when you want the numbers rather than the
 picture. Every column is sortable; tap a header to sort by it.</p>
@@ -1775,6 +1888,8 @@ Hawaii, while its country reads United States.</p>
 <p><strong>CONDITIONS</strong> is HF propagation from hamqsl.com: day and night ratings per band
 group, plus solar flux, A and K index, sunspot number, geomagnetic field and
 signal noise. It refreshes about hourly, which is as often as the source updates.</p>
+<p><strong>BCN</strong> lists the five NCDXF/IARU beacon bands (20, 17, 15, 12 and 10 m) with the beacon that is on air now: its call sign, its place and the seconds left until the next one. A tap on a band row <strong>tunes the radio</strong> to the beacon frequency (14.100, 18.110, 21.150, 24.930 and 28.200 MHz). Tuning only receives and keys nothing. If the radio has no such band, the row is <strong>dimmed</strong> and a tap says <em>This radio has no <band> band</em>. Nothing is sent to the radio then. (A QMX that lacks 10 m answered a write of 28.200 MHz with 4.2085 MHz.)</p>
+<p><strong>Beacons on the map.</strong> The map drawer has a <strong>Beacons</strong> box, <strong>off by default</strong>. When it is on, the map shows all 18 beacon sites. The five that are on air now are white, with the call sign and frequency in MHz, and they move every 10 seconds.</p>
 <hr />
 <h3 id="4-what-you-must-set-first">4. What you must set first<a class="headerlink" href="#4-what-you-must-set-first" title="Permanent link">&para;</a></h3>
 <p><strong>Your grid square.</strong> The map draws lines <em>from</em> you, so without it there is

@@ -852,6 +852,118 @@
   
   
     <li class="md-nav__item">
+      <a href="../../guide/keyboard-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PSK31, Olivia, NavTex, WeFax, SSTV
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/field-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activations - Self-spot, Places
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/wsjtx-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSJT-X UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/voice-recording/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSB voice messages, RX recorder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../guide/webradio/" class="md-nav__link">
         
   
@@ -1962,7 +2074,7 @@ is not.</p>
 <tr>
 <td>Swipe →</td>
 <td><strong>Left edge</strong></td>
-<td>Open the <strong>page picker</strong> - tap Panadapter, CW, RTTY, FT8, FT4, JS8 or WSPR (CW only when enabled - see <a href="../../guide/cw/">CW</a>)</td>
+<td>Open the <strong>page picker</strong> - tap a mode tile (CW only when enabled - see <a href="../../guide/cw/">CW</a>)</td>
 </tr>
 <tr>
 <td>Swipe ←</td>
@@ -1981,6 +2093,39 @@ From <strong>v1.26.0</strong> a <strong>tap on the left or right grip</strong> o
 swipe, as a Bluetooth mouse click always did. From <strong>v2.0.2</strong> a tap on the
 bottom grip opens the memory channel picker, and on the SelfSpotter map a tap on
 the right grip opens its drawer.</p>
+<p><strong>The page picker is a wall of mode tiles.</strong> It fills the screen. Each of the 12 modes has one tile, and the tiles are colour-coded in four groups: Operate (Panadapter, CW), Weak signal (FT8, FT4, JS8, WSPR), Keyboard text (RTTY, PSK31/63, Olivia) and Pictures and charts (SSTV, WeFax, NavTex). One tap on a tile opens that mode and closes the picker. A small gold dot marks the page you came from. The CW tile is dimmed and does not react while the CW page is switched off. There is no close button: you always pick one of the tiles, and the tile of the current page keeps you where you are.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Tiles</th>
+<th>Picture on the tile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Operate</strong></td>
+<td>Panadapter, CW</td>
+<td>A spectrum with three signals over a waterfall; the Morse for CQ</td>
+</tr>
+<tr>
+<td><strong>Weak signal</strong></td>
+<td>FT8, FT4, JS8, WSPR</td>
+<td>Three transmit slots of 8 tones (FT8 and FT4); lines of text (JS8); thin wandering traces (WSPR)</td>
+</tr>
+<tr>
+<td><strong>Keyboard text</strong></td>
+<td>RTTY, PSK31/63, Olivia</td>
+<td>Lines of text</td>
+</tr>
+<tr>
+<td><strong>Pictures and charts</strong></td>
+<td>SSTV, WeFax, NavTex</td>
+<td>A landscape picture (SSTV); the northern hemisphere seen from the pole (WeFax); lines of text (NavTex)</td>
+</tr>
+</tbody>
+</table>
+<p>Each tile has a pictogram left of the mode name. The name has the colour of the page's <code>MODE:</code> title. The frame has the colour of the group, and a legend under the tiles names the four groups. The picker opens from the left-edge swipe, from a tap on the left grip, and from a tap on the <strong>MODE:</strong> title of the CW, FT8, FT4, WSPR, RTTY, PSK31/63, Olivia, SSTV, WeFax and NavTex pages. The Panadapter has no title. On the JS8 page the title opens the submode list.</p>
 <div class="admonition note">
 <p class="admonition-title">There is no top-edge swipe any more</p>
 <p>Earlier versions opened the <a href="../../guide/spot-map/">spot map</a> with a swipe

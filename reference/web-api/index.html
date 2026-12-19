@@ -852,6 +852,118 @@
   
   
     <li class="md-nav__item">
+      <a href="../../guide/keyboard-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PSK31, Olivia, NavTex, WeFax, SSTV
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/field-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activations - Self-spot, Places
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/wsjtx-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSJT-X UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/voice-recording/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSB voice messages, RX recorder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../guide/webradio/" class="md-nav__link">
         
   
@@ -3082,6 +3194,124 @@ scripts written before 2026-10-24 use it, and <code>/api/status</code> reports i
 <code>{"action":"set_freq","freq":10000000}</code> looked like a successful tune.
 <code>set_screen</code> likewise refuses a name it does not know instead of falling back
 to the panadapter.</p>
+<p><strong>More actions</strong> (all through <code>POST /api/cmd</code>; each reads from the code):</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Parameters</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mute</code></td>
+<td><code>on</code> (optional)</td>
+<td>Mute the speaker. Without <code>on</code> it toggles. The answer carries <code>muted</code>.</td>
+</tr>
+<tr>
+<td><code>cq_parity</code></td>
+<td><code>value</code>: -1 any, 0 EVEN, 1 ODD</td>
+<td>Set the CQ slot window of the FT8 page, the same as the TXCQ button</td>
+</tr>
+<tr>
+<td><code>hop</code></td>
+<td><code>page</code>: <code>ft8</code> or <code>wspr</code>; <code>op</code>: <code>hold</code>, <code>resume</code> or <code>next</code></td>
+<td>Hold band, Resume and Next band. Only while band hopping is on. Keys nothing.</td>
+</tr>
+<tr>
+<td><code>cw_clear</code></td>
+<td>none</td>
+<td>Clear the decoded-CW window. The transcript on the SD card stays.</td>
+</tr>
+<tr>
+<td><code>cw_enable</code></td>
+<td><code>on</code></td>
+<td>Switch the CW page on or off (default on)</td>
+</tr>
+<tr>
+<td><code>cw_profile</code></td>
+<td><code>idx</code> (profile number). The answer means "asked for"; it takes about a second.</td>
+<td>Apply a stored CW profile to the radio</td>
+</tr>
+<tr>
+<td><code>wspr_enable</code></td>
+<td><code>on</code></td>
+<td>Switch the WSPR page on or off</td>
+</tr>
+<tr>
+<td><code>rx_rec</code></td>
+<td><code>on</code> (optional)</td>
+<td>Start or stop the receive recorder (WAV, 12 kHz mono, on the SD card). Without <code>on</code> it returns the status: <code>on</code>, <code>seconds</code>, <code>bytes</code>, <code>dropped</code>. Keys nothing.</td>
+</tr>
+<tr>
+<td><code>wsjtx_udp</code></td>
+<td><code>host</code>, <code>port</code> (default 2237)</td>
+<td>Set the target for <a href="../../guide/wsjtx-udp/">WSJT-X UDP</a>. An empty <code>host</code> turns it off. Without <code>host</code> it returns the stored target.</td>
+</tr>
+<tr>
+<td><code>spot_alert</code></td>
+<td><code>list</code></td>
+<td>Set the <a href="../../guide/field-work/">spot alert</a> list. An empty list turns it off. Without <code>list</code> it returns the stored list.</td>
+</tr>
+<tr>
+<td><code>air_list</code></td>
+<td><code>filter</code>, <code>update</code></td>
+<td>The On air now list: <code>rows</code> with <code>hz</code>, <code>mode</code>, <code>call</code>, <code>sig</code>, <code>ref</code>, <code>age</code></td>
+</tr>
+<tr>
+<td><code>air_tune</code></td>
+<td><code>hz</code>, <code>call</code>, <code>mode</code> (the <code>m</code> number of the row)</td>
+<td>Tune to a row of On air now</td>
+</tr>
+<tr>
+<td><code>places_list</code></td>
+<td><code>filter</code>, <code>update</code></td>
+<td>The Places nearby list: <code>rows</code> with <code>km</code>, <code>dir</code>, <code>sig</code>, <code>ref</code>, <code>name</code>, <code>type</code>, and the grid used</td>
+</tr>
+<tr>
+<td><code>places_preload</code></td>
+<td><code>grid</code></td>
+<td>Store the places around a grid on the SD card. It answers at once and runs in the background; <code>busy</code> and <code>stored</code> show the progress.</td>
+</tr>
+<tr>
+<td><code>places_remove</code></td>
+<td><code>grid</code></td>
+<td>Delete the stored list for one grid. Your own grid is refused.</td>
+</tr>
+<tr>
+<td><code>places_use</code></td>
+<td><code>grid</code></td>
+<td>Make a stored grid your own grid</td>
+</tr>
+<tr>
+<td><code>self_spot</code></td>
+<td>none: preview. <code>post</code>:true and <code>comment</code>: post. <code>status</code>:true: how the last post ended</td>
+<td>POTA self-spot. A post is public and follows the TX interlock.</td>
+</tr>
+<tr>
+<td><code>touch</code></td>
+<td><code>x</code>, <code>y</code> (screen coordinates); <code>ms</code> to hold; <code>x2</code>, <code>y2</code> to drag; <code>b</code> for a second finger</td>
+<td>A finger on the Tab5 glass. It can press a button that transmits, so the TX interlock applies.</td>
+</tr>
+<tr>
+<td><code>heap</code></td>
+<td><code>mark</code>:true</td>
+<td>Internal heap reading: free, minimum and DMA. <code>mark</code> restarts the low-water mark.</td>
+</tr>
+<tr>
+<td><code>webradio_play</code></td>
+<td><code>url</code>, <code>name</code></td>
+<td>Play a stream URL without the directory (development use)</td>
+</tr>
+<tr>
+<td><code>webradio_stop</code></td>
+<td>none</td>
+<td>Stop web radio</td>
+</tr>
+</tbody>
+</table>
+<p>The other actions in the code are bench and test hooks. They are not part of the interface and can change at any release.</p>
 <p>Effects are applied asynchronously — mode and filter writes are queued onto the
 CAT poll task, and <code>cq_start</code>, <code>reply</code>, <code>qso_override</code> and <code>set_ft8_mode</code> onto
 the display task — so read <code>/api/status</code> or <code>/api/settings</code> to see the result

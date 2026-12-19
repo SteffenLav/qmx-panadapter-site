@@ -76,6 +76,26 @@
       "level": 1
     },
     {
+      "title": "PSK31, Olivia, NavTex, WeFax, SSTV",
+      "path": "guide/keyboard-modes.md",
+      "level": 1
+    },
+    {
+      "title": "Activations - Self-spot, Places",
+      "path": "guide/field-work.md",
+      "level": 1
+    },
+    {
+      "title": "WSJT-X UDP",
+      "path": "guide/wsjtx-udp.md",
+      "level": 1
+    },
+    {
+      "title": "SSB voice messages, RX recorder",
+      "path": "guide/voice-recording.md",
+      "level": 1
+    },
+    {
       "title": "Web Radio",
       "path": "guide/webradio.md",
       "level": 1

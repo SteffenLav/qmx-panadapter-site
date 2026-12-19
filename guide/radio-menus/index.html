@@ -857,6 +857,118 @@
   
   
     <li class="md-nav__item">
+      <a href="../keyboard-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PSK31, Olivia, NavTex, WeFax, SSTV
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activations - Self-spot, Places
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wsjtx-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSJT-X UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../voice-recording/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSB voice messages, RX recorder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../webradio/" class="md-nav__link">
         
   
@@ -1746,9 +1858,17 @@ power-cycle the QMX.</p>
 <p>Two things happen automatically so you cannot get stuck:</p>
 <ul>
 <li>If you close the browser tab, the session is closed for you.</li>
-<li>If nothing happens for <strong>two minutes</strong>, the Tab5 hands the radio back by itself.
-  You will see <em>"session timed out — closed"</em>. Open it again to carry on.</li>
+<li><strong>There is no idle timeout.</strong> A session ends only when you tap <strong>Close</strong> or the
+  connection drops. An idle limit cut off tests that were still running.</li>
 </ul>
+<p><strong>The Tab5 pauses its CAT polling while the session is open</strong> and starts it again
+when the session closes, unless you had paused it yourself before. The reason:
+the SSB Calibration run did not start with the polling on and did start with it
+paused (bench test, twice each). The dial and mode on the Tab5 do not update
+while the session is open. On closing, the Tab5 resumes the polling and reads the
+dial and mode again before it compares them.</p>
+<p>If you close while a full-screen test page is showing (for example the SSB
+Calibration result), the Tab5 leaves that page and then walks out of the menus.</p>
 <p><strong>You come back to the frequency and mode you left.</strong> A trip through the radio's own
 menus can move the dial on its own — go into Hardware Tests -&gt; Diagnostics to read
 the supply voltage, come out, and the radio is on 160 m whatever band you started on
@@ -1815,7 +1935,11 @@ is the only honest answer about where the speed ended up.</p>
 radio keys straight through. That is a real setting, so the slider treats it as one.</p>
 <h3 id="5-what-it-does-not-do">5. What it does not do<a class="headerlink" href="#5-what-it-does-not-do" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>It does not transmit.</strong> Nothing here keys the radio.</li>
+<li><strong>No key is refused.</strong> Tools such as <strong>SSB Calibration</strong> run when you press
+  Enter, as they do on the radio's own front panel, and some of them transmit.
+  The Tab5 does not check the band for what the radio does inside its own menus.
+  You decide, as you do at the radio. The TX interlock of the Tab5 still applies to the
+  terminal connection when it is switched on.</li>
 <li><strong>It does not know what you changed.</strong> If you alter something the panadapter
   displays — a filter, a band setting — the Tab5 finds out the same way it always
   does, from its next CAT poll.</li>

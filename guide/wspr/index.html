@@ -857,6 +857,118 @@
   
   
     <li class="md-nav__item">
+      <a href="../keyboard-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PSK31, Olivia, NavTex, WeFax, SSTV
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activations - Self-spot, Places
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wsjtx-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSJT-X UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../voice-recording/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSB voice messages, RX recorder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../webradio/" class="md-nav__link">
         
   
@@ -1900,7 +2012,7 @@
 <h1 id="wspr">WSPR<a class="headerlink" href="#wspr" title="Permanent link">&para;</a></h1>
 <p><strong>WSPR</strong> (Weak Signal Propagation Reporter, pronounced "whisper") answers one question: <em>where does my signal actually go?</em> You transmit a very short, very slow beacon carrying only your callsign, grid and power — and stations all over the world that hear it report the fact. Over a few hours you get a map of what your antenna and your band are really doing, at power levels where nothing else would be heard at all.</p>
 <p>It is not a contact mode. Nobody replies, there is no exchange, and nothing goes in your log. That is the point: it measures propagation instead of working people.</p>
-<p>Swipe → from the left edge to open the <strong>page picker</strong> and tap <strong>MODE: WSPR</strong>. Choosing the page is what enables it - there is no separate unlock step.</p>
+<p>Swipe → from the left edge to open the <strong>page picker</strong> and tap the <strong>WSPR</strong> tile. Choosing the page is what enables it - there is no separate unlock step.</p>
 <hr />
 <h3 id="1-the-two-minute-rhythm">1. The two-minute rhythm<a class="headerlink" href="#1-the-two-minute-rhythm" title="Permanent link">&para;</a></h3>
 <p>Everything in WSPR is built on a <strong>two-minute cycle</strong>, aligned to UTC. A transmission starts a second or two after each even minute and lasts about 110 seconds, so one cycle carries exactly one beacon.</p>
@@ -1981,6 +2093,8 @@ recorded before the dial was kept.</p>
 <ul>
 <li><strong>DX</strong> — the furthest station of the session, which is usually the number you actually want.</li>
 <li><strong>WSPRNET</strong> — whether spots are being published. <strong>"N calls heard"</strong> is the number of different callsigns in the decode list. Every decode is sent to wsprnet, the same as WSJT-X does. Up to v2.2.0 a station was only sent after it had been heard twice, which with band hopping left most single sightings unreported. The <strong>sent</strong> count beside it is the total accepted by wsprnet since the Tab5 started <em>(v2.0.0)</em>, so after a night it shows the whole night, not the last two-minute pass. It starts again from zero after a restart. In <code>/api/wspr</code> it is <code>net.sent_total</code>.</li>
+<li><strong>PSK Reporter</strong> — every decoded WSPR spot is also reported to PSK Reporter when <strong>Report to PSK Reporter</strong> is on (the default; see <a href="../settings/">Settings</a>). The report carries the transmitter frequency (the dial plus the audio centre) and the mode <code>WSPR</code>. A spot with no measured signal-to-noise, an unknown dial, or your own callsign is not reported. A WSPR-only station therefore shows on the PSK Reporter map.</li>
+<li><strong>Simulation:</strong> a simulated (phantom) station's spot is never sent to wsprnet.org or to PSK Reporter.</li>
 <li><strong>Flush</strong> — empties the decode list. It asks first, because the list is also the upload queue: anything not yet sent to wsprnet goes with it.</li>
 </ul>
 <div class="admonition tip">
@@ -2121,6 +2235,7 @@ is actually on.</p>
 <p>Only the bands your radio can actually reach are offered. A QMX is built with a fixed set of filters, so the list is asked of the radio rather than assumed — the bench QMX offers 60/40/30/20/17/15 while a QMX+ covers 160–6 m.</p>
 <p><strong>Stay on each band</strong> (right side of the picker, and on the web page) sets how many WSPR cycles the radio stays on a band before it moves on: <strong>-</strong> and <strong>+</strong> step one cycle, from 1 to 30. One cycle is 2 minutes. Every Tab5 with the same setting hops at the same moment, because the hop is counted in cycles from a fixed UTC start.</p>
 <p>Hopping changes band <strong>between</strong> cycles, never during one, and the waterfall's noise floor is reset on each hop so a quiet band is not painted against the last one's noise.</p>
+<p><strong>Hold band and Next band.</strong> While hopping is on, two buttons show on the WSPR page and on the web page. <strong>Hold band</strong> keeps the current band, transmit cycles included. While held, the button reads <strong>Resume</strong>. <strong>Next band</strong> hops once, at the next cycle, also while held. Both are forgotten when you switch hopping off. The web API is <code>{"action":"hop","page":"wspr","op":"next"}</code>, with <code>op</code> set to <code>hold</code>, <code>resume</code> or <code>next</code>. Asked for by Mark N8MH.</p>
 <h4 id="publish-spots-to-wsprnet">Publish spots to wsprnet<a class="headerlink" href="#publish-spots-to-wsprnet" title="Permanent link">&para;</a></h4>
 <p>On by default. The stations you hear are uploaded to <strong>wsprnet.org</strong>, where they join the public database. This is how WSPR is useful to anyone other than you: your receiver becomes one of the reporting stations that lets other operators see where <em>their</em> signals went.</p>
 <p>It needs WiFi and your callsign and grid. Without them nothing is sent and the status line reads <code>no call/grid</code>. Every decode is uploaded, the same as WSJT-X does.</p>
@@ -2149,7 +2264,8 @@ the radio outside your region's allocation at all — see
 <p>A few things worth knowing before you leave it running:</p>
 <ul>
 <li><strong>Your radio is keyed for real,</strong> for about 110 seconds at a time. Make sure it is connected to an antenna or a dummy load, and that the power it is producing matches what you declared.</li>
-<li><strong>SWR protection still applies.</strong> If the SWR limit in <strong>Radio -&gt; SWR protection</strong> is exceeded, transmitting stops. From v1.19.0 that means the burst in flight is cut where it stands rather than running to its end, and arming the next one is refused until you clear the latch. Before v1.19.0 this page said so and the firmware did not do it - WSPR measured the SWR, wrote it in the log and carried on.</li>
+<li><strong>SWR protection still applies.</strong> If the SWR limit in <strong>Radio -&gt; SWR protection</strong> is exceeded, transmitting stops. From v1.19.0 that means the burst in flight is cut where it stands rather than running to its end, and arming the next one is refused until you clear the latch. Before v1.19.0 this page said so and the firmware did not do it - WSPR measured the SWR, wrote it in the log and carried on.
+  While the SWR latch is set, the <strong>TX button on the WSPR page reads <code>SWR TRIP</code> and <code>tap to clear</code></strong>, and the countdown to the next burst stops. A tap clears the latch and <strong>switches WSPR transmit off</strong>. Switch it on again with the button when the antenna is fixed.</li>
 <li><strong>The Tab5 wakes up on the page you left it on, but not transmitting.</strong> It returns to the WSPR page after a power cycle and starts receiving; the <strong>TX</strong> button is off, so it will not resume beaconing on its own. Switch it on again when you are ready.</li>
 <li><strong>Split stops it, and says so.</strong> WSPR is transmitted on the dial frequency, and
   the spot you publish names that frequency. If your radio is in split it keys VFO

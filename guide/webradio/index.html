@@ -11,7 +11,7 @@
         <link rel="canonical" href="https://tab5.lav.dk/guide/webradio/">
       
       
-        <link rel="prev" href="../rtty/">
+        <link rel="prev" href="../voice-recording/">
       
       
         <link rel="next" href="../js8/">
@@ -854,6 +854,118 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../keyboard-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PSK31, Olivia, NavTex, WeFax, SSTV
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activations - Self-spot, Places
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wsjtx-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSJT-X UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../voice-recording/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSB voice messages, RX recorder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -1658,32 +1770,48 @@
 untouched while you listen.</p>
 <hr />
 <h2 id="opening-it">Opening it<a class="headerlink" href="#opening-it" title="Permanent link">&para;</a></h2>
-<p>Swipe ← from the right edge for the settings drawer, then tap <strong>Web Radio</strong>.
-Closing the player (tap outside, or the <strong>Close</strong> button) does <strong>not</strong> stop
-playback — it is a background task, so you go back to the panadapter and the
-music keeps going. There is a separate <strong>Stop</strong> button for that.</p>
+<p>Swipe ← from the right edge for the settings drawer, then tap <strong>Web Radio</strong>.</p>
+<p><strong>The radio plays only while its window is open.</strong> Closing the window (the
+<strong>X</strong> at the top) stops the stream at once. The player did keep playing in the
+background before, and that slowed list scrolling on other screens.</p>
+<p>While the window is open, the stream reader and the MP3 decoder run at a higher
+priority than the FFT and the receive audio. This keeps high-rate streams
+(320 kbps) from breaking up. The panadapter and the FT8 decoder
+are behind the window, so do not rely on them while it is open.</p>
+<p>The window has two columns. The left column has the search box, the genre
+buttons, the volume bar and the six favourite tiles. The right column shows what
+is playing and a taller list of stations. The round <strong>Play</strong> and <strong>Stop</strong>
+buttons are under the station name.</p>
 <hr />
 <h2 id="finding-a-station">Finding a station<a class="headerlink" href="#finding-a-station" title="Permanent link">&para;</a></h2>
 <p>The directory comes from <a href="https://www.radio-browser.info">radio-browser.info</a>,
-a community-run list of internet radio streams. Two filters compose together:</p>
+a community-run list of internet radio streams. The Tab5 asks for the stations
+<strong>within 450 km of your grid</strong>. It loads the stations of <strong>both countries</strong> when
+your grid lies near a border, so a station just across the border is in the
+list. The refresh button asks the directory again and also clears the stations
+the list had hidden after a failed start. Two filters compose together:</p>
 <ul>
-<li><strong>Search</strong> — station name, free text.</li>
-<li><strong>Genre</strong> — a fixed list of the most common genres in the directory
-  (pop, rock, chillout, house, dance, electronic, 80s, 90s, and more),
-  fetched once and filtered locally, so picking a genre costs no extra
-  network round trip and composes instantly with whatever you have typed
-  in search.</li>
+<li><strong>Search</strong> — station name, free text. Letters with accents match their plain
+  letters, so <code>koben</code> finds København. <strong>The search applies when you tap the
+  check mark on the keyboard</strong>, not on each key. The check mark also closes the
+  keyboard.</li>
+<li><strong>Genre</strong> — ten buttons: All, News, Pop, Rock, Dance, Jazz, Classical, Oldies,
+  Chill and Culture. Each button matches several tags of the directory.
+  The list is filtered locally, so picking a genre costs no network round
+  trip and composes at once with the search text.</li>
 </ul>
+<p>If nothing matches, the list says <code>Nothing matches "&lt;text&gt;"</code>.</p>
 <p>Tap a station in the list to play it. The station name and the <strong>ICY</strong>
 programme title (what's actually playing right now) are shown, and the title
 updates on its own as the stream changes track.</p>
 <hr />
 <h2 id="memory-slots">Memory slots<a class="headerlink" href="#memory-slots" title="Permanent link">&para;</a></h2>
-<p>Six slots, the same tap/long-press pattern as other memory features in this
-app:</p>
+<p>Six favourite tiles, the same tap and long-press pattern as other memory
+features in this app. An empty tile reads <em>Hold to save</em>. A stored tile shows
+the station name and a round badge with its first letter.</p>
 <ul>
-<li><strong>Tap</strong> a slot to play the station stored there.</li>
-<li><strong>Long-press</strong> a slot to store whatever is currently playing.</li>
+<li><strong>Tap</strong> a tile to play the station stored there.</li>
+<li><strong>Long-press</strong> a tile to store whatever is currently playing.</li>
 </ul>
 <p>Stored in NVS, so they survive a reboot — this board reboots on every flash,
 and a memory that didn't would not be much of one.</p>
@@ -1695,6 +1823,9 @@ and a memory that didn't would not be much of one.</p>
   measured at roughly 20% of that core once its hot buffers were moved out
   of slow internal RAM — low enough to leave the panadapter and FT8/CW
   decoding alongside it undisturbed.</li>
+<li>A stream of 320 kbps plays. The earlier limit of 192 kbps is removed: the
+  break-up at 320 kbps came from the reader task being starved, and the priority
+  boost while the window is open fixes that.</li>
 <li>Playback is local to the Tab5 — it comes out of the Tab5's own speaker or
   headphone jack, the same output the rest of the audio features use (see
   <a href="../audio/">Audio</a>), not streamed to a browser.</li>
@@ -1705,8 +1836,9 @@ and a memory that didn't would not be much of one.</p>
 <li>Latin-1 station names and programme text (Danish, Swedish, German — æøå
   and friends) render correctly; this is new and worth a report if you see
   a station name come through as boxes instead.</li>
-<li>No favourites/sort beyond the six memory slots and the search/genre filter
-  yet.</li>
+<li>There is no sort order beyond the six favourite tiles and the search and
+  genre filters.</li>
+<li>The player stops when you close its window. There is no background playback.</li>
 </ul>
 
 
