@@ -1603,7 +1603,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Latest Release">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#previous-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Previous Releases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Previous Releases">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1682,23 +1693,6 @@
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#previous-releases" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Previous Releases
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Previous Releases">
-      <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#v201-2026-11-15" class="md-nav__link">
@@ -2805,7 +2799,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Latest Release">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#previous-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Previous Releases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Previous Releases">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2884,23 +2889,6 @@
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#previous-releases" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Previous Releases
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Previous Releases">
-      <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#v201-2026-11-15" class="md-nav__link">
@@ -3987,6 +3975,37 @@
 <h1 id="version-history">Version History<a class="headerlink" href="#version-history" title="Permanent link">&para;</a></h1>
 <p>All releases are available on <a href="https://github.com/SteffenLav/qmx-panadapter/releases">GitHub Releases</a>.</p>
 <h2 id="latest-release">Latest Release<a class="headerlink" href="#latest-release" title="Permanent link">&para;</a></h2>
+<p><strong>v2.4.1</strong> - 2026-12-23</p>
+<p><strong>A patch release: the WSPR waterfall in the browser, pen and Log buttons on the digital-text page, and fixes for PSK31 at low power and CW on a quiet band.</strong></p>
+<p><strong>New</strong></p>
+<ul>
+<li><strong>WSPR waterfall in the browser</strong>, with the station letters and the cycle times, the same picture as on the Tab5. The browser also shows the PA wattage.</li>
+<li><strong>Pen and Log buttons on the PSK31, Olivia and RTTY page</strong>, as on the CW page: type a callsign, or open the log window <em>(Gyula HA3HZ)</em>.</li>
+<li><strong>A Modes button on the Panadapter</strong> opens the mode picker, on the Tab5 and in the browser.</li>
+</ul>
+<p><strong>Changes</strong></p>
+<ul>
+<li><strong>The WSPR waterfall starts to paint when you open the page.</strong> Before, it stayed empty until the next cycle started <em>(Sam W7STF)</em>.</li>
+<li><strong>CW page buttons</strong>: the pen is beside Log, and Clear is under Log. On the CW and digital-text pages the buttons move with the frequency scale when you move the split.</li>
+<li><strong>The MODE: title on PSK31 and JS8</strong> shows the speeds first. A second tap on the title opens the mode picker.</li>
+</ul>
+<p><strong>Fixes</strong></p>
+<ul>
+<li><strong>PSK31, Olivia and SSTV transmit no longer stops with "set the radio's SSB Input to USB" at low output power</strong> <em>(Bryan N0LUF)</em>. The radio reads 0.0 W there although it transmits.</li>
+<li><strong>CW no longer fills the line with T and E on a quiet band.</strong> A single E sent after a long pause can now be left out.</li>
+<li><strong>The mode picker on the Tab5 closes when you choose a mode in the browser.</strong></li>
+<li><strong>A transmit error that happens a second time is shown again.</strong></li>
+<li><strong>Browser log editor</strong>: the other fields can be saved after you change a callsign.</li>
+<li><strong>Browser settings</strong>: the Audio source choice is saved.</li>
+<li><strong>The WSPR wait message</strong> no longer names FT8 when another mode still holds the memory.</li>
+</ul>
+<p><strong>Built, not proven on air</strong></p>
+<ul>
+<li>The limits listed for v2.4.0 still apply.</li>
+</ul>
+<p><strong>What can key the radio</strong> - no change from v2.4.0. See the <a href="https://github.com/SteffenLav/qmx-panadapter/blob/main/docs/unattended-tx-inventory.md">unattended-TX inventory</a>.</p>
+<p>Commits: <code>v2.4.0..v2.4.1</code>.</p>
+<h2 id="previous-releases">Previous Releases<a class="headerlink" href="#previous-releases" title="Permanent link">&para;</a></h2>
 <p><strong>v2.4.0</strong> - 2026-12-19</p>
 <p><strong>New modes, new tools for portable activation, voice messages and a rebuilt Web Radio.</strong></p>
 <p><strong>A new mode picker</strong></p>
@@ -4247,7 +4266,6 @@
 <li>Tapping a decoded word on the Tab5 to fill a log field was not tried on a live signal. It works in the browser and in a host test.</li>
 </ul>
 <p><strong>What can key the radio</strong> - no new entry in the <a href="https://github.com/SteffenLav/qmx-panadapter/blob/main/docs/unattended-tx-inventory.md">unattended-TX inventory</a>. Its web row now says that, with <strong>Refuse TX from off-network</strong> on, a request that would transmit must come from the Tab5's own network. The RTTY Log and Contest controls do not transmit.</p>
-<h2 id="previous-releases">Previous Releases<a class="headerlink" href="#previous-releases" title="Permanent link">&para;</a></h2>
 <h3 id="v201-2026-11-15">v2.0.1 - 2026-11-15<a class="headerlink" href="#v201-2026-11-15" title="Permanent link">&para;</a></h3>
 <p><strong>A fix for the card-archive offer from v2.0.0.</strong></p>
 <ul>
@@ -5467,7 +5485,7 @@ install already uses the flasher.</p>
 <ul>
 <li><strong>Source code:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter">GitHub Repository</a></li>
 <li><strong>Releases:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter/releases">GitHub Releases</a></li>
-<li><strong>User Guide:</strong> <a href="../QMX-Panadapter-UserGuide-v2.4.0.pdf">PDF</a> or <a href="../quick-start/">Web</a></li>
+<li><strong>User Guide:</strong> <a href="../QMX-Panadapter-UserGuide-v2.4.1.pdf">PDF</a> or <a href="../quick-start/">Web</a></li>
 <li><strong>Build Guide:</strong> <a href="../build/build/">Build from Source</a></li>
 <li><strong>Technical Details:</strong> <a href="https://github.com/SteffenLav/qmx-panadapter/blob/main/CLAUDE.md">CLAUDE.md</a></li>
 </ul>
