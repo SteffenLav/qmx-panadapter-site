@@ -12,6 +12,10 @@ Running on the [M5Stack Tab5](https://docs.m5stack.com/en/core/tab5) (ESP32-P4 w
 
 ## Get Started
 
+**New here?** [Watch the 7-minute introduction video on YouTube](https://youtu.be/v8FQo8zD6Pw) — how to connect the radio, the panadapter, FT8 without a computer, and more. It has chapters, so you can jump to the part you need.
+
+![Introduction video](img/intro-video.jpg)
+
 **New user?** Start with the [Quick Start](quick-start.md) guide — 10 minutes to on-air.
 
 **Stuck, or not sure what something is called?** The Tab5 can help you itself — see [Getting Help](getting-help.md).
