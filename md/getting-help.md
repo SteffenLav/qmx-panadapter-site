@@ -61,6 +61,8 @@ stray touch cannot navigate the radio out from under you. Exit puts them back.
 The second drawer button opens a short list headed **"What do you need help
 with?"**. Every row is written the way you would say it out loud:
 
+![The Need guidance window](img/need-guidance.png)
+
 ```
 My radio is not showing up
 Nothing appears in the decode list
@@ -83,8 +85,8 @@ a warning triangle. The Tab5 can see six things for itself:
 
 | Highlighted row | What the device checked |
 |-----------------|-------------------------|
-| My radio is not showing up | No CAT link to the QMX |
-| The spectrum looks mirrored or shifted | The QMX never confirmed IQ mode |
+| My radio is not showing up | No CAT link to the radio |
+| The spectrum looks mirrored or shifted | The radio never confirmed IQ mode |
 | Nothing appears in the decode list | FT8/FT4 running, radio present, nothing decoded |
 | I cannot reach the web page | WiFi is switched on but not connected |
 | What do I get from an SD card? | No card is mounted |
@@ -127,13 +129,13 @@ index cannot keep.
 A warning you cannot act on is only half a warning, so the two that matter are
 buttons:
 
-- **The red IQ-mode banner** across the top of the screen — "QMX IQ mode not
-  confirmed - spectrum may be mirrored/shifted". Tap it and the manual opens at
+- **The red IQ-mode banner** across the top of the screen — "IQ mode not
+  confirmed - spectrum may be mirrored". Tap it and the manual opens at
   the section on exactly that. (It only spans the top of the screen while the
   warning is up, so it cannot swallow taps the rest of the time.)
-- **"Waiting for QMX"** — the message shown before the radio is found carries a
+- **"Now turn on or reboot QMX or QDX"** — the message shown before the radio is found carries a
   small **Need help?** button under it. It says *help* rather than *what is
-  wrong* on purpose: a QMX that is switched off is often switched off
+  wrong* on purpose: a radio that is switched off is often switched off
   deliberately, and you may simply be reading the manual while you set up.
 
 ---
@@ -148,7 +150,7 @@ one you are running.
 
 If a chapter does not answer your question, the fault is ours. Say so on the
 [QRPLabs Groups.io thread](https://groups.io/g/QRPLabs/topic/119565643) or
-[GitHub Issues](https://github.com/SteffenLav/qmx-panadapter/issues) — the
+[GitHub Issues](https://github.com/SteffenLav/QRP-Atlas/issues) — the
 wording of these rows and chapters is written from what operators actually report,
 so a "this made no sense to me" is genuinely useful.
 

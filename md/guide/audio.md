@@ -10,9 +10,9 @@ actually catch people out. Work down the list; each step says where the control 
 ```qmxdiagram
 type: flow
 title: From the radio to your ears, and where each control acts
-node: QMX / QMX+ - receiving, set to DiGi / IQ mode
+node: The radio - receiving, in I/Q mode
 branch: QMX RF gain - per band, 0-99 dB. Measured: does NOT reach the I/Q, so it moves neither the spectrum nor the audio
-branch: QMX volume - the radio's own AF gain. Measured: does NOT reach the I/Q either, so it moves neither the Tab5's audio nor the browser stream
+branch: Radio AF gain - the radio's own volume. Measured: does NOT reach the I/Q either, so it moves neither the Tab5's audio nor the browser stream
 node: USB - 48 000 I/Q pairs per second, one cable
 node: Tab5 DSP - 48 kHz. The same I/Q feeds the spectrum and the demodulator
 node: AGC - ceiling, attack and release, or a fixed gain
@@ -37,8 +37,12 @@ Switch to USB to listen.
 
 ### 2. RX audio is off by default, and enabling it needs a restart
 
-Open the **settings drawer** → **Audio Settings** and tick **RX Audio
-(speaker/headphone)**. Then **restart the Tab5**.
+![Settings, Audio page](../img/drawer-audio.png)
+
+*The Audio page of the settings drawer.*
+
+Tap the **S-meter**, or open the settings drawer → **Audio** → **Listen**, and switch on
+**RX audio**. Then **restart the Tab5**.
 
 The restart is not optional and it is not a bug: the audio codec is opened at boot,
 before the USB host claims the DMA memory, so it cannot be opened safely part-way
@@ -60,25 +64,31 @@ and in both cases the stream was working and the button had never been pressed. 
 
 ### The audio panel - one tap on the S-meter
 
+![The Listen tab of the Audio window](../img/audio-listen.png)
+
 New in v1.20.5, after Samuel W7STF counted four gestures to change the volume.
-**Tap the S-meter in the top bar.** The panel holds:
+**Tap the S-meter in the top bar.** The **Audio window** opens. It has three tabs: **Listen**,
+**Sound** and **Input**. The same tabs are on the **Audio** page of the settings drawer.
+**Listen** holds:
+
+- **RX audio** - switches the Tab5's audio on or off.
+- **Mute speaker for headphones**
 
 - **Mute** - instant, both ways. Not remembered across a reboot, deliberately:
   a mute that survived one would be indistinguishable from a dead speaker.
-- **Tab5 speaker** - the same volume the drawer's RX Volume sets.
-- **Radio AF gain** - the QMX's own, in the decibels its LCD shows. It is read
+- **Tab5 speaker** - the volume of the Tab5's speaker and headphones.
+- **Radio AF gain** *(QMX and QMX+)* - the radio's own, in the decibels its LCD shows. It is read
   back from the radio when the panel opens, so it shows what the radio is
   actually set to, including a change you made on its own knob. A `--` means
   the radio has not answered yet.
-- **Radio RF gain** - 0-99 dB, the same control as
-  Drawer -> Radio. The QMX stores it **per band**, so it is written when you
+- **QMX RF gain** *(QMX and QMX+)* - 0-99 dB. The QMX stores it **per band**, so it is written when you
   let go of the slider rather than on every tick of a drag. ⚠ It has **no
   effect on the spectrum or on the audio** - see the warning below.
-- **AGC Fast / Slow / Off** - the three settings worth
-  having in one tap. **Fast** is a 1 ms attack and a 30 ms release, for CW;
+- **Record** and **Voice TX** - see [Voice and recorder](voice-recording.md).
+- **AGC** - the settings worth having in one tap. **Fast** is a 1 ms attack and a 30 ms release, for CW;
   **Slow** is 5 ms and 400 ms; **Off** pins the gain at the
   [AGC Ceiling](#the-agc-controls) rather than running a very slow AGC. The
-  row shows which one is in force, and the drawer's own sliders still hold
+  row shows which one is in force, and the sliders on **Sound** hold
   anything in between.
 
 Both gain figures used to sit at `--`. They were never lost: the panel asked
@@ -86,11 +96,11 @@ the radio and painted once, while the answer arrives on the CAT poll a moment
 later with nothing left running to draw it. It now keeps looking for about ten
 seconds and re-asks if the first query was lost to a busy CAT link.
 
-A tap anywhere outside closes it.
+**Close**, or a tap outside the window, closes it.
 
 !!! warning "Mute is not the RX audio switch"
     **Mute** silences the speaker at once and brings it back at once. The
-    drawer's **RX audio** switch is different: the audio hardware is opened
+    **RX audio** switch is different: the audio hardware is opened
     when the Tab5 boots, or not at all, so turning that switch on part-way
     through a session does nothing until you restart. The panel says so when
     that is the case, rather than letting you move sliders against silence.
@@ -102,11 +112,11 @@ There are three, and they act in different places — see
 
 | Control | Where | What it changes |
 |---|---|---|
-| **QMX volume** | Drawer → Radio | The **radio's own AF gain**, over CAT — the same number the QMX shows when you click its volume knob. It sets the level in the **radio's own headphones** and nothing else. ⚠ **Corrected 2026-11-02:** this row used to say it affected everything downstream including the browser stream, and that was wrong. Measured on the bench — 0 dB then 40 dB, a factor of 100 in amplitude, each confirmed by the radio's own read-back — the level arriving over USB did not move at all. I/Q mode carries the samples from *before* the QMX's audio chain, which is the same reason RF gain does not reach it. (If you feed the radio's headphone output into the Tab5's 3.5 mm jack and select **Line in** as the source, then of course it does — that path *is* the radio's own audio.) |
-| **RX Volume** | Drawer → Audio Settings | The **Tab5's** speaker and headphone level only. Does not affect the browser stream |
+| **Radio AF gain** *(not on a QDX)* | Audio window → Listen | The **radio's own AF gain**, over CAT — the same number the QMX shows when you click its volume knob. It sets the level in the **radio's own headphones** and nothing else. ⚠ **Corrected 2026-11-02:** this row used to say it affected everything downstream including the browser stream, and that was wrong. Measured on the bench — 0 dB then 40 dB, a factor of 100 in amplitude, each confirmed by the radio's own read-back — the level arriving over USB did not move at all. I/Q mode carries the samples from *before* the QMX's audio chain, which is the same reason RF gain does not reach it. (If you feed the radio's headphone output into the Tab5's 3.5 mm jack and select **Line in** as the source, then of course it does — that path *is* the radio's own audio.) |
+| **Tab5 speaker** | Audio window → Listen | The **Tab5's** speaker and headphone level only. Does not affect the browser stream |
 | Your browser's own volume | The browser or the operating system | The browser stream only |
 
-**QMX RF gain** (Drawer → Radio, or the audio panel) is per band, 0–99 dB, QMX
+**QMX RF gain** *(not on a QDX)* (Audio window → Listen) is per band, 0–99 dB, QMX
 default 54. It looks like a fourth control in this chain. It is not:
 
 !!! warning "RF gain does not change what the Tab5 shows or plays"
@@ -157,7 +167,7 @@ The RF passband is split into two channels:
 - **Right**: Upper-frequency station (panned fully right)
 - **Center blend**: Dry/wet mix between the two
 
-Three live controls tune the effect mid-QSO without leaving the exchange, grouped under **Panoramic split — adjust while listening**:
+Three live controls tune the effect mid-QSO without leaving the exchange, below **Binaural CW** on the **Sound** tab:
 
 - **Width** — Frequency spread between the two stations. Wider = greater separation.
 - **Blend** — Dry/wet audio mix. Left is pure lower channel; right is pure upper channel.
@@ -165,8 +175,8 @@ Three live controls tune the effect mid-QSO without leaving the exchange, groupe
 
 ### Enabling Panoramic CW
 
-1. Open the settings drawer and tap **Audio Settings** (just below SelfSpotter)
-2. Tick **RX Audio (speaker/headphone)**, then **Binaural CW (stereo separation)**
+1. Tap the S-meter and switch on **RX audio** on the **Listen** tab
+2. Open the **Sound** tab and switch on **Binaural CW**
 
 !!! warning "Switching RX audio on needs a restart of the Tab5"
 
@@ -174,7 +184,7 @@ Three live controls tune the effect mid-QSO without leaving the exchange, groupe
     takes that pool, so it is started at boot or not at all. If you boot with
     **RX Audio** off and tick it later, the setting is saved but you will hear
     nothing until the Tab5 is restarted — it tells you so on screen when you
-    tick it. Your QMX will need a power cycle after that restart, as it does
+    tick it. Your radio will need a power cycle after that restart, as it does
     after any Tab5 restart.
 
 !!! note "Which modes produce audio"
@@ -237,36 +247,25 @@ Binaural separation works best with **bandwidths of 300 Hz and above**.
 | 200–300 Hz | Fair | Tight pileup; separation possible but marginal |
 | <200 Hz   | Poor | Not recommended; too much spectral overlap |
 
-## Audio Settings
+## The Audio window
 
 Audio decoding shares the Tab5's compute and memory budget with the spectrum, waterfall, and FT8/FT4 decode paths. Not all features can run simultaneously.
 
-!!! note "Renamed in v1.16.4"
+### Opening the Audio window
 
-    This window used to be called **Resource Management**. It is **Audio
-    Settings** now, because that is what it is — volume, AGC, binaural and the
-    panoramic split. The old name described how it works rather than what it does.
+Tap the **S-meter** in the top bar, or open the settings drawer → **Audio** and tap **Listen**, **Sound** or **Input**. In earlier releases this was the window *Audio Settings* and a separate audio panel.
 
-### Opening Audio Settings
+- **Listen** — RX audio on or off, the volume controls, AGC, Mute, Record and Voice TX
+- **Sound** — AGC ceiling, attack and release, and Binaural CW with Width, Blend and Overlap
+- **Input** — the audio source, the line-in gain and a level meter
 
-Open the **settings drawer** and tap **Audio Settings**, directly below SelfSpotter.
+![The Sound tab of the Audio window](../img/audio-sound.png)
 
-!!! note "Top-bar shortcut removed in v1.16.8"
+![The Input tab of the Audio window](../img/audio-input.png)
 
-    A long-press on the top bar used to open Audio Settings too. It shared its
-    area with the Band, Mode, BW and Frequency pickers, so it was easy to open
-    the wrong thing by accident. The drawer button is now the only way in.
-
-The window lists RX audio and the background network feeds that compete with it for the same scarce memory, each with a tick box:
-
-- **RX Audio (speaker/headphone)** — with RX Volume and the three AGC controls described below
-- **Binaural CW (stereo separation)** — with the three panoramic-split controls
-- **SelfSpotter**, **RBN**, **DX cluster**, **PSK Reporter — who's hearing me** — these grey out and are held off while RX audio is on
-- **POTA / SOTA spots**, **PSK Reporter — report my decodes** — these keep running
+While RX audio is on, the Tab5 holds off **SelfSpotter**, **RBN**, **DX cluster** and **PSK Reporter — who hears me**, because they need the same memory. **POTA / SOTA spots** and your own reports to PSK Reporter keep running.
 
 **The SelfSpotter window owns the board while it is open.** When you open it, the Tab5 suspends the speaker for that time, so the spot feeds can run. When you leave it, the speaker comes back. This is for the session only and is not saved. A **browser that listens** is not touched: while a browser listens, the feeds stay held off, and the SelfSpotter banner says *Spots held off while a browser is listening - close the web audio to collect spots*.
-
-The list scrolls; the **Close** button stays put at the bottom.
 
 **Toggle audio on and off as needed** — the resource footprint is immediate, and disabling a feature instantly frees that headroom.
 
@@ -315,18 +314,18 @@ So you **do** get audio on SSB and AM; what you do not get there is the left/rig
 
 ## The AGC controls
 
-All four audio level controls live in **Audio Settings** (settings drawer → Audio Settings), on their own rows under **RX Audio**:
+The speaker volume is on the **Listen** tab of the Audio window. The three AGC controls are on **Sound**:
 
 | Control | Range | Default | What it does |
 |---|---|---|---|
-| **RX Volume** | 0 – 100 | 60 | Output level to the speaker or headphones. |
+| **Tab5 speaker** | 0 – 100 | 60 | Output level to the speaker or headphones. |
 | **AGC Ceiling** | 50 – 1500 | 200 | How far the AGC may lift a *weak* signal. Raise it if quiet stations stay quiet. |
 | **AGC Attack** | 1 – 50 ms | 3 ms | How fast the gain comes *down* when a signal arrives. Shorter catches sharp CW edges; too short can sound clipped. |
 | **AGC Release** | 10 – 500 ms | 150 ms | How fast the gain comes back *up* afterwards. Longer is steadier on CW; shorter follows speech better. |
 
 All four are remembered across restarts and travel in a config backup.
 
-**AGC presets.** Four buttons under the sliders set the timing in one tap:
+**AGC presets.** The AGC buttons on **Listen** set the timing in one tap:
 
 | Preset | Attack | Release | For |
 |---|---|---|---|
@@ -335,8 +334,8 @@ All four are remembered across restarts and travel in a config backup.
 | **Slow** | 5 ms | 400 ms | SSB, where a fast release pumps on speech pauses |
 | **Off** | — | — | no automatic gain at all |
 
-Move either slider and the caption reads **Custom** — the sliders *are* the
-custom setting, so there is no fifth button.
+In CW there is also a **Hang** button. Move a slider on **Sound** and the caption reads
+**Custom** — the sliders *are* the custom setting.
 
 **Off is a real bypass, not a very slow AGC.** The gain follows the signal at
 every attack and release value, so no combination of the sliders switches it
@@ -357,12 +356,12 @@ all far quicker than the ear resolves; **Release** is the audible one.
 - **AGC Ceiling was called "Gain".** The name was wrong: it never was a plain gain, it is the ceiling on the AGC's own weak-signal boost, and calling it Gain led people to look for an AGC that was already there. Its range also went up from 800 to 1500, because the Tab5's internal speaker wants more headroom than the old ceiling allowed.
 - **Attack and Release are new** — the AGC's timing was fixed before, and is now yours to set.
 - **Presets arrived in v1.16.5** *(Samuel W7STF)*, along with a genuine **Off**.
-- **RX Volume moved here from the settings drawer**, and the drawer's RX Audio section is gone entirely. That includes its on/off box: **Audio Settings is now the only place to switch RX audio on or off.**
+- **RX Volume moved here from the settings drawer**, and the drawer's RX Audio section is gone entirely. That includes its on/off box: the Audio window is the only place to switch RX audio on or off.
 
 ### What changed in v1.16.4
 
 - **The window is called Audio Settings**, and it has a door of its own in the
-  settings drawer. The top-bar long-press still works.
+  settings drawer.
 - **Headphones mute the internal speaker** automatically.
 
 ## Strong signals
@@ -379,7 +378,7 @@ clip indicator beside it.
 
 | Source | State |
 |---|---|
-| **QMX USB** | The default, and what every earlier release did. |
+| **QMX USB** | The radio's I/Q over USB, QMX or QDX. The default, and what every earlier release did. |
 | **Line in (3.5 mm jack)** | Implemented. Nothing decoded through it yet - see below. |
 | Generic I/Q | Declared, not implemented. Selecting it is refused. |
 | Internal mics | Declared, not implemented. Selecting it is refused. |
@@ -414,7 +413,7 @@ told you. The step sits at audio 0 Hz, which is the centre of the span.
     takes effect immediately while line-in is running.
 
     ⚠ Changing the **source** from the browser only **stores** the choice — it
-    takes effect at the next restart. The Tab5's own *Audio Settings* window
+    takes effect at the next restart. The Tab5's own *Audio* window
     restarts for you; the browser deliberately does not reboot your radio's
     host from across the house.
 
@@ -471,4 +470,4 @@ This feature is still under active development. Your feedback shapes the next it
 - What other audio features would you like to see?
 - Did you hit the resource limits?
 
-Send feedback to the [discussions page](https://github.com/SteffenLav/qmx-panadapter/discussions) or [open an issue](https://github.com/SteffenLav/qmx-panadapter/issues).
+Send feedback to the [discussions page](https://github.com/SteffenLav/QRP-Atlas/discussions) or [open an issue](https://github.com/SteffenLav/QRP-Atlas/issues).

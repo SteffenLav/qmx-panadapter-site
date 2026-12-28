@@ -29,6 +29,8 @@ line dropping from it down to the frequency axis, so the line points at the
 frequency the station is on. The line is only 2 px wide, so the trace stays
 readable underneath.
 
+![Spots over the CW part of 40 m](../img/panadapter-40m.png)
+
 **Colour tells you what a spot means:**
 
 | Colour | Meaning |
@@ -86,7 +88,7 @@ Either way the radio tunes to the station *and* switches mode:
 | SSB | USB above 10 MHz, LSB below |
 | Unknown | Frequency only — the mode is left alone |
 
-Bandwidth is deliberately **not** forced. The QMX keeps a filter per mode and
+Bandwidth is deliberately **not** forced. The radio keeps a filter per mode and
 loads it when the mode changes, so the right width follows by itself.
 
 !!! note "The CW page shows CW spots only (v1.25.0)"

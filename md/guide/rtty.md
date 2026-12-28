@@ -1,6 +1,6 @@
 # RTTY
 
-The Tab5 receives and sends RTTY itself. The decoder runs on the radio's I/Q, and the transmitter keys the QMX with the same tone command FT8 uses. No PC and no sound card are in the loop.
+The Tab5 receives and sends RTTY itself. The decoder runs on the radio's I/Q, and the Tab5 makes the transmit tones: with the same tone command FT8 uses on a QMX, and as USB audio on a QDX. No PC and no sound card are in the loop.
 
 To open the page, open the **page picker** (swipe right from the left edge, or tap the left grip) and tap the **RTTY** tile. The spectrum and waterfall stay on screen, with the decoded text below them. In the browser, use **Switch to RTTY** in the menu: the same page and the same controls appear there, including sending (see [In the browser](#in-the-browser)).
 
@@ -16,9 +16,13 @@ To open the page, open the **page picker** (swipe right from the left edge, or t
 - The page keeps one RTTY dial per band. A band change on this page goes back to the last RTTY dial you used on that band, or to the middle of the band's digital segment the first time.
 - The band-plan strip shows the digital segment with a margin on each side, and always includes the part of the band on screen, so you can drag to stations just outside the band plan's digital segment. The spot labels show RTTY spots only.
 - **Opening the page puts the radio in DiGi mode** *(v2.0.2)*. In another mode the radio's audio sits away from the decoder's lines. The radio's previous mode comes back when you leave the page.
-- The Tab5 speaker plays the signal under the orange lines (±250 Hz around them), not the radio's whole passband. The QMX headphone jack still plays the radio's own passband.
+- The Tab5 speaker plays the signal under the orange lines (±250 Hz around them), not the radio's whole passband. A QMX headphone jack still plays the radio's own passband.
 
 ## The screen
+
+![RTTY page](../img/rtty-page.png)
+
+*The RTTY page, waiting for a signal.*
 
 **Left pane, top to bottom:**
 

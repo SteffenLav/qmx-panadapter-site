@@ -42,7 +42,7 @@ source export.sh
 ## Clone the Repository
 
 ```bash
-git clone https://github.com/SteffenLav/qmx-panadapter.git
+git clone https://github.com/SteffenLav/QRP-Atlas.git
 cd qmx-panadapter
 ```
 
@@ -86,7 +86,7 @@ This flashes all three components to their own addresses and opens a serial moni
 
 **Option 2: Released flasher**
 
-Use the one-click flasher from the [Releases page](https://github.com/SteffenLav/qmx-panadapter/releases) — it's the same firmware, just packaged for non-developers.
+Use the one-click flasher from the [Releases page](https://github.com/SteffenLav/QRP-Atlas/releases) — it's the same firmware, just packaged for non-developers.
 
 ## Configuration
 
@@ -173,4 +173,4 @@ idf.py flash monitor
 
 ---
 
-**Next:** Understand the [Architecture](architecture.md) or read the [CLAUDE.md](https://github.com/SteffenLav/qmx-panadapter/blob/main/CLAUDE.md) technical guide.
+**Next:** Understand the [Architecture](architecture.md) or read the [CLAUDE.md](https://github.com/SteffenLav/QRP-Atlas/blob/main/CLAUDE.md) technical guide.

@@ -20,13 +20,18 @@ On the Tab5 you can also **tap the big MODE label** in the left pane while JS8 i
 
 ### 2. The three-pane JS8 panel
 
+![JS8 page on 40 m](../img/js8-page.png)
+
+*The JS8 page on 40 m with messages from two stations.*
+
 **From v1.23.0 you no longer switch between views.** With JS8 selected the
 right pane shows all three at once, top to bottom *(Ryan KK6DZB)*:
 
 - **Stations** — who is on the band. Each station that has identified itself,
   with its grid and how long ago it was heard. Five rows.
 - **Conversation** — what has been said, newest first, with four columns:
-  **AGE**, **Hz**, **CALL** and **MESSAGE**. Ten rows.
+  **AGE**, **Hz**, **CALL** and **MESSAGE**. Ten rows. Your own messages are in
+  the list too: see [Your own messages](#your-own-messages-v250).
 - **The type box** — write your message here and send it. This replaces the
   free-text modal as the place you compose; the modal is still there as the
   fallback when you have no physical keyboard.
@@ -52,6 +57,16 @@ empties the conversation list and does not touch your log.
     the on-screen keyboard and clears it again when you are done. The three
     panes are sized for the keyboard being **down** and never resize, because a
     panel that reflows under you is worse than one that does not.
+
+#### Your own messages (v2.5.0)
+
+What you send is in the conversation list too, on the Tab5 and in the browser. These rows are blue, with `>` in front and **TX** in the CALL column.
+
+- **What is listed:** heartbeats, CQ, SNR, GRID, the commands and free text.
+- **When:** after the transmission has gone out completely, about 13 seconds after the slot starts in JS8 Normal. A transmission that was stopped or refused is not listed.
+- **Free text** of several frames is one row that grows with each frame. If you stop the run, the row keeps the frames that went out.
+- **With a station selected**, the list shows that station's messages and your messages that name it. A heartbeat or a CQ names no station, so it is hidden until you clear the selection.
+- A tap on your own row does nothing. **Flush** removes your rows together with the others.
 
 ### 3. What the decoder reads
 
@@ -122,6 +137,19 @@ The **Call CQ** control works in JS8 as it does in FT8, and sends `CQ <your call
 
 Your grid goes on the air as **four characters**, always. If you have entered a six-character grid it is truncated for transmission — a six-character grid in a JS8 CQ is read by other stations as a callsign, which makes the call unintelligible.
 
+#### Sending a heartbeat
+
+**Send HB** sends one heartbeat: `HB <your call> <your grid>`. Stations that have heartbeat acknowledgements switched on answer with a signal report, so it shows who hears you without calling CQ *(Hoshnasi, v2.5.0)*. The button is above the conversation, on the Tab5 and in the browser. You do not have to select a station first.
+
+![The JS8 page after one heartbeat](../img/js8-send-hb.png)
+
+*Send HB above the lists, and the sent heartbeat as the blue `TX` row in the conversation.*
+
+- **One press sends one heartbeat.** The Tab5 does not repeat it.
+- It goes out between 500 and 1000 Hz, on the nearest clear slot to 750 Hz. JS8Call uses the same range for heartbeats. With **TX Hold** on, your held tone is used instead.
+- While a CQ run or a contact is in progress, the button says so and sends nothing.
+- When it has gone out, it appears in the [conversation list](#your-own-messages-v250) as `TX`.
+
 ### 7. What is proven, and what is not
 
 Stated plainly:
@@ -131,6 +159,7 @@ Stated plainly:
 - Receiving. Real stations decoded off air, including other people's free text arriving intact.
 - Sending free text. A real JS8Call at the other end reassembled a three-frame message and displayed it complete, with the end-of-message marker it draws for a finished transmission.
 - Calling CQ. A CQ from the Tab5 was decoded by a second station.
+- Sending a heartbeat. One heartbeat from the Tab5 on 20 m at 3 W was received in the Canary Islands at -22 dB.
 - **Compound callsigns.** `G0ABC/P`, `W1ABC/4` and special-event calls used to be discarded without trace — the frame that carries them needs a different codec, and before v1.18.0 the Tab5 refused that frame rather than risk putting somebody else's callsign on your screen. `SV2BBO/A` was decoded twice on 20 m and appeared in the station list under its full callsign, slash and all.
 
 **Not proven:**

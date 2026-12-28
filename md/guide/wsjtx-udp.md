@@ -10,6 +10,8 @@ It is **off until you give it an address.**
 - **In the browser:** menu, **WSJT-X UDP**.
 - **By API:** `{"action":"wsjtx_udp","host":"192.168.1.20","port":2237}`. An empty `host` turns it off. Without a host the call returns the stored address.
 
+![The WSJT-X UDP window with a PC address and port](../img/wsjtx-udp.png)
+
 Set the receiving program to listen for WSJT-X on the same port. The Tab5 and the PC must be on the same network.
 
 ## What is sent
@@ -18,7 +20,7 @@ Set the receiving program to listen for WSJT-X on the same port. The Tab5 and th
 - **Decodes** as the FT8 page hears them: time, signal-to-noise, time offset, audio frequency and message text.
 - **Logged contacts.** A contact is sent as an ADIF record **after it was written to the log**. Contacts logged on the other pages (RTTY, PSK31, Olivia and others) are sent too.
 
-The program name in the messages is `QMX-Panadapter`.
+The program name in the messages is `QRP-Atlas`.
 
 ## Limits
 

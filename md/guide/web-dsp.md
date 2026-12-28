@@ -28,6 +28,8 @@ disturb decoding, and it changes nothing on the Tab5's own speaker.
 5. Tick **Auto-notch** if a carrier is in the way. It is a separate switch and
    works with noise reduction on or off.
 
+![The noise reduction and auto-notch switches in the Radio menu](../img/web-noise-reduction.png)
+
 The settings are stored in the browser, so each browser and each computer keeps
 its own.
 
@@ -88,7 +90,7 @@ why Med is the default.
 
     The voice also loses a little. Measured on the speech alone (speech-block
     power minus pause power): about 1 dB with Spectral, and 1.5 / 2.7 / 3.4 dB
-    with the speech model at Low / Med / High. From the next release that loss
+    with the speech model at Low / Med / High. From v1.26.2 that loss
     is added back after NR, so the voice keeps its loudness and only the
     background goes down. CW gets no make-up: its note loses 0.3 dB.
 
@@ -187,7 +189,7 @@ through the browser, the sound is late. Use the radio's own sidetone for that.
 
 The two rows marked **No** work by measurement, and nobody has yet judged them
 by ear on a live band. If you use them, a report of what you hear is welcome:
-[open an issue](https://github.com/SteffenLav/qmx-panadapter/issues) or post in
+[open an issue](https://github.com/SteffenLav/QRP-Atlas/issues) or post in
 the QRP Labs group.
 
 ## Limits

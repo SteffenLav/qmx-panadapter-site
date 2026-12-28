@@ -5,7 +5,7 @@ Common terms and acronyms used throughout this guide.
 | Term | Meaning |
 |------|---------|
 | **ADIF** | Amateur Data Interchange Format — the standard log-file format for QSO records (exported by the panadapter, uploaded to QRZ/eQSL) |
-| **AM** | Amplitude Modulation — a voice mode. Receive only on the QMX+, and only on firmware 1_04 and later |
+| **AM** | Amplitude Modulation — a voice mode. Receive only. A QMX needs firmware 1_04 or later; with a QDX the Tab5 demodulates it |
 | **ARRL** | American Radio Relay League — the US national amateur radio society, which runs Logbook of The World |
 | **Auto-notch** | A filter that finds a steady carrier in the audio by itself and removes it. In the browser from v1.26.0 |
 | **Band guard** | The check the Tab5 makes before it keys the radio: the frequency that will go out must be inside your IARU region's band plan |
@@ -31,7 +31,7 @@ Common terms and acronyms used throughout this guide.
 | **Heartbeat** | The periodic `HB <call> <grid>` a JS8 station sends to say it is listening |
 | **I2C / SPI** | Serial communication protocols for connecting peripherals (sensors, displays, etc.) |
 | **IARU region** | One of three world regions (1: Europe, Africa; 2: the Americas; 3: Asia-Pacific) with different band limits. The band plan and the band guard use it |
-| **IF** | Intermediate Frequency — the QMX presents the VFO signal at a +12 kHz offset in baseband |
+| **IF** | Intermediate Frequency — the radio presents the VFO signal at a +12 kHz offset in baseband |
 | **IQ** | In-phase / Quadrature — stereo representation of RF signals (real + imaginary parts) |
 | **JS8** | A keyboard mode built on FT8's modulation that carries free text, so stations hold short conversations. Decoded and transmitted on the device, as a sub-mode of the FT8/FT4 page |
 | **LDPC** | Low-Density Parity-Check — the error-correcting code that recovers a damaged FT8, FT4 or JS8 message |
@@ -50,12 +50,13 @@ Common terms and acronyms used throughout this guide.
 | **PSK Reporter** | A worldwide database of who heard whom. The panadapter can send it your decodes, and reads it back to show who has heard **you** |
 | **PSRAM** | Pseudo-SRAM — extra RAM on the Tab5 (used for large buffers like waterfall history) |
 | **QMX / QMX+** | QRP Labs HF transceiver — the radio this panadapter controls and receives audio from |
-| **QRP** | Low-power operating, conventionally 5 W or less. QRP Labs, who make the QMX, are named for it |
+| **QDX** | QRP Labs digital HF transceiver, controlled and received in the same way. It has no display and no headphone output. See [Supported radios](../guide/radios.md) |
+| **QRP** | Low-power operating, conventionally 5 W or less. QRP Labs, who make the QMX and QDX, are named for it |
 | **QRZ** | QRZ.com Logbook — online logbook and callsign service for uploading QSOs |
 | **QSO** | Radio contact / conversation between two stations |
 | **QTH** | The location of a station |
 | **RBN** | Reverse Beacon Network — automated receivers ("skimmers") that continuously report the CW and digital signals they hear. One of SelfSpotter's three sources |
-| **RIT** | Receiver Incremental Tuning — shifts what you *hear* without moving what you would *transmit* on. The QMX has RIT but no XIT |
+| **RIT** | Receiver Incremental Tuning — shifts what you *hear* without moving what you would *transmit* on. The QMX has RIT but no XIT; the QDX has neither |
 | **RNNoise** | A small neural network that separates speech from noise, by Xiph.Org. The browser's Speech model noise reduction |
 | **RTC** | Real-Time Clock — battery-backed timer on the Tab5 (keeps time during power-off) |
 | **RTTY** | Radioteletype — a keyboard mode that sends Baudot (ITA2) text as two tones, mark and space. Decoded and sent on the device at 45.45, 50, 75 or 100 baud; see [RTTY](../guide/rtty.md) |

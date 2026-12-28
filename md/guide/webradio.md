@@ -1,6 +1,6 @@
 # Web Radio
 
-An internet radio player on the Tab5, for when the bands are quiet *(from v1.24.0)*. It has nothing to do with the QMX — the radio and its I/Q are
+An internet radio player on the Tab5, for when the bands are quiet *(from v1.24.0)*. It has nothing to do with the radio — the radio and its I/Q are
 untouched while you listen.
 
 ---
@@ -8,6 +8,8 @@ untouched while you listen.
 ## Opening it
 
 Swipe ← from the right edge for the settings drawer, then tap **Web Radio**.
+
+![The Web radio window](../img/web-radio.png)
 
 **The radio plays only while its window is open.** Closing the window (the
 **X** at the top) stops the stream at once. The player did keep playing in the

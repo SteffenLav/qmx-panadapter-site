@@ -1,7 +1,7 @@
-# USB Mouse, Keyboard and QMX on One Port
+# USB Mouse, Keyboard and Radio on One Port
 
-The Tab5 has one USB port that can take devices: the **USB-A** port, where the QMX
-normally goes. With a **USB hub** on that port, the QMX, a USB mouse and a USB
+The Tab5 has one USB port that can take devices: the **USB-A** port, where the radio
+normally goes. With a **USB hub** on that port, the radio, a USB mouse and a USB
 keyboard all work at the same time *(v2.2.0)*.
 
 ## Why use USB instead of Bluetooth
@@ -26,7 +26,7 @@ the keys and the wheel.
 | Item | What to look for |
 |------|------------------|
 | USB hub | Any USB 2.0 or 3.0 hub with a **USB-A plug**, or a USB-C plug and a USB-C to USB-A adapter. **Powered or unpowered** both work. |
-| QMX cable | The same **USB-A to USB-C data cable** you use today. It now goes into the hub. |
+| Radio cable | The same **data cable** you use today: USB-A to USB-C for a QMX, USB-A to USB-B for a QDX. It now goes into the hub. |
 | Mouse | A **wireless mouse with a USB receiver** (a small dongle). |
 | Keyboard | A **wireless keyboard with a USB receiver**. A combined mouse and keyboard set with **one receiver** also works and uses only one hub port. |
 
@@ -44,33 +44,25 @@ more.
 
     You cannot see the speed on the box. To test a mouse: if the pointer never
     appears with the mouse in the hub, but appears with the mouse plugged straight
-    into the Tab5 (QMX unplugged), the mouse is low-speed. Use a wireless one
+    into the Tab5 (radio unplugged), the mouse is low-speed. Use a wireless one
     behind the hub.
 
 ## How to connect it
 
-```text
-Tab5 USB-A port
-  └── USB hub
-        ├── QMX              (USB-A to USB-C data cable)
-        ├── mouse receiver
-        └── keyboard receiver  (or one combined receiver)
-
-Tab5 USB-C port ── power supply, 5 V 2 A (as before)
-```
+![Radio, mouse receiver and keyboard receiver in a USB hub on the USB-A port of the Tab5](../img/usb-hub.png)
 
 Connect it in this order:
 
-1. **Switch the QMX off.**
+1. **Switch the radio off.**
 2. Plug the hub into the Tab5's **USB-A** port. The USB-C port cannot take devices;
    it is for power and for the PC.
-3. Plug the mouse receiver, the keyboard receiver and the QMX cable into the hub.
-4. **Switch the QMX on.** It connects as it does without a hub.
+3. Plug the mouse receiver, the keyboard receiver and the radio cable into the hub.
+4. **Switch the radio on.** It connects as it does without a hub.
 5. Move the mouse. The pointer appears.
 
-!!! note "After you unplug or replug the hub, switch the QMX off and on"
-    To the QMX, a hub that is unplugged and plugged in again looks the same as a
-    Tab5 restart, and the QMX then does not connect until it is switched off and on
+!!! note "After you unplug or replug the hub, switch the radio off and on"
+    To the radio, a hub that is unplugged and plugged in again looks the same as a
+    Tab5 restart, and the radio then does not connect until it is switched off and on
     again. The same is true after a Tab5 restart or a firmware update.
 
 Set the hub and its cables down where they do not get moved during operation.
@@ -80,8 +72,8 @@ twice.
 A USB mouse and keyboard can also be used at the same time as a Bluetooth
 mouse.
 
-You can plug a receiver in or pull it out while the QMX is running. The audio
-continues. Sometimes the QMX control link drops when a receiver is pulled; it
+You can plug a receiver in or pull it out while the radio is running. The audio
+continues. Sometimes the radio control link drops when a receiver is pulled; it
 connects again by itself within about 6 seconds.
 
 ## Switching Bluetooth off
@@ -90,7 +82,7 @@ If you use only USB devices and Bluetooth is on:
 
 1. Open the settings drawer and clear **Bluetooth mouse -> Enable**.
 2. **Restart the Tab5.** The change takes effect at the next start.
-3. Switch the QMX off and on (as after every Tab5 restart).
+3. Switch the radio off and on (as after every Tab5 restart).
 
 The Bluetooth symbol in the bottom bar is dim grey when Bluetooth is off.
 
@@ -98,12 +90,12 @@ The Bluetooth symbol in the bottom bar is dim grey when Bluetooth is off.
 
 | What you see | Cause | What to do |
 |--------------|-------|------------|
-| Flat spectrum and `Band: ---` | The QMX did not connect after the hub was replugged or the Tab5 restarted | Switch the QMX off and on |
+| Flat spectrum and `Band: ---` | The radio did not connect after the hub was replugged or the Tab5 restarted | Switch the radio off and on |
 | No pointer with the mouse in the hub | The mouse is low-speed | Use a wireless mouse with a USB receiver |
 | No pointer with any mouse | The hub is on the USB-C port, or the receiver is not plugged in | Use the USB-A port |
 | Typing gives the wrong punctuation | The keyboard is read as a US layout | Letters, digits, Enter and the arrow keys are correct on any layout |
-| The Tab5 restarts when you touch the hub | Seen on the test bench, cause not known | Fix the hub and its cables in place; switch the QMX off and on after |
+| The Tab5 restarts when you touch the hub | Seen on the test bench, cause not known | Fix the hub and its cables in place; switch the radio off and on after |
 
-If the QMX keeps dropping out behind the hub, connect it straight to the Tab5
+If the radio keeps dropping out behind the hub, connect it straight to the Tab5
 again to see if the hub is the cause, and report it with a
 [diagnostic log](../getting-help.md).

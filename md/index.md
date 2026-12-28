@@ -1,10 +1,43 @@
-# QMX Panadapter
+# QRP-Atlas™
 
-A standalone real-time panadapter — spectrum analyser and waterfall — for the [QRP Labs QMX/QMX+](https://www.qrp-labs.com/qmxp.html) HF transceiver.
+A standalone real-time panadapter — spectrum analyser and waterfall — for the [QRP Labs QMX, QMX+](https://www.qrp-labs.com/qmxp.html) and QDX HF transceivers.
 
-Running on the [M5Stack Tab5](https://docs.m5stack.com/en/core/tab5) (ESP32-P4 with a 5" 720×1280 touch display), the panadapter connects to the QMX as a USB host, decodes the I/Q in real time, and renders a touch-driven interface with tap-to-tune, pinch-zoom, a 12-tile mode picker, onboard FT8, FT4, JS8, RTTY, PSK31, PSK63, Olivia and WSPR decoding and transmit, SSTV, WeFax and NavTex, a CW page, portable-activation tools, ADIF logging, and a matching browser web UI.
+Running on the [M5Stack Tab5](https://docs.m5stack.com/en/core/tab5) (ESP32-P4 with a 5" 720×1280 touch display), the Tab5 connects to the radio as a USB host, decodes the I/Q in real time, and renders a touch-driven interface with tap-to-tune, pinch-zoom, a 12-tile mode picker, onboard FT8, FT4, JS8, RTTY, PSK31, PSK63, Olivia and WSPR decoding and transmit, SSTV, WeFax and NavTex, a CW page, portable-activation tools, ADIF logging, and a matching browser web UI.
+
+![Panadapter on 20 m CW](img/panadapter-20m-cw.png)
+
+![The Modes page](img/modes-page.png)
 
 **By Steffen Lav (OZ1LAV)**
+
+## Get Started
+
+**New user?** Start with the [Quick Start](quick-start.md) guide — 10 minutes to on-air.
+
+**Stuck, or not sure what something is called?** The Tab5 can help you itself — see [Getting Help](getting-help.md).
+
+**Want the whole guide at once?** Download the [User Guide PDF](QRP-Atlas-UserGuide-v2.5.0.pdf) — the whole user guide as one printable document.
+
+**Builder?** Head to [Build from Source](build/build.md) for ESP-IDF setup and the complete module map.
+
+## The radio connection
+
+The QMX, QMX+ and QDX each have two USB interfaces that the Tab5 uses. See [Supported radios](guide/radios.md) for the differences.
+
+
+| Interface | Data |
+|-----------|------|
+| **UAC** (USB Audio Class) | I/Q stereo audio, 48 kHz, 24-bit |
+| **CDC-ACM** (serial) | Kenwood-style CAT commands (FA, MD, FW, TX, RX, etc.) |
+
+The Tab5 connects as a **USB host**, receiving both streams over a single USB cable: USB-A to USB-C for a QMX or QMX+, USB-A to USB-B for a QDX. No drivers needed on the Tab5 — they're built into ESP-IDF.
+
+## Quick Links
+
+- **[GitHub Repository](https://github.com/SteffenLav/QRP-Atlas)** — source code, releases, issue tracking
+- **[QRP Labs QMX Manual](https://www.qrp-labs.com/qmx.html)** — radio specs and CAT reference
+- **[QRP Labs QDX page](https://qrp-labs.com/qdx.html)** — radio specs and manuals
+- **[M5Stack Tab5 Docs](https://docs.m5stack.com/en/core/tab5)** — hardware documentation
 
 ## What it does
 
@@ -14,7 +47,7 @@ Everything below is in the firmware **today**. Nothing needs a PC; only the item
 ### The short version
 
 - **A complete station with no PC.** A panadapter, the digital modes **FT8, FT4, JS8, RTTY,
-  PSK31, PSK63, Olivia and WSPR**, and a CW page, on a 5-inch tablet that connects to the QMX with one USB cable. Decoding, transmitting,
+  PSK31, PSK63, Olivia and WSPR**, and a CW page, on a 5-inch tablet that connects to the radio with one USB cable. Decoding, transmitting,
   logging and uploading all run on the device.
 - **A real panadapter.** 48 kHz of spectrum and waterfall at 30 frames a second, a true
   zoom-FFT to ×24, tap and drag to tune, and a spectrum that holds still while you tune
@@ -49,7 +82,7 @@ Everything below is in the firmware **today**. Nothing needs a PC; only the item
   RX audio recorder to the SD card. WSJT-X UDP output feeds GridTracker and JTAlert.
 - **WSPR with measured power.** The Tab5 measures real RF output per band, so the power
   you declare is the power that goes out. See [WSPR](guide/wspr.md).
-- **The QMX's own menus on the screen.** For a QMX+ with no control panel this is the only
+- **The QMX's own menus on the screen** (not on a QDX). For a QMX+ with no control panel this is the only
   way in. See [Radio Menus](guide/radio-menus.md).
 - **It works with your other software** *(needs WiFi)*. A Hamlib rigctld server on port
   4532 for loggers, and a plain HTTP API for scripts. See
@@ -109,7 +142,7 @@ Everything below is in the firmware **today**. Nothing needs a PC; only the item
 - **Web Radio** — an internet radio player on the Tab5: search and genre filter over the
   radio-browser.info directory, six memory slots, playback that keeps running after you
   close the player. See [Web Radio](guide/webradio.md).
-- **QMX control** — frequency, mode (USB/LSB/CW/DiGi, plus AM on QMX firmware 1.04+),
+- **Radio control** — frequency, mode (USB/LSB/CW/DiGi, plus AM on QMX firmware 1.04+),
   SSB filter width, CW passband, TX power and SWR, and QMX volume in decibels matching
   the radio's own display. **Each band remembers its own frequency and mode**, across a
   restart from v1.26.0. 32 memory channels, and **RIT** you set by tapping the caller you
@@ -142,7 +175,8 @@ Everything below is in the firmware **today**. Nothing needs a PC; only the item
   who is on the band. To send, type in the box, or use the composer on the web page;
   both tell you how many frames the message takes and how many seconds it holds the
   frequency *before* the radio is keyed. Directed messages and heartbeats are read and
-  shown with the sender's callsign and grid. See [JS8](guide/js8.md).
+  shown with the sender's callsign and grid. **Send HB** sends one heartbeat, and your own
+  messages are in the conversation list too *(v2.5.0)*. See [JS8](guide/js8.md).
 - **RTTY** — a page of its own, opened from the page picker: tap the **RTTY** tile. RTTY
   decoded and sent by the Tab5 itself, on the radio's I/Q, with no PC and no sound card.
   Tap a signal and the decoder locks on it; **Auto** finds the speed, shift and polarity
@@ -189,7 +223,7 @@ Everything below is in the firmware **today**. Nothing needs a PC; only the item
   correct entries in, config download and upload, a microSD file browser, screenshots,
   and the diagnostic log.
 - **Works with your logger** *(needs WiFi)* — a Hamlib **NET rigctl** server on TCP port
-  4532, so a logger, WSJT-X, fldigi or N1MM reads and sets the QMX's frequency and mode
+  4532, so a logger, WSJT-X, fldigi or N1MM reads and sets the radio's frequency and mode
   with nothing installed on the PC. See [Hamlib rigctld](reference/rigctld.md).
 - **Web API** *(needs WiFi)* — every control the browser page uses is a plain HTTP
   endpoint, so a script or home automation can drive the radio. See
@@ -206,7 +240,7 @@ Everything below is in the firmware **today**. Nothing needs a PC; only the item
   warning banners are tappable, and a **Need guidance?** panel takes your symptom in plain
   words. See [Getting Help](getting-help.md).
 - **Time, on or offline** — SNTP *(needs WiFi)*, the Tab5's own supercap-backed RTC across
-  power-off, the QMX's clock as an offline fallback, automatic GPS phase-lock if your QMX
+  power-off, a QMX's clock as an offline fallback, automatic GPS phase-lock if your QMX
   has one, a manual set-and-sync panel, and FT8 timing that self-corrects from the decoded
   band consensus.
 - **A GPS of your own, and a sky view** — two receivers work and both are confirmed on
@@ -231,12 +265,12 @@ Everything below is in the firmware **today**. Nothing needs a PC; only the item
   an unexpected restart. Downloadable from the browser or over USB serial.
 - **Practice mode** — phantom stations that call and reply through the real decode
   pipeline, so you can rehearse a whole QSO with **no radio connected** — with a hard
-  interlock that never keys an attached QMX.
+  interlock that never keys an attached radio.
 - **Keyboard & mouse** — the M5Stack Tab5 snap-on keyboard, attachable at any time, which
   drives the radio's menus and carries Ctrl shortcuts you can reassign. A **Bluetooth
   keyboard** types into every field (US layout only). A **Bluetooth mouse** works *while
-  the QMX stays plugged in*, and its wheel tunes over the spectrum. A USB mouse and
-  keyboard work alongside the QMX through a
+  the radio stays plugged in*, and its wheel tunes over the spectrum. A USB mouse and
+  keyboard work alongside the radio through a
   [USB hub](guide/usb-hub.md).
 - **Settings you decide the shape of** — every setting on the Tab5 and in the browser,
   with a **Basic** and an **Advanced** view whose contents you choose from the web UI.
@@ -247,18 +281,9 @@ Everything below is in the firmware **today**. Nothing needs a PC; only the item
 
 ## Status
 
-**v2.0.0 — every goal on the original roadmap is met.** A complete, self-contained station
-with no PC in the loop: the digital modes **FT8, FT4, JS8, RTTY and WSPR** and a **CW page**,
-each one a page of its own in the left drawer, plus a second operating position in any
-browser, an internet radio player, and the radio's own menus on the screen. The panadapter,
-every mode page, ADIF logging and all four logbook uploads — QRZ, eQSL, ARRL LoTW and your own
-Cloudlog or Wavelog — are in daily use. No page is a beta: where a limit remains, its guide
-page states it.
+The newest releases, newest first. Every release is on the [Releases](releases.md) page.
 
-**v2.0.0 adds MODE: RTTY.** RTTY decoded and sent by the Tab5 itself, on the Tab5 and in the
-browser: tap a signal, and **Auto** follows its speed, shift and polarity; **CQ**, **Answer**,
-**Exch** and **73** in one press, or type live. **Receive audio no longer breaks up or drifts
-in pitch on a busy band.** See [RTTY](guide/rtty.md) and [Releases](releases.md).
+**v2.5.0 is the first release under the name QRP-Atlas™** (before: QMX-Panadapter). It adds the QDX as a supported radio, about 3 dB better receive in FT8, FT4, JS8 and WSPR, a start page with all modes, a new settings drawer with favourites, one Audio window and an SWR sweep. See [Supported radios](guide/radios.md) and [Releases](releases.md).
 
 **v2.4.1 is a patch release.** The browser shows the WSPR waterfall, the digital-text page has pen and Log buttons, and PSK31 transmit at low power and the CW page on a quiet band are fixed. See [Releases](releases.md).
 
@@ -301,25 +326,18 @@ new MP3 decoder. See [Releases](releases.md).
 **v2.0.1** fixes the card-archive offer: with WiFi on, **Use them** and **Leave it** now take
 effect. See [Releases](releases.md).
 
-**v1.26.3 makes the QSO log safe when it fills up**: a QSO is reported as logged only when it is saved, and with an SD card in, older QSOs move to the card. See [Releases](releases.md).
+**v2.0.0 — every goal on the original roadmap is met.** A complete, self-contained station
+with no PC in the loop: the digital modes **FT8, FT4, JS8, RTTY and WSPR** and a **CW page**,
+each one a page of its own in the left drawer, plus a second operating position in any
+browser, an internet radio player, and the radio's own menus on the screen. The panadapter,
+every mode page, ADIF logging and all four logbook uploads — QRZ, eQSL, ARRL LoTW and your own
+Cloudlog or Wavelog — are in daily use. No page is a beta: where a limit remains, its guide
+page states it.
 
-**v1.26.2 kept a dB range for each band**, kept the voice at its level with web noise reduction on, and fixed a bottom-bar clock that could stop for up to 11 seconds. See [Releases](releases.md).
-
-**v1.26.1 made WSPR decode every cycle again** - from v1.24.2 it decoded only the first cycle after the page opened - made the WSPR search a third faster, and had the web spectrum follow your dB range. See [Releases](releases.md).
-
-**v1.26.0 gave the browser noise reduction and an auto-notch.** A speech model for SSB and
-AM voice, a spectral noise reduction that also works on CW, and a notch that finds a carrier
-by itself. They run in the browser and cost the Tab5 nothing — see [Web DSP](guide/web-dsp.md).
-**Each band now remembers its frequency and its mode across a restart.** The CW page gets a
-**Log** button, a **STOP** for queued text, macro touches you can abandon by sliding
-sideways, and in the browser a Station row, type-ahead sending and Name/QTH/Remarks in the
-log window. A tap on the left or right edge grip opens its drawer. **CW sent from the Tab5
-now passes the band guard**, as every other transmission already did. See the
-[release notes](releases.md) for the full list.
-
-In v1.25.0: the CW page on the web, contest logging, and the CW page's band-plan fence
-covering the Digi sub-band. In v1.24.2: WSPR decoding no longer dies after a visit to the
-FT8 page. In v1.24.0: the CW page, Web Radio, and two-finger pinch that pans while it zooms.
+**v2.0.0 adds MODE: RTTY.** RTTY decoded and sent by the Tab5 itself, on the Tab5 and in the
+browser: tap a signal, and **Auto** follows its speed, shift and polarity; **CQ**, **Answer**,
+**Exch** and **73** in one press, or type live. **Receive audio no longer breaks up or drifts
+in pitch on a busy band.** See [RTTY](guide/rtty.md) and [Releases](releases.md).
 
 !!! warning "Coming from v1.14.x or earlier? One USB-C cable update first"
 
@@ -332,184 +350,9 @@ FT8 page. In v1.24.0: the CW page, Web Radio, and two-finger pinch that pans whi
     press **Enter** at the flash-type prompt, never **E**. New users are
     unaffected, and anyone already on v1.15.0 simply updates from the device.
 
-**With WiFi on, SD card writes no longer stop about 30 seconds after boot.** ⭐ The SD symbol ended up crossed out - a known fault under ⚠ for five releases *(Gyula HA3HZ, Randy N4OPI)*. The card driver needs a small block of memory the hardware can transfer directly to and from, for every 512-byte block it moves, and it asks part of the way *through* the transfer. A failed request drops the chip-select with the card mid-block; from there the two are out of step and the Tab5 unmounts the card after five failures. What was consuming that memory is **RX audio** - about 29 KB, of which 24 KB was a buffer sitting in exactly the memory the card driver competes for. Moved to external memory. With the old buffer in place the card failed in 40 seconds with 87 bytes left; it now keeps writing. **Turning RX audio off is no longer the price of a working card.** ⭐ Confirmed in the field on three units *(Randy N4OPI)*.
-
-**v1.16.8 makes static IP and preferred network genuinely reliable.** ⭐ Randy N4OPI spent several days field-testing one build after another - each round found a real bug hiding under the last one: reset buttons erasing the wrong settings partition, a config import leaving the static address bound to nothing, a settings save re-triggering static-IP logic that hadn't changed, and switching networks from the web UI killing the very HTTP connection that asked for the switch. Confirmed on his bench: switching or setting a static address no longer needs a reboot. Also: **screenshots download as PNG and no longer tear**, **WSPR no longer reports "transmitted" on a burst where the radio was never keyed**, and **FT8's re-send-to-a-partner tracks up to four at once** instead of one. ⚠ The WSPR waterfall still shows nothing during the wait between cycles, unlike WSJT-X *(Samuel W7STF)* - a real request, not attempted this cycle.
-
-**v1.16.7 solves the idle abort.** v1.16.6 reduced the exposure and said the shortage was unchanged; it was, and the unit aborted twice more. Measured properly: **no leak** (20.5 h trends upward), but the internal pool was emptied **24 times a minute** for 60-360 ms, down to 143 bytes. ⭐ The cause was the web interface building its JSON replies in that pool - 495 pieces of one reply, 8.7 KB across 311 allocations - while 14 MB of external memory sat unused. Fixed: **24.1 droughts per minute became none**, free internal memory at rest 28 KB to 56 KB. ⚠ SD writes stopping ~30 s after boot is a SEPARATE shortage and is unchanged.
-
-**v1.16.5 makes the decoder keep up with the band.** ⭐ **Decoding is two to three times faster and stops dropping stations on a busy band** — a slot's decode was taking 11-14 seconds, longer than an FT8 slot, so the message that decides your next transmission arrived after the moment to send it had passed. Work is now taken as each processor becomes free instead of split in half in advance: **11-14 s → 2.7-5.9 s**, **nothing dropped** where 56-68 candidates a slot were abandoned, **3-15 stations per slot instead of 0-3**. **FT4 stops recording 2.5 seconds of silence** before deciding what to say. **Pick your next station while the closing 73 is still going out** *(Randy N4OPI)*, and **a station calling you out of the blue starts a full automatic QSO**. **AGC presets — Fast, Med, Slow and Off** *(Samuel W7STF)*. **The WiFi page says which network you are actually on.** And **switching between FT8 and FT4 could crash the unit** — fixed.
-
-**v1.16.4 fixes four faults operators found in their own shacks.** **A station answering your CQ is answered in the very next slot — every time** *(Gyula HA3HZ)*: decoding is split across both processors and only one half could act on a caller, so the same situation replied immediately about half the time and a cycle late the rest. **Waiting for a busy station really is capped at six minutes now** — the counter reset instead of latching, so it could wait over half an hour and never got back to calling them either. **Headphones silence the internal speaker** *(Roy KI0ER)*. **Resource Management is renamed Audio Settings**, with its own button in the settings drawer. **Preferred network actually decides which WiFi you join** *(Randy N4OPI)*. **A restart caused by a power brownout says so** *(Samuel W7STF)*. ⭐ And the recurring **SD "dot goes yellow and writes stop" is root-caused** — the card driver is refused a memory buffer, so the write never reaches a card that is mounted and healthy. ⚠ Audio still breaks up while a browser has the panadapter open.
-
-**v1.16.3 finishes the audio fix and gathers the controls.** The **crackle is actually gone** — v1.16.2 shipped the first of five attempts at the clock correction and you could still hear it working. **All four level controls are in one window**: RX Volume moved into Resource Management, "Gain" is renamed **AGC Ceiling** and reaches 1500, and **Attack** and **Release** are adjustable for the first time. ⚠ The settings drawer's RX Audio section is gone, including its on/off box — long-press the top bar instead. **A GPS that locks late is no longer missed** *(John W5JSS)*: detection ran once 45 seconds after boot and never again; a QMX+ here locked 25 minutes in. **WSPR gives the radio back its mode** instead of leaving it in Digi. **Preferred network** decides which remembered WiFi wins *(Randy N4OPI)*. The **SD dot** is green only while writes are actually landing. ⚠ Audio still breaks up while a browser has the panadapter open — close the page while you listen.
-
-**v1.16.0 brings audio to the Tab5, as a beta.** The I/Q the radio already sends becomes sound on the device, and the first thing built on it is a **panoramic CW split** — two stations on different frequencies placed left and right across the stereo image rather than on top of each other, with **pan width**, **pan blend** and **overlap** adjustable live while you listen. **Binaural CW is a first implementation: use 300 Hz bandwidth and up, and do not expect much separation below 200 Hz.** Audio costs resources, so **long-press the top bar on the Panadapter page** to open **Resource Management**, where it is switched on and off and where you can see what it competes with. The whole audio part is **beta and subject to further development** — the next step is the same features in the web interface, with only the I/Q sent to the PC and processed there. Full detail in the [Audio guide](guide/audio.md). A **Pause button** also arrives for QSOs *(Randy N4OPI)*: skip one transmission to check your slot is still clear, then carry on with the same message.
-
-**v1.15.1 gives WSPR more working memory.** The routine that picks signals out of a cycle needs a large block of it, and on a busy page it could be left with only just enough — so a cycle could come back empty with traces plainly visible on the waterfall, most often after moving between pages. Freeing 2.8 MB removes the squeeze. The **Diagnostic download** is now a single zip file you can attach to an email, and it no longer clears the log when a transfer fails. **FT8, the SelfSpotter list and WSPR share one column order** so the same information sits in the same place on every screen.
-
-**v1.14.4 fixed the reboots.** Fifteen runs on the bench before the fix lasted a median
-of 15 minutes; with it, the same bench ran 14.7 hours with none.
-
-**v1.14.1 fixed a v1.14.0 crash on tuning or QMX power-on.** A settings copy too
-large for a 4096-byte task stack, hit by nearly any frequency change. Thanks to Martin
-Howard and Rick Trommer W5NR for the reports, and Uwe DL8UG for the fix.
-
-**New in v1.14.0 — Calibrate Power.** Sweeps *Max. PA voltage* through 45 points on a
-dummy load and measures the real RF output at each, per band. **Declared power** (WSPR)
-now only offers the standard dBm steps a band's calibration actually reaches, each one
-labelled with the real measured wattage rather than a textbook figure computed from the
-step's own name — so a declared level and what actually goes out can no longer disagree.
-The old fixed "hold the PA at 6 V for the whole beacon" guard is gone; protecting the
-finals is now just picking a low declared level, with a plain warning above 1 W. A
-separate **Output power** slider covers every other mode and stays off the WSPR page,
-since Declared power always owns the radio there. Both grow a **Recalibrate this band**
-button once calibrated. Also: **SelfSpotter's** callsign-to-country table rebuilt from an
-authoritative cty.dat-style source (~580 hand-curated prefixes → ~4,100 generated ones,
-Uwe DL8UG), plus a new **ISO** country-code column on the map's LIST tab.
-
-**In v1.13.0 — SelfSpotter** *(Uwe DL8UG, who wrote the whole thing and sent it as
-a patch)*, a full-screen map and list answering "who is hearing me right now" from PSK
-Reporter, wsprnet, and RBN's own self-spot feed, opened from the settings drawer. It
-ships off by default. Land is filled in, not just outlined — LVGL has no built-in
-polygon fill, so this is a small scanline rasteriser of its own — with the coastline
-stroked back on top in its own colour so it doesn't disappear into the fill. A
-deterministic **"Power-cycle QMX"** sequence *(Randy N4OPI)* for the web UI's remote
-relay: pulse off, wait, pulse on, wait, then confirm over CAT rather than assume it
-worked. Diagnostic log volume cut from roughly 300 lines a minute to under 50 on a
-quiet bench. And this manual's own "Need guidance?" panel caught up with seven real
-features that had no way in from it at all — Radio Menus, Still Spectrum, FT8
-Simulation Mode, SWR protection, Antenna Tune, RIT, and "Release radio" — plus two
-guidance bugs and a stale description of how to reach the spot map, both fixed.
-
-**In v1.12.4 — one bug, twelve releases old.** Tapping a spot after tuning away with
-the dial moved the spectrum and waterfall several kHz away from where the spot line
-itself stayed, reachable only above ×1 zoom. Fixed.
-
-**In v1.12.3 — the web page stops freezing, and WSPR stops reaching into your
-other modes.** Writing the microSD card holds the spectrum stream, and on this
-hardware that write can take a very long time — measured at 3, 10, 15 and once
-29 seconds for four kilobytes, which is what made the web page look broken while
-the spot list carried on updating. Card writes now wait while a browser is
-actually watching, and go through anyway after three minutes so a crash still
-reaches the card. On **WSPR**, a band-hop list kept hopping after you left the
-page and wrote WSPR frequencies to the radio in the middle of an FT8 session, and
-the reduced transmit voltage WSPR sets for its long key-down was restored with a
-single unchecked command — so if that was lost, everything afterwards transmitted
-at about a watt. Both fixed. Returning to the WSPR page now says "waiting for the
-next cycle" instead of showing a frozen waterfall, the settings drawer sits above
-the decoded-CW line, and the QSO log opens showing contacts.
-
-**In v1.12.2 — the CW transcript reaches the microSD card at last, and WSPR stopped
-costing the receiver its own audio.** Switch the decoded-CW transcript on, work a session,
-pull the card, and `cw-decode.txt` held almost nothing: the code that writes it only ever
-ran in the few seconds after boot, before WiFi came up — and **v1.12.1 "fixed" that by
-adding a warning saying it was not happening.** It now writes every 30 seconds, a failed
-write no longer throws the characters away, and a restart no longer welds two sessions
-onto one line *(the fix is Uwe DL8UG's, sent as a patch)*. The card also stops giving up
-for the rest of the session after three failed writes. On **WSPR**, the decoder was
-running on the same processor core as the USB audio service and losing up to 1.4 % of the
-audio the radio had already sent — more than a whole symbol of drift across a
-transmission, and enough to stop a cycle decoding at all; it now runs on the other core.
-The waterfall shows three minutes, every cycle is labelled, and letters appear as each
-line decodes. The Tab5 wakes on the page it was left on, and the manual's notes and
-warnings render properly again in the printable guide and on the device.
-
-**In v1.12.1 — letters on the WSPR waterfall, and a Band button that no longer
-retunes your radio.** Every trace the decoder looks at is lettered A, B, C… left to right
-by tone, matched by a new first column in the decode list; a trace it could not read is
-marked `?`. On the WSPR page the top bar's Band control was sitting over the page's own
-band panel and winning the touch, so picking a band there wrote an FT8 frequency to the
-radio while WSPR carried on labelling spots with the old one. An FT8 reply can now make
-its own slot instead of waiting for the whole band to finish decoding, a band change
-during a transmission is held rather than lost, and the remote power-switch modification
-is documented in the manual with a schematic, by Randy N4OPI.
-
-**In v1.12.0 — CW profiles.** The QMX holds one CW centre and one set of filter
-widths, and changing them means walking two separate menus on the radio. Four profiles
-now live on the Tab5 — a name, a centre frequency, and which of the eight filter widths
-to offer with it — edited on the web settings page and applied from there or from a
-picker in the settings drawer. Applying one writes the radio's own configuration, so
-every write is read back and retried rather than assumed. The bandwidth list also asks
-the radio which filters it actually has, instead of offering all eight regardless.
-
-**A CAT link could die and go on reporting itself healthy.** One transient USB error
-could stop the Tab5 hearing the radio for good while the poll kept saying the link was
-fine — so the screen asked you to restart a radio that was working perfectly. Caught in
-a soak at four hours fifty-six minutes, with the link then dead for the following four.
-A watchdog now forces a reconnect after five seconds of silence.
-
-**WSPR** gains a DT column on both screens, distances that follow the km/miles setting
-(they were always kilometres), a Clear button for the decode list, one capture countdown
-instead of two, hover-a-trace-to-name-the-station on the waterfall, and a band picker you
-drag through rather than a dropdown that commits wherever your finger lifts.
-
-**Tune snap can be switched off** — Off / 250 Hz / 500 Hz / 1 kHz, defaulting to the
-present behaviour. And on the web page, the spectrum above ×1 zoom had no frequency scale
-at all, which is why clicking a signal tuned to the wrong place, the passband sat
-elsewhere than on the Tab5, and the band-plan slider came apart as it was dragged. Every
-field in a QSO can now be corrected, not four.
-
-**In v1.11.1 — decoded CW along the bottom of the panadapter.** In CW or CW-R the
-Morse the radio is decoding runs along the bottom of the waterfall, with an estimate
-of the sending speed beside it, on the Tab5 and in the browser alike. The QMX decodes
-it itself and hands the text over the CAT link, so it costs the panadapter no
-processing and works on QMX firmware 1.03 and later.
-
-**In v1.10.5 — the spectrum holds still while you tune across it.** The panadapter now
-behaves the way a Flex does: the spectrum and waterfall stay where they are and the VFO
-marker moves over them, so a signal stays put on screen while you tune towards it and the
-waterfall's history stays lined up under the frequency it belongs to. The view re-frames
-only when you tune far enough to need it, and what triggers it is your filter passband
-reaching the edge of the screen rather than a fixed percentage — so it feels the same in
-every mode. On by default above ×1; at ×1 the display stays centred on the dial, because
-the view is already the whole 48 kHz the radio sends.
-
-**The right-hand quarter of the ×1 view was showing real signals at the wrong frequency.**
-The QMX's local oscillator sits 12 kHz below the dial, so there is no data above dial+12
-kHz — and the display was filling that quarter by wrapping the bottom of the band into it,
-with the frequency scale labelling it as dial+12 to +24. Tapping a signal there tuned you
-about 48 kHz away from it. That region is now hatched and inert on both screens.
-
-**From the groups.io reports:** changing band ends a contact in progress instead of
-carrying the call sequence onto the new band, and the WSPR transmit button has moved clear
-of the left edge where a swipe could catch it *(both Randy N4OPI)*; WSPR spots show the
-band they were heard on *(Roy KI0ER)*; the WSPR waterfall marks a transmit cycle instead
-of leaving the previous picture looking frozen *(Dirk)*; the browser gets the FT8/FT4 band
-preset list; a LoTW upload shows LoTW's own reply rather than only our count of what was
-sent; the LoTW certificate can be replaced from a visible button; and the Tab5 can be
-given a static IP address.
-
 **Every earlier release** is on the [Releases](releases.md) page, and in full detail in
-[version-history.md](https://github.com/SteffenLav/qmx-panadapter/blob/main/docs/version-history.md).
-
-## Get Started
-
-**New user?** Start with the [Quick Start](quick-start.md) guide — 10 minutes to on-air.
-
-**Stuck, or not sure what something is called?** The Tab5 can help you itself — see [Getting Help](getting-help.md).
-
-**Want the whole guide at once?** Download the [User Guide PDF](QMX-Panadapter-UserGuide-v2.4.1.pdf) — the whole user guide as one printable document.
-
-**Builder?** Head to [Build from Source](build/build.md) for ESP-IDF setup and the complete module map.
-
-## The QMX Connection
-
-The QMX exposes two USB interfaces:
-
-| Interface | Data |
-|-----------|------|
-| **UAC** (USB Audio Class) | I/Q stereo audio, 48 kHz, 24-bit |
-| **CDC-ACM** (serial) | Kenwood-style CAT commands (FA, MD, FW, TX, RX, etc.) |
-
-The Tab5 connects as a **USB host**, receiving both streams over a single USB-A to USB-C cable. No drivers needed on the Tab5 — they're built into ESP-IDF.
-
-## Quick Links
-
-- **[GitHub Repository](https://github.com/SteffenLav/qmx-panadapter)** — source code, releases, issue tracking
-- **[QRP Labs QMX Manual](https://www.qrp-labs.com/qmx.html)** — radio specs and CAT reference
-- **[M5Stack Tab5 Docs](https://docs.m5stack.com/en/core/tab5)** — hardware documentation
+[version-history.md](https://github.com/SteffenLav/QRP-Atlas/blob/main/docs/version-history.md).
 
 ---
 
-*QMX and QMX+ are products of [QRP Labs](https://www.qrp-labs.com). Tab5 is a product of [M5Stack](https://m5stack.com).*
+*QMX, QMX+ and QDX are products of [QRP Labs](https://www.qrp-labs.com). Tab5 is a product of [M5Stack](https://m5stack.com).*

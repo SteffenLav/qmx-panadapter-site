@@ -8,6 +8,10 @@ skimmer that copied your CQ, the FT8 station whose decode of you reached PSK
 Reporter, the WSPR receiver that logged your beacon — each drawn as a line from
 your grid square to theirs.
 
+![The SelfSpotter map with lines to the stations that hear you](../img/spot-map.png)
+
+*The reports in the pictures on this page are example data with made-up callsigns.*
+
 This is Uwe DL8UG's work, contributed to the project.
 
 !!! note "Always on, no setting to find"
@@ -89,17 +93,24 @@ drawn on top of everything.
 FREQUENCY, SNR, KM** and **AGE** — when you want the numbers rather than the
 picture. Every column is sortable; tap a header to sort by it.
 
+![The LIST tab with receiver, grid, mode, band and distance](../img/spot-map-list.png)
+
 **GRID** is the locator the receiving station itself sent, not one worked
 backwards from a position, so it is blank for CW skimmers: they report a
 callsign and not a location. **COUNTRY** names the *country*, which can differ
 from the DXCC entity the map plots — a Hawaiian station's marker sits on
 Hawaii, while its country reads United States.
 
-**CONDITIONS** is HF propagation from hamqsl.com: day and night ratings per band
+**PROP** is HF propagation from hamqsl.com: day and night ratings per band
 group, plus solar flux, A and K index, sunspot number, geomagnetic field and
 signal noise. It refreshes about hourly, which is as often as the source updates.
+A dash means that the source sent no value.
+
+![The PROP tab with band conditions and solar values](../img/spot-map-prop.png)
 
 **BCN** lists the five NCDXF/IARU beacon bands (20, 17, 15, 12 and 10 m) with the beacon that is on air now: its call sign, its place and the seconds left until the next one. A tap on a band row **tunes the radio** to the beacon frequency (14.100, 18.110, 21.150, 24.930 and 28.200 MHz). Tuning only receives and keys nothing. If the radio has no such band, the row is **dimmed** and a tap says *This radio has no <band> band*. Nothing is sent to the radio then. (A QMX that lacks 10 m answered a write of 28.200 MHz with 4.2085 MHz.)
+
+![The BCN tab with the five beacons on air now](../img/spot-map-bcn.png)
 
 **Beacons on the map.** The map drawer has a **Beacons** box, **off by default**. When it is on, the map shows all 18 beacon sites. The five that are on air now are white, with the call sign and frequency in MHz, and they move every 10 seconds.
 

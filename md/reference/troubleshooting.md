@@ -14,39 +14,39 @@
 **Causes:**
 
 1. **Charge-only USB cable** — the #1 issue
-2. QMX not powered on
-3. QMX not responding to CAT (firmware too old)
+2. Radio not powered on
+3. Radio not responding to CAT (firmware too old)
 
 **Fix:**
 
 1. Try a **different USB cable** — use one you know works for data (USB stick, phone file transfer, etc.)
 2. Power cycle the QMX (off 5 seconds, back on)
 3. Power cycle the Tab5
-4. Check QMX firmware version is v1.03.002 or newer, up to v1.04.010 (v1.04.011 is not recommended yet — see [Quick Start Step 1](../quick-start.md))
+4. With a QMX, check that its firmware version is v1.03.002 or newer, up to v1.04.010 (v1.04.011 is not recommended yet — see [Quick Start Step 1](../quick-start.md))
 
 If still flat after 10 seconds, proceed to [Collecting Diagnostics](#collecting-diagnostics).
 
-### QMX won't reconnect after a restart (v1.3.6 changes)
+### The radio won't reconnect after a restart (v1.3.6 changes)
 
 Before v1.3.6, a QMX that vanished mid-session — powered off and on, or present across a Tab5 restart — could stay invisible no matter how many times you restarted the radio, and only a Tab5 reboot recovered. That was two separate bugs, and v1.3.6 handles both:
 
 1. **Fixed on the Tab5:** powering the QMX off while it streamed could jam the Tab5's USB port with the dead connection. The Tab5 now cleans up properly and additionally "replugs" the port by itself if a device sits unrecognized — turning the QMX off and back on reconnects within a few seconds, hands off.
 2. **Lives in the QMX's own firmware** (reported to QRP Labs; present in v1.03.002 and v1.04.004 alike): after some Tab5 restarts, the QMX answers USB enumeration incorrectly until *it* is restarted. The Tab5 can't fix this one. Switch the QMX off for a few seconds and on again, and it connects normally. This is why every Tab5 restart, firmware update or USB hub replug is followed by a QMX power cycle.
 
-If the QMX still does not connect after a power cycle, restart the Tab5, then power-cycle the QMX once more. *(The on-screen "USB stuck" messages that earlier versions showed were removed in v1.8.0.)*
+If the radio still does not connect after a power cycle, restart the Tab5, then power-cycle the radio once more. *(The on-screen "USB stuck" messages that earlier versions showed were removed in v1.8.0.)*
 
 ### Spectrum signal is shifted/mirrored, or slides across the whole window as you tune
 
-**Symptoms:** The signal isn't where it should be — it appears shifted, and turning the QMX's own VFO knob slides it across the *entire* 48 kHz window instead of just nudging it. Audio is often silent until you tune the signal back into the visible range.
+**Symptoms:** The signal isn't where it should be — it appears shifted, and turning the radio's own VFO knob slides it across the *entire* 48 kHz window instead of just nudging it. Audio is often silent until you tune the signal back into the visible range.
 
-**Cause:** The QMX never confirmed IQ mode for this session. Without it, the radio streams plain (non-IQ) audio instead of a properly centred baseband, which produces exactly this symptom.
+**Cause:** The radio never confirmed IQ mode for this session. Without it, the radio streams plain (non-IQ) audio instead of a properly centred baseband, which produces exactly this symptom.
 
 **Fix (v0.19.3+):**
 
-1. The panadapter automatically retries the IQ-mode handshake up to 4 times at connect, so this usually resolves itself within a second of the QMX showing up — no action needed.
+1. The panadapter automatically retries the IQ-mode handshake up to 4 times at connect, so this usually resolves itself within a second of the radio showing up — no action needed.
 2. If it still happens, a **red banner appears across the top of the screen** telling you immediately. When you see it:
-   - Power-cycle the QMX (forces a fresh handshake on reconnect), **or**
-   - Check the QMX's own **System Config -> IQ Mode** setting is enabled
+   - Power-cycle the radio (forces a fresh handshake on reconnect), **or**
+   - With a QMX, check that its own **System Config -> IQ Mode** setting is enabled (a QDX has no menus: use the power cycle)
 3. If the banner instead says **The QMX is still in its menus - IQ mode not checked** *(v2.2.0)*, the radio was left inside its own menus after a Radio menus session, and a radio in its menus does not answer the IQ check. Open **Radio menus** and tap **Close** again, or power-cycle the QMX.
 4. On firmware older than v0.19.3, this failure was silent — only visible in the diagnostic log as `QMX IQ mode NOT confirmed`. Updating is the simplest fix.
 
@@ -71,7 +71,7 @@ them back afterwards, and only if the scan actually moved them.
     innocent. The giveaway is in the timing: the band menus flick past in well
     under two seconds, far faster than any beacon schedule.
 
-### QMX loses CAT connection after 1–2 minutes
+### The radio loses CAT connection after 1–2 minutes
 
 **Symptoms:** Frequency/mode/BW stop updating, FT8 can't transmit.
 
@@ -79,7 +79,7 @@ them back afterwards, and only if the scan actually moved them.
 
 **Fix:**
 
-1. Verify QMX firmware is v1.03.002 or newer, up to v1.04.010 (see Step 1 in [Quick Start](../quick-start.md))
+1. With a QMX, verify that its firmware is v1.03.002 or newer, up to v1.04.010 (see Step 1 in [Quick Start](../quick-start.md))
 2. Try a shorter/higher-quality USB cable
 3. Restart both devices
 
@@ -95,7 +95,7 @@ so the firmware has nowhere to store anything. Re-installing the same way
 reproduces it every time.
 
 **The cure:** download the flasher zip from the
-[Releases page](https://github.com/SteffenLav/qmx-panadapter/releases), unpack
+[Releases page](https://github.com/SteffenLav/QRP-Atlas/releases), unpack
 it on your computer, run `flash.bat` (or `flash.command`) and type **E** at the
 flash-type prompt. That rewrites the partition table along with the firmware.
 You will re-enter your callsign, grid and WiFi afterwards.
@@ -169,11 +169,11 @@ else on this page will help.
 
 **On v1.1.0 or later, the likely causes are:**
 
-1. **The QMX stopped sending audio without disconnecting** — a trip through the
-   radio's own menus can do this, because IQ mode is session state the QMX
+1. **The radio stopped sending audio without disconnecting** — a trip through the
+   radio's own menus can do this, because IQ mode is session state the radio
    forgets. CAT keeps answering normally, so everything looks connected while
    the decode list sits empty. The Tab5 re-asserts IQ mode by itself after 30 s
-   of silence; if it does not recover, power-cycle the QMX.
+   of silence; if it does not recover, power-cycle the radio.
 2. **A cable that is not carrying data properly** — intermittent is worse than
    dead, because the spectrum can still look alive.
 3. **Your clock is wrong.** FT8 needs UTC within about a second; see *Time is
@@ -183,23 +183,23 @@ else on this page will help.
 **What to do:**
 
 1. Check the clock in the bottom bar, and what it says it is synced from
-2. Try the QMX on a different USB cable, connected directly — not through a hub
+2. Try the radio on a different USB cable, connected directly — not through a hub
 3. Turn WiFi off for a few minutes and see whether decodes change
 4. Download the diagnostic log after a session (web UI **Files** menu ->
    **Diagnostic download ↓**) and post it on GitHub — it records the per-slot
    decode counts and capture timing, which says immediately which of the above
    it is
 
-### FT8 transmit doesn't key the QMX
+### FT8 transmit doesn't key the radio
 
-**Symptoms:** You tap "Transmit", the modal closes, but nothing happens (no TX light on QMX, no tone on the air).
+**Symptoms:** You tap "Transmit", the modal closes, but nothing happens (no TX light on the radio, no tone on the air).
 
 **Causes:**
 
 1. QMX firmware doesn't support Kenwood `TX;` command (v1.03.002+ only)
-2. CAT connection is dead (see [QMX loses CAT connection](#qmx-loses-cat-connection-after-12-minutes) above)
+2. CAT connection is dead (see [The radio loses CAT connection](#the-radio-loses-cat-connection-after-12-minutes) above)
 3. Tab5 is in simulation mode (deliberate safety feature)
-4. QMX is stuck in a menu (rare)
+4. The radio is stuck in a menu (rare)
 
 **Fix:**
 
@@ -244,11 +244,11 @@ For POTA/portable operation without WiFi:
 - Set the RTC **before you leave home** (Settings -> Time Sync -> Set Manual Time)
 - The RTC holds time for 30–40 hours without power
 
-### Web UI stops responding, or the Tab5 restarts, after switching the QMX on during start-up
+### Web UI stops responding, or the Tab5 restarts, after switching the radio on during start-up
 
 **Symptoms:** The web interface is unreachable even though the Tab5 is clearly running and
 on WiFi, and the unit may be more prone to restarting. Often after powering the Tab5 and
-the QMX together, or switching the radio on immediately after the Tab5.
+the radio together, or switching the radio on immediately after the Tab5.
 
 **Cause:** In its first few seconds the Tab5 brings up WiFi, the web server and the
 decoders, all of which need a small pool of internal memory. A radio appearing over USB in
@@ -257,7 +257,7 @@ the rest of the session. The web server is usually the first thing to suffer, be
 needs memory to accept each new connection.
 
 **Fix:** Restart the Tab5, wait until the spectrum is running and WiFi shows a network,
-and only then switch the QMX on. See [Quick Start](../quick-start.md#step-4-power-on).
+and only then switch the radio on. See [Quick Start](../quick-start.md#step-4-power-on).
 
 This is a firmware limitation, not a fault in your setup, and it is being worked on.
 
@@ -477,7 +477,7 @@ The diagnostic log is **always on** — nothing to enable.
 1. Reproduce the issue (let it sit for 30 seconds)
 2. In the web UI bottom bar, open the **Files** menu and click **Diagnostic download ↓** — it downloads both the live session log and the copy persisted from before the last reboot (useful if the device crashed or was power-cycled), in one `.zip` file. Chrome may say "Insecure download blocked", because the Tab5 page is plain http: choose **Keep**
 3. Alternatively, if a microSD card is inserted, pull `/qmx-panadapter/qmx-log.txt` from the card. With WiFi on it is written every 30 seconds, and those writes wait while a browser is watching the spectrum (never longer than three minutes) — so the card copy can lag by a few minutes. The web download above is always the complete one
-4. Post the `.zip` file on [GitHub Issues](https://github.com/SteffenLav/qmx-panadapter/issues) or the [QRPLabs Groups.io thread](https://groups.io/g/QRPLabs/topic/119565643)
+4. Post the `.zip` file on [GitHub Issues](https://github.com/SteffenLav/QRP-Atlas/issues) or the [QRPLabs Groups.io thread](https://groups.io/g/QRPLabs/topic/119565643)
 
 ### From Serial Console (Offline)
 
@@ -486,18 +486,18 @@ If WiFi isn't working:
 1. Plug Tab5 into your computer with a **USB-C data cable**
 2. Run: `tools/capture_serial_log.ps1` (Windows) or equivalent
 3. Let it capture for 30 seconds while you reproduce the issue
-4. Post the log file on [GitHub Issues](https://github.com/SteffenLav/qmx-panadapter/issues) or the [QRPLabs Groups.io thread](https://groups.io/g/QRPLabs/topic/119565643)
+4. Post the log file on [GitHub Issues](https://github.com/SteffenLav/QRP-Atlas/issues) or the [QRPLabs Groups.io thread](https://groups.io/g/QRPLabs/topic/119565643)
 
-The log includes your firmware version, QMX firmware, callsign, grid, hardware revision, and all serial output from the system.
+The log includes your firmware version, radio firmware, callsign, grid, hardware revision, and all serial output from the system.
 
 ## Still Stuck?
 
 1. **Check the [Quick Start](../quick-start.md)** — most issues are covered there
 2. **Read [Settings](../guide/settings.md)** — verify your configuration
 3. **Download the diagnostic log** (always on) — it often reveals the root cause
-4. **Post on [GitHub Issues](https://github.com/SteffenLav/qmx-panadapter/issues) or the [QRPLabs Groups.io thread](https://groups.io/g/QRPLabs/topic/119565643)** — include:
+4. **Post on [GitHub Issues](https://github.com/SteffenLav/QRP-Atlas/issues) or the [QRPLabs Groups.io thread](https://groups.io/g/QRPLabs/topic/119565643)** — include:
    - Your symptoms (what you saw, what you expected)
-   - Your hardware (Tab5 model, QMX/QMX+, antenna)
+   - Your hardware (Tab5 model, QMX/QMX+/QDX, antenna)
    - Your firmware versions (read from the About screen)
    - Your diagnostic log (if applicable)
 

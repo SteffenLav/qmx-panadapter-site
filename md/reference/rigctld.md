@@ -2,7 +2,7 @@
 
 The Tab5 runs a Hamlib **NET rigctl** server on TCP port **4532**. Any
 Hamlib-aware program on your network — a logger, WSJT-X, fldigi, N1MM — can
-read and set the QMX's frequency and mode through it, with nothing installed on
+read and set the radio's frequency and mode through it, with nothing installed on
 the PC and no serial cable.
 
 It starts on its own as soon as the Tab5 joins WiFi. There is no setting to
@@ -18,7 +18,7 @@ and pick the Hamlib rig model **NET rigctl** (model 2).
 Thanks to Brian KB9WFS for these steps.
 
 1. Add a rig, and choose interface **Hamlib**, then **Hamlib NET rigctl**.
-2. Set the **TX range** to match your QMX.
+2. Set the **TX range** to match your radio.
 3. Set the **default PWR**.
 4. Leave the features at their defaults.
 5. For the host name enter the **IP address shown on the Tab5 screen**, and
@@ -63,7 +63,7 @@ Up to **four** programs can be connected at once.
 **It cannot key the radio.** There is no `T` (set_ptt) command, and `t`
 (get_ptt) always answers "not transmitting". A logger or digital-mode program
 cannot start a transmission through this port, and will never see the Tab5
-report that it is transmitting. Set PTT to **none**, VOX, or CAT on the QMX's
+report that it is transmitting. Set PTT to **none**, VOX, or CAT on the radio's
 own serial port, depending on how you normally key it.
 
 This is also why the TX range and default power you enter in your logger are

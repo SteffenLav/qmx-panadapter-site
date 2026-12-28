@@ -21,6 +21,11 @@
       "level": 0
     },
     {
+      "title": "Supported Radios",
+      "path": "guide/radios.md",
+      "level": 1
+    },
+    {
       "title": "Panadapter",
       "path": "guide/panadapter.md",
       "level": 1

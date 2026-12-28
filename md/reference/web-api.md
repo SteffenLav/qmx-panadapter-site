@@ -79,7 +79,7 @@ action names its own parameter key (there is no generic `value`).
 |---|---|---|
 | `set_freq` | `hz` | Set VFO frequency |
 | `set_band` | `hz` (band centre) | Switch band — recalls the frequency last used on it |
-| `set_mode` | `mode: "USB"/"LSB"/"CW"/"DIGI"/"AM"` | Change mode (AM needs QMX firmware 1.04+) |
+| `set_mode` | `mode: "USB"/"LSB"/"CW"/"DIGI"/"AM"` | Change mode (AM needs a QDX, or QMX firmware 1.04+) |
 | `set_bw` | `hz` | Filter width — SSB at 1000 Hz and above, CW passband below |
 | `set_zoom` | `zoom: 1.0/2.0/4.0/8.0` | Zoom level |
 | `set_rit` | `hz` | RIT offset. Retuning clears it |
@@ -87,12 +87,20 @@ action names its own parameter key (there is no generic `value`).
 | `rit_park` | *(none)* | Stand an engaged RIT offset down **without losing it**, or put the parked one back. Answers `{"ok":true,"parked":true,"hz":N}` or `{"ok":true,"restored":true,"hz":N}`, and `{"ok":false,...}` when there is neither. The same parked value the Tab5’s RIT long-press uses |
 | `out_power` | `watts_x100` *(optional)* | Transmit power on the **current** band. With no argument it reports the calibrated ladder: `band`, `calibrated`, the `watts_x100` levels, the current `target_x100`, and whether the PA is `busy` or held by WSPR. With `watts_x100` it sets that level — it must be **on** the ladder, because the levels are what Calibrate Power actually measured; anything else is refused by name rather than rounded. If the PA is busy the target is stored and the reply carries `"deferred":true` |
 | `set_screen` | `screen: "pan"/"panadapter"/"cw"/"rtty"/"ft8"/"ft4"/"js8"/"wspr"` | Switch the Tab5's own view. Applied within about a second (handed to the display task). `ft4` and `js8` open the FT8 page **and** select that sub-mode, so one call is enough to put the device into FT4. An unknown name is refused with HTTP 400, not treated as `panadapter`. `"cw"` is refused with HTTP 403 while the CW page is switched off |
+| `mode_board` | `open: true/false` | Open or close the 12-tile mode board on the Tab5. Applied within about a second. `/api/status` reports it as `mode_board`, `home_status` as the line at its top right, and `home_ready` is `false` until start-up is finished; a mode asked for before that is applied when it is |
 | `set_ft8_mode` | `mode: "ft8"/"ft4"`, optional `freq_hz` | **Switch between FT8 and FT4**, optionally retuning. Omit `freq_hz` to keep the current frequency. This is an action rather than a setting because it also retunes the radio and clears stale decodes — read `ft8_op_mode` back from `/api/settings` to confirm |
 | `set_activation` | `ref` | Set the POTA/SOTA activation reference |
 | `cw_adopt` | `call` | **Set the station the CW page is working** - the callsign `{CALL}` sends in a macro. The web equivalent of typing it on the Tab5's station card, for when the signal is too weak to decode. An empty `call` clears it. Letters, digits and `/` only, 15 at most; anything else is refused with HTTP 400. Answers `{"ok":true,"target":"..."}`. The current station, the last decoded callsign and the report copied from the station are in `/api/status` under `cw_tx` (`target`, `heard`, `heard_age_s`, `rst_rcvd`) |
 | `cw_send` | `text` | **Send CW.** A macro with its fields still in it, or free text. The text is **added to a queue** (256 characters), so a second call while the radio keys is sent after the first. **Keys the radio**, and passes the band guard at that moment. Acted on only while the Tab5 is on the CW page. HTTP 400 with no text, HTTP 409 `{"ok":false,"err":"CW queue full"}` when the queue is full *(queue from v1.26.0)* |
 | `rtty` | any of `baud`, `shift`, `reverse`, `afc`, `squelch`, `auto`, `offset_hz`, `tune_hz`, `mark_hz`, `clear`, `call`; `rx_cur`/`tx_cur` | **RTTY page.** Changes the given settings and returns the decoder status, the last 512 decoded characters (`text`), the station being worked (`call`, shared with the Tab5) and the send state (`tx`: `keyed`, `seconds`, `echo`, `error`). With `rx_cur`/`tx_cur` (the counts from the previous reply) it also returns what was received (`rx_new`) and sent (`tx_new`) since. A fixed `baud` or `shift` turns Auto off. Receive only |
 | `rtty_send` | `text` and `end` (default true), or `macro: "cq"/"answer"/"exch"/"73"` | **Send RTTY. Keys the radio** when idle; adds to the over that runs otherwise. Switches the radio to DiGi if needed and passes the band guard right before key-down. `{"ok":false,"error":...}` says why it refused (no callsign, page not open, WSPR running, band guard, ...). The over ends 3 s after the queue empties with `end`, or at 180 s |
+| `js8_hb` | *(none)* | **Send one JS8 heartbeat** *(v2.5.0)*, as **Send HB** does. **Keys the radio.** Nothing repeats it. JS8 only |
+| `js8_snr` / `js8_grid` | *(none)* | Send the selected JS8 station its signal report, or your grid. **Keys the radio.** With no station selected, `js8_snr` answers the station that last asked for a report |
+| `js8_cmd` | `cmd`, for example `"GRID?"` | Send one of the JS8 commands to the selected station. **Keys the radio** |
+| `js8_select` | `call` | Select a JS8 station. An empty `call` clears the selection |
+| `js8_text` / `js8_text_plan` / `js8_text_cancel` | `text` (not for `js8_text_cancel`) | Send JS8 free text (**keys the radio**), report its frames and seconds without a transmission, or stop a run. See [JS8](../guide/js8.md#5-sending-free-text) |
+| `js8_flush` | *(none)* | Empty the JS8 conversation list. The log is not changed |
+| `js8_submode` | `submode: 0/1/2/4` | JS8 speed: Normal, Fast, Turbo, Slow. Refused during a transmission or a contact |
 | `rtty_stop` | *(none)* | Tone off and back to receive at once; the queue is dropped |
 | `rtty_log` | `call`, `rst_sent`, `rst_rcvd`, `stx`, `srx` | Log an RTTY QSO: mode RTTY, the dial frequency and the time from the device; `stx`/`srx` and `CONTEST_ID` only in contest mode. Clears the station. `{"ok":false,"error":...}` when not logged (no CAT, log full) |
 | `rtty_contest` | any of `on`, `name`, `next` (1-9999), `exch` | RTTY contest mode: on/off, contest name (`CONTEST_ID`), next serial, fixed sent exchange (`""` = the serial) |
@@ -104,7 +112,10 @@ action names its own parameter key (there is no generic `value`).
 | `reply` | `call` | Work a decoded station — the same intelligent Transmit a Tab5 row-tap runs. **Keys the radio.** Outcome in `/api/status` `ft8.web_r` |
 | `qso_override` | `what: "resend"/"rr73"/"73"/"cancel"/"pause"/"skip"` | Mid-QSO override, as the Tab5's own buttons do. `pause` skips one transmission; `skip` gives up on this caller and keeps answering others. **Keys the radio** except for `cancel`, `pause` and `skip` |
 | `clear_swr` | *(none)* | Clear a latched SWR-protection trip, same as tapping the Tab5's own fault prompt. TX stays refused until this is called |
-| `tune_start` / `tune_stop` | *(none)* | Antenna Tune (QMX 1.04+ only). **Keys the radio continuously**; 60 s safety stop on the device. While running, `/api/status` carries a `tune` object with `watts`, `swr` and `secs` (seconds left before the safety stop); the object is absent when no tune is running |
+| `tune_start` / `tune_stop` | *(none)* | Antenna Tune (QMX 1.04+ or QDX). **Keys the radio continuously**; 60 s safety stop on a QMX, 15 s on a QDX, which reports no `watts` or `swr`. While running, `/api/status` carries a `tune` object with `watts`, `swr` and `secs` (seconds left before the safety stop); the object is absent when no tune is running |
+| `sweep_start` | optional `band`, `range`, `from`, `to`, `step` | Start an [SWR sweep](../guide/settings.md#swr-sweep) (QMX 1.04+). **Keys the radio** with a short carrier at every point, 61 points at most. `band` is an index in the `bands` list of `sweep_get`; without it, the band of the dial. `range`: 0 all, 1 CW, 2 Digi, 3 Phone, 4 custom with `from` and `to` in Hz. `step` in Hz, 0 = automatic. A refusal gives the reason in `error` |
+| `sweep_stop` | *(none)* | Stop the sweep. Never refused |
+| `sweep_get` | same as `sweep_start` | Read only, does not transmit: the band list, the limits of the choice, `state` (0 idle, 1 running, 2 done, 3 stopped, 4 failed, with the reason in `msg`) and `pts`, a list of `[Hz, SWR]`. SWR 0 = no reading |
 | `pause` / `resume` | *(none)* | Release the radio so its own menus can be used, and take it back. While paused the CAT poll, the dead-stream watchdog and the stuck-decode watchdog all stand down |
 | `greylist_clear` | *(none)* | Un-skip every grey-listed station |
 | `ota_install` | `url` | Download and install firmware. Refused while transmitting or mid-QSO, with the reason in the reply body. Does **not** restart on its own |
@@ -115,7 +126,7 @@ action names its own parameter key (there is no generic `value`).
 | `reset_settings` | *(none)* | Clear stored settings back to defaults |
 | `reset_network` | *(none)* | Clear the stored WiFi/network state |
 
-**Radio menus** (the QMX's own terminal, on its second serial port):
+**Radio menus** (QMX and QMX+ only; the QMX's own terminal, on its second serial port):
 `term_view`, `qmx_ports` and `qmx_term_probe` are `/api/cmd` actions. `open`,
 `close`, `key` and `text` are actions of **`POST /api/term`**, not of
 `/api/cmd`. See [Radio menus](../guide/radio-menus.md) and `GET /api/term`.
@@ -129,7 +140,7 @@ action names its own parameter key (there is no generic `value`).
 | `resmon` | Toggle the resource-monitor overlay |
 | `time_redetect` | Re-arm the once-per-boot QMX GPS detection without rebooting |
 | `help` | Open the on-device manual at a topic |
-| `panic_test` | **Crash the device deliberately**, to prove the crash recorder works. ⚠ Radio **off** only — a panic reboot is a warm reset, which leaves the QMX needing a power cycle |
+| `panic_test` | **Crash the device deliberately**, to prove the crash recorder works. ⚠ Radio **off** only — a panic reboot is a warm reset, which leaves the radio needing a power cycle |
 
 **⚠ Check the response BODY as well as the status code.** The reply is
 `{"ok":true}` on success. An unrecognised action is refused with **HTTP 400**
@@ -245,7 +256,7 @@ which `/api/cmd` already does.
 ### GET /api/settings
 
 The settings a browser can usefully edit: callsign, grid, the CQ presets, the FT8
-filters, the everyday toggles, QMX volume, band-plan region and the WiFi SSID.
+filters, the everyday toggles, QMX volume, `qdx_model` (`low`, `high`, `m80`, `m60`, `m40`, `m30`, `m20`, `m17`, `m15`, `m12`, `m10`), band-plan region and the WiFi SSID.
 The spot sources (`spots_en` overall, then `rbn_en` and `cluster_en`),
 propagation feedback (`psk_rx_en`) and the Bluetooth mouse (`bt_mouse_en`) are
 here too — `bt_mouse_en` is stored immediately but only takes effect after a
@@ -279,7 +290,7 @@ above that includes `flat_mode`, `distance_in_miles`, `greylist_en`,
 **`sim_mode_en` is the one to know about if you are automating tests.** With it
 on, the firmware runs complete FT8 exchanges against phantom stations and
 `ft8_tx.c` hard-refuses to key the radio, so a QSO can be driven end to end with
-no antenna and no QMX attached. ⚠ Simulated contacts land in the **real** ADIF
+no antenna and no radio attached. ⚠ Simulated contacts land in the **real** ADIF
 log, so turn it off afterwards and delete them — they have `FREQ=0`, and the
 ADIF viewer's "Del N test" button finds exactly those.
 
@@ -336,6 +347,23 @@ null:
 The roster filters themselves (*Only wanted entities*, *LoTW users only* and so
 on) are applied before the list is sent, as for the Tab5. In JS8 mode they are
 skipped; `aw` and the hide-worked-before filter still apply.
+
+### GET /api/js8
+
+The JS8 conversation list, as the Tab5 draws it. `mode` is `"js8"` in JS8 and
+`"other"` in every other mode; then the list fields are absent.
+
+```json
+{"mode":"js8","cols":64,"rows":20,"used":1,"count":1,"me":"OZ1LAV",
+ "lines":[">N 23s  750 20M  TX        HB OZ1LAV JO65", "", "..."],
+ "row_msg":[0,-1,-1],"senders":[""],"mine":[true],
+ "bands":["20M"],"submodes":["JS8 Normal"]}
+```
+
+- `lines` is the text of each row, newest message first. A long message uses more than one row.
+- `row_msg` gives the message number of each row, or -1 for an empty row.
+- `senders`, `mine`, `bands` and `submodes` have one entry for each message.
+- `mine` *(v2.5.0)* is true for a message that this Tab5 sent. Its `senders` entry is empty.
 
 ### GET /api/award
 

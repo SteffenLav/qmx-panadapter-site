@@ -5,8 +5,10 @@ Access the panadapter remotely from any browser on your WiFi network.
 ## Quick Start
 
 1. Enable **WiFi** in the settings drawer
-2. Open your browser to **`http://qmx.local`**
+2. Open your browser to **`http://qmx.local`** (with a QDX: **`http://qdx.local`**)
 3. You'll see the same spectrum and waterfall as the Tab5
+
+![The Modes page in the browser](../img/web-modes.png)
 
 No installation, no configuration, and **no IP address to write down**.
 
@@ -14,7 +16,8 @@ No installation, no configuration, and **no IP address to write down**.
 > up to six and moves to whichever is on the air - so its IP address changes
 > without anyone deciding it should, and the only place it is shown is the Tab5's
 > own bottom bar, which is no help when the Tab5 is in the shack and you are not.
-> `qmx.local` does not change.
+> The name does not change with the address. It follows the radio: `qmx.local` for a
+> QMX or QMX+, `qdx.local` for a QDX.
 >
 > If `qmx.local` does not resolve, the IP still works exactly as before - read it
 > off the Tab5's bottom bar. Windows and macOS resolve `.local` names out of the
@@ -52,7 +55,7 @@ The web UI provides full remote control:
   certainly on. One press, one move — it never runs by itself, and it cannot transmit.
   It says how far the dial went, or why it would not move
 - **Keyer** — your CW keyer speed, shown only when the radio is in CW. The speed is
-  sent to the radio and read back, so the figure is what the QMX accepted. **0** is a
+  sent to the radio and read back, so the figure is what the radio accepted. **0** is a
   real setting: it selects Straight Key mode, which is the quick way to key down for a
   tune-up. This is what *you* send — the decoded-CW line shows the speed of the station
   you are *hearing*, which is a different number
@@ -60,6 +63,10 @@ The web UI provides full remote control:
 Everything mirrors the Tab5 display with sub-second latency.
 
 ## Spectrum Waterfall
+
+![Panadapter in the browser](../img/web-panadapter.png)
+
+*The browser view of the 20 m CW band.*
 
 The waterfall is **live-streamed** from the Tab5 every ~100 ms. You see the same real-time signal activity as on the device itself.
 
@@ -80,6 +87,10 @@ The band-plan strip below drags the *opposite* way, on purpose: there your hand 
 > **In FT8 or FT4 mode the live stream pauses.** The browser stops streaming the spectrum/waterfall and shows a notice plus the log and upload controls instead. This is deliberate — while you're operating digital modes the stream would compete with the on-device decoder and the WiFi link, so pausing it keeps FT8 decoding and WiFi noticeably steadier. Switch the Tab5 back to Panadapter mode and the stream resumes automatically.
 
 ## FT8 Control
+
+![FT8 in the browser](../img/web-ft8.png)
+
+*The FT8 page in the browser.*
 
 When the Tab5 is in **FT8/FT4 mode**, the browser pauses the live spectrum stream (see [Spectrum Waterfall](#spectrum-waterfall) above) and instead shows a **live TX status banner**, a **Call CQ** button, and the **log and upload controls** — download your ADIF, upload to QRZ/eQSL/LoTW, grab the diagnostic log. Everything else about operating FT8 (watching the decode list, tapping a station to reply) happens **on the Tab5 itself**.
 
@@ -105,7 +116,7 @@ device - so the two screens can never disagree about who is on the air.
   a station you have already worked *on this band*.
 - Spots fade with age and are gone at 10 minutes, exactly as on the Tab5.
 - **Click a callsign to tune to it** - frequency *and* mode (CW, DiGi, or USB/LSB
-  by band). Bandwidth is deliberately left alone: the QMX keeps a filter per mode.
+  by band). Bandwidth is deliberately left alone: the radio keeps a filter per mode.
   The view centres on the station *(v2.1.1)*, the same as a spot tap on the Tab5.
 - Counts at the bottom corners - `< spots (3)` - say how many more are on this
   band just outside your window; click one to jump to the nearest.
@@ -208,7 +219,7 @@ Asked for by Dennis WN4FLA. A CQ run that has timed out, or that has reached its
 
 > **Not yet confirmed on the air.** The endpoint, the hand-off, the preset/tone/parity reuse and the error path are all verified on hardware; the final key-down is inferred from sharing the Tab5 button's code. Please report how it behaves.
 
-Apart from Call CQ, transmit is still initiated on the Tab5 — replies and pounces need the decode list in front of you, and only one interface should be keying the QMX.
+Apart from Call CQ, transmit is still initiated on the Tab5 — replies and pounces need the decode list in front of you, and only one interface should be keying the radio.
 
 ## Mid-QSO controls
 
@@ -391,7 +402,7 @@ panel instead of the FT8 one, at parity with the rest of this page:
   to key, and how many are queued.
 - **Stop** drops the text that the radio has not been given yet, and says how
   many characters it dropped. Text the radio already holds, 80 characters at
-  most, is sent to the end: the QMX has no command to stop it.
+  most, is sent to the end: a QMX has no command to stop it. A QDX stops at the element being sent.
 - **CW is not sent outside your band** *(v1.26.0)*. Each send passes the band
   guard at the moment it is keyed. If the frequency is outside your region's
   band plan, or no region is set, the text and the queue are dropped. ⚠ The
@@ -432,12 +443,16 @@ current VFO is two clicks.
 A frequency outside an amateur band is **refused**, exactly as the Tab5 refuses
 it: a channel you cannot legally tune is worse than no channel.
 
-## Antenna Tune from the browser (QMX 1.04+)
+## Antenna Tune from the browser
 
 With a QMX on firmware 1.04+, an **Antenna Tune** button
 appears in the bottom bar. It **keys the radio with a steady carrier** the
 moment you click it - there is no confirmation step, because tuning into a load
 is an ordinary part of operating and the 60-second stop is the real safety net.
+
+With a QDX the button sends a steady 1500 Hz tone and stops by itself after
+15 seconds. A QDX does not measure power or SWR, so the panel shows only the
+seconds left.
 
 While it runs, a **panel appears in the middle of the page** with the live
 **SWR**, the **power** in watts, and the **seconds left** before the tune stops
@@ -454,10 +469,15 @@ Both ends carry a **60-second safety stop**: the device's own timer fires even
 if the browser tab dies, and the radio's prior mode is restored, never left
 keyed. Stopping Tune from the QMX's own front panel is honoured too.
 
+**SWR sweep**, next to Antenna Tune, draws a graph of the SWR across a band. It transmits a
+short carrier at every point. See [SWR sweep](settings.md#swr-sweep).
+
 ## Settings, with a real keyboard
 
 The **Settings** button in the bottom bar edits the
 things you *type* - which is exactly what the Tab5's touchscreen is worst at:
+
+![The Settings window in the browser](../img/web-settings.png)
 
 - **Your callsign and grid.** Previously reachable from a browser only by
   downloading the config file, editing it and uploading it back.
@@ -485,7 +505,7 @@ things you *type* - which is exactly what the Tab5's touchscreen is worst at:
 
     ⚠ **Audio source behaves differently here than on the Tab5.** From the
     browser the change is **stored and takes effect at the next restart**;
-    the Tab5's own *Audio Settings* window restarts for you when you press
+    the Tab5's own *Audio* window restarts for you when you press
     Save.
 
     ⛔ Two switches are deliberately **not** on this page. The test-tone
@@ -637,12 +657,12 @@ The bottom bar groups its actions into four popup menus, plus a battery indicato
 
 - **Diagnostic download ↓** — downloads **both** diagnostic logs: the live session log (always on, nothing to enable) and the flash-persisted copy from before the last reboot/power-off, in one `.zip` file. Chrome may say "Insecure download blocked" for this and other downloads from the Tab5 (a saved screenshot, for example), because the Tab5 page is plain http: choose **Keep**
 
-**Misc ▲** also carries **Prepare for flashing** — closes the USB host cleanly before you unplug the radio or reflash the Tab5, so the QMX is not left half-open.
+**Misc ▲** also carries **Prepare for flashing** — closes the USB host cleanly before you unplug the radio or reflash the Tab5, so the radio is not left half-open.
 
 **Radio ▲** — the things that reach the radio itself:
 
 - **Switch to Panadapter / CW / RTTY / FT8 / FT4 / JS8 / WSPR** — changes the Tab5’s own screen from the browser. *(v1.25.0: CW added; v2.0.0: RTTY.)* The **Radio** menu lists all seven pages, in the order of the Tab5's left drawer, so each one is a single click; it no longer steps through them in sequence. Choosing a page is what enables it, and the menu follows the Tab5 if you switch there instead
-- **The mode board** — on the Panadapter, the small **Modes** button in the corner of the spectrum opens it. On the other pages a click on the **MODE:** heading opens the same wall of 12 mode tiles as the Tab5: four colour groups, a picture on each tile, a gold dot on the page you are on. One click on a tile switches the Tab5 to that page. **Esc**, or a click on the empty background, closes the board without a choice. On the JS8 page the first click on the heading opens the submode list and a second click opens the board.
+- **The mode board** — on the Panadapter, the small **Modes** button in the corner of the spectrum opens it. On the other pages a click on the **MODE:** heading opens the same wall of 12 mode tiles as the Tab5: four colour groups, a picture on each tile, a gold dot on the page you are on. One click on a tile switches the Tab5 to that page. The line at the top right is the same as on the Tab5 and says when to turn the radio on. A click on the name **QRP-ATLAS™** shows the start-up screen with the version, and a second click removes it. **Esc**, or a click on the empty background, closes the board without a choice. The board is shared: when it opens or closes on the Tab5 it does the same in the browser, and the other way round, within about two seconds. The Tab5 starts on the board, so the browser shows it then too. On the JS8 page the first click on the heading opens the submode list and a second click opens the board.
 - **TX power** — transmit power on this band: a slider over the levels, with the
   wattage beside it. Drag it and let go to set. *(After v1.26.0: moved here from the
   top bar.)* The levels are the ones your own Calibrate Power sweep
@@ -653,7 +673,8 @@ The bottom bar groups its actions into four popup menus, plus a battery indicato
 - **Noise reduction** and **Auto-notch** *(v1.26.0)* — for the audio that the **Listen** button plays: an on/off box, Low / Med / High, Speech model or Spectral, and the Auto-notch box. They run in the browser and cost the Tab5 nothing. See [Web DSP](web-dsp.md).
 - **Memory channels** — your 32 channels: click one to tune to it, drag one onto another slot to move it, or onto the bin to clear it
 - **Let me use the QMX menus** — stops the Tab5 talking to the QMX so you can use the radio's own menus or its Band Configuration terminal. A bar appears until you hand it back. See [Settings](settings.md#radio)
-- **Antenna Tune** — QMX 1.04+ only; keys a steady carrier with live power and SWR, and stops itself after 60 seconds
+- With a QDX connected, the items that need a QMX are greyed: **TX power**, **SWR sweep**, **Let me use the QMX menus** and **Radio menus**
+- **Antenna Tune** — on a QMX with firmware 1.04+, keys a steady carrier with live power and SWR, and stops itself after 60 seconds. On a QDX, sends a steady tone for 15 seconds with no reading
 - **Activation** — start or stop a POTA/SOTA session from the browser. While one is running a badge appears in the top bar with the reference and the contact count, so it cannot be forgotten on the drive home
 - **Log a contact** — log a CW or SSB contact you worked by hand. **Name**,
   **QTH** and **Remarks** are optional and are for what the other operator
@@ -710,7 +731,7 @@ is all the firmware does; everything below is the hardware that turns a pulse
 into a QMX that switches itself on.*
 
 **Why bother.** A Tab5 firmware upgrade is a warm reset, and a warm reset with
-the radio attached always leaves the QMX needing a manual power cycle. That one
+the radio attached always leaves the radio needing a manual power cycle. That one
 step is what otherwise keeps a remote station from being upgradeable from
 another room — or another country.
 
@@ -884,7 +905,7 @@ Each upload remembers where it left off — re-uploading skips QSOs that were al
 - **WiFi must be on** (settings drawer)
 - **IP address shown** in settings (or static IP if you prefer)
 - **Both Tab5 and browser on the same LAN** (no internet needed)
-- **`qmx.local`** resolves on most networks; guest/hotel WiFi often blocks the multicast it needs, in which case use the IP
+- **`qmx.local`** (or `qdx.local`) resolves on most networks; guest/hotel WiFi often blocks the multicast it needs, in which case use the IP
 - **5 GHz WiFi works** but 2.4 GHz is recommended (longer range)
 
 ## Limitations

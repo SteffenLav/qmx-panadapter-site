@@ -1,5 +1,9 @@
 # Radio Menus
 
+!!! note "QMX and QMX+ only"
+    A QDX has no menu system to show, so this entry is grey when a QDX is
+    connected.
+
 The QMX's own menu system, on the Tab5's screen — the same 80×24 terminal you
 would get from a laptop running PuTTY, without the laptop.
 
@@ -11,6 +15,8 @@ It is equally useful on a radio that *does* have a panel: two lines of LCD and a
 rotary encoder is a slow way to move around a deep menu, and the Tab5 shows the
 whole thing at once.
 
+![The Configuration menu of a QMX+ on the Tab5 screen](../img/radio-menus.png)
+
 ---
 
 ### 1. First: give the radio a second serial port
@@ -18,16 +24,17 @@ whole thing at once.
 The terminal runs on the QMX's **second** USB serial port, and that port is off by
 default. You only have to do this once — the setting survives a power cycle.
 
-On the radio: **System config -> GPS & Ser. ports -> USB serial ports -> 2**
+On the radio: **Configuration -> System config -> GPS & Ser. ports -> USB serial ports -> 2**
+
+![The GPS and serial ports menu with USB serial ports set to 2](../img/radio-menus-serial-ports.png)
 
 !!! note "Why a second port, and not the one already in use"
     The QMX manual is explicit that leaving a terminal session without choosing
     *Exit terminal* leaves the radio refusing CAT commands. On the port the
     panadapter is already using, that would take the whole display down with it.
 
-    On its own port it cannot. CAT frequency, mode and the S-meter were measured
-    running normally for the entire length of a terminal session — the panadapter
-    keeps working while you are in the menus.
+    On its own port it cannot. The spectrum keeps running while you are in the
+    menus. The Tab5 pauses its CAT polling until you close them (see section 3).
 
 If the port has not been enabled, the Tab5 tells you so rather than failing
 quietly — and it puts **the whole menu path on screen**, in both the Tab5 panel and
@@ -137,6 +144,8 @@ browser both your Backspace and Delete keys do this.
 
     Useful on a Tab5 without the snap-on keyboard, which otherwise has no way to
     type a value at all. *(Randy N4OPI, Michael KZ4LY)*
+
+![The radio menus with the on-screen keyboard](../img/radio-menus-keyboard.png)
 
 !!! tip "Band config tables: E and D change a setting, and the arrows do not move you"
     In the **band config** table the Enable/Disable entries accept either **◀ ▶**

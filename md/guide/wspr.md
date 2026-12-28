@@ -37,6 +37,10 @@ That slow rhythm is why the page looks calm compared with the FT8 screen. There 
 
 ### 2. Reading the page
 
+![WSPR page on 40 m](../img/wspr-page.png)
+
+*The WSPR page on 40 m with five stations heard.*
+
 The browser's WSPR list carries the same columns, and from **v1.20.2** that
 includes **BAND** - it was on the Tab5 and not in the browser. It matters most
 with band hopping on, where every spot sits inside the same 200 Hz window and
@@ -156,6 +160,8 @@ There is no separate "allow transmitting" setting. The **TX** button on the page
 
 #### Calibrate Power
 
+**On a QDX** there is nothing to calibrate, because the radio does not measure its power. Every standard step from 1 mW to 5 W is offered; select what your radio makes. The rest of this section is for the QMX and QMX+.
+
 Before Declared power can offer anything real, the current band needs calibrating. **Calibrate Power** sweeps the QMX's *Max. PA voltage* on a **dummy load** — not the antenna — and records the real RF output at each step with the radio's own `PC;` readback. The result is saved for that band and used from then on.
 
 **The sweep runs the full 1.0–12.0 V range** unless you tell it not to, and it puts your Max. PA voltage back when it finishes.
@@ -217,7 +223,7 @@ Setting transmit to **Receive only** never keys the radio, and greys out the rec
 
 Tap **Choose bands…** and tick the bands you want. **Ticking two or more turns hopping on**; leaving one ticked keeps you on that band. There is no separate on/off switch, because the list of bands already says what you want.
 
-Only the bands your radio can actually reach are offered. A QMX is built with a fixed set of filters, so the list is asked of the radio rather than assumed — the bench QMX offers 60/40/30/20/17/15 while a QMX+ covers 160–6 m.
+Only the bands your radio can actually reach are offered. A QMX is built with a fixed set of filters, so the list is asked of the radio rather than assumed — the bench QMX offers 60/40/30/20/17/15 while a QMX+ covers 160–6 m. With a QDX the list follows the **QDX model** setting.
 
 **Stay on each band** (right side of the picker, and on the web page) sets how many WSPR cycles the radio stays on a band before it moves on: **-** and **+** step one cycle, from 1 to 30. One cycle is 2 minutes. Every Tab5 with the same setting hops at the same moment, because the hop is counted in cycles from a fixed UTC start.
 

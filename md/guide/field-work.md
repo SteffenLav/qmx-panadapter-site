@@ -2,6 +2,8 @@
 
 These four tools sit around the [Activation window](settings.md#activation-pota-sota-wwff-and-four-more). All four need an internet connection. All four work on the Tab5 and in the browser.
 
+![The Activation window](../img/activation.png)
+
 ---
 
 ## Choosing the place: Places nearby

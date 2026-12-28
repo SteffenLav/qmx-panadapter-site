@@ -1,6 +1,6 @@
 # FT8 and FT4 Transmit
 
-The panadapter **keys the QMX and transmits full FT8/FT4 QSOs** — reply to CQ, run your own CQ, auto-answer (robot mode), or conduct a full exchange.
+The panadapter **keys the radio and transmits full FT8/FT4 QSOs** — reply to CQ, run your own CQ, auto-answer (robot mode), or conduct a full exchange.
 
 
 ### 1. FT8 vs FT4 — Which to Use?
@@ -29,6 +29,10 @@ Both modes transmit via the same CAT interface; the difference is **slot length 
 FT4 has full feature parity with FT8, including time-sync from decoded signals (fixed in v0.19.3 — the time-sync modal shows "FT4" when appropriate and the bottom-bar clock correctly reads `UTC(FT4)` while in FT4 mode).
 
 ### 2. Switching Between FT8 and FT4
+
+![FT8 preset list](../img/ft8-preset.png)
+
+*The Preset button opens the frequency list.*
 
 **In FT8 screen (left pane):**
 - Tap the **Preset** dropdown (shows current frequency/mode)
@@ -127,7 +131,7 @@ buttons: Cancel!, + call grid, Save+
 note: dim | CQ stop and Listen sit top-right and apply on the tap - no Save needed
 ```
 
-Choose a preset (or edit/save a new one), then tap **Transmit**. The QMX starts calling CQ and listening for replies.
+Choose a preset (or edit/save a new one), then tap **Transmit**. The radio starts calling CQ and listening for replies.
 
 **CQ tone selection** — the panadapter automatically picks a quiet frequency (6.25 Hz tone spacing, 200–2800 Hz audio range, no other stations nearby). If your chosen tone gets busy during a QSO, the panadapter **auto-relocates to the nearest clear frequency** to avoid stepping on other stations.
 
@@ -141,7 +145,7 @@ seg: 0-12.64 steel a transmission - 12.64 s, 79 symbols
 seg: 12.64-15 dim dead air - 2.36 s
 mark: 0-0.014 red our TX starts at +14 ms
 tick: 0, 5, 10, 15
-note: steel | DTR is the RAW offset of a received signal from the slot boundary. It carries about 0.5 s of receive latency - the QMX SDR plus USB buffering - so it is not comparable with WSJT-X
+note: steel | DTR is the RAW offset of a received signal from the slot boundary. It carries about 0.5 s of receive latency - the radio's SDR plus USB buffering - so it is not comparable with WSJT-X
 note: trace | DT is that same offset corrected against the band consensus, so the shared latency cancels and an on-time station reads about 0.0. This is the WSJT-X-style number
 note: dim | the decode runs after the capture, in the dead air and into the next slot. That is why a reply must be decided before the next boundary, not after it. FT4 is the same shape at 7.5 s - a 5.04 s burst and 2.46 s of dead air
 ```
@@ -247,7 +251,7 @@ Each QSO takes **~90 seconds** (6 FT8 slots × 15 s/slot). If a station doesn't 
 - Your station is physically attended
 - Your filters are tested and correct
 - Your antenna/SWR is known good
-- Your QMX power is set appropriately
+- Your radio power is set appropriately
 
 A permanent on-screen warning appears whenever robot mode is available.
 
@@ -281,7 +285,7 @@ Each of these says on screen why it stood down.
     The web UI calls it **Simulation mode (practice)**. Tick any one of them and
     all of them move together — there is no separate WSPR simulator.
 
-⚠️ **For practice only** — no real stations involved, radio never keys up. Since v1.3.0 the simulator needs **no QMX connected at all** — no radio, no antenna, zero RF.
+⚠️ **For practice only** — no real stations involved, radio never keys up. Since v1.3.0 the simulator needs **no radio connected at all** — no radio, no antenna, zero RF.
 
 Enable **FT8 Simulation Mode** in the settings drawer to practice everything: manual step-by-step Send once, Work station, CQ-runs, pileups, and Field Day exchanges. Useful for:
 
@@ -303,10 +307,10 @@ Enable **FT8 Simulation Mode** in the settings drawer to practice everything: ma
 
 **Visual indicator:** When simulation mode is active, a **10 px red border pulses around the entire screen** (breathing red frame). This is your visual reminder that you're in practice mode — if the red frame is gone, simulation is off and real stations are in play.
 
-**The interlock is in the firmware, not just the UI.** While simulation is on, every CAT command that would key the radio is skipped and logged instead — so a QMX that happens to be connected is never keyed, regardless of what the screen is showing.
+**The interlock is in the firmware, not just the UI.** While simulation is on, every CAT command that would key the radio is skipped and logged instead — so a radio that happens to be connected is never keyed, regardless of what the screen is showing.
 
 **Important:**
-- The QMX is **never keyed** in simulation mode, no matter what
+- The radio is **never keyed** in simulation mode, no matter what
 - QSOs are logged as real ADIF entries — deliberately, so the logging/upload paths get exercised too. When you're done, the ADIF viewer shows a **"Del N test"** button (only while practice contacts exist — they're recognized by their missing frequency): two taps deletes them all
 - All other features (panadapter, web UI, settings) work normally
 
@@ -388,7 +392,7 @@ Automatic mode will not call a Fox already in your log on that band, so it works
 contact and then leaves the DXpedition alone.
 
 !!! note "Hound only — the Tab5 cannot be a Fox"
-    A Fox transmits up to five signals simultaneously. The Tab5 keys the QMX one
+    A Fox transmits up to five signals simultaneously. The Tab5 keys the radio one
     tone at a time over CAT, so a multi-signal transmission is not something this
     radio can be asked for. This is a hardware limit, not a missing feature.
 
@@ -418,8 +422,8 @@ After each transmit burst, the status bar briefly shows:
 Last TX: 5.2W SWRx1.25 [N=79]
 ```
 
-- **5.2W** — average output power measured via QMX `PC;` CAT command
-- **SWRx1.25** — SWR measured via QMX `SW;` CAT command (only valid during TX)
+- **5.2W** — average output power, measured by a QMX or QMX+ (`PC;` CAT command). A QDX does not measure it
+- **SWRx1.25** — SWR, measured by a QMX or QMX+ (`SW;` CAT command, only valid during TX). A QDX does not measure it
 - **[N=79]** — number of symbols transmitted
   - FT8: always 79 symbols (~12.7 s at 160 ms/symbol)
   - FT4: always 105 symbols (~5.0 s at 48 ms/symbol)
@@ -657,10 +661,10 @@ Uploads work **while FT8 or FT4 is actively running** — the panadapter briefly
 
 ### 13. Troubleshooting
 
-**"QMX not responding to TX command"**
+**The radio does not respond to the TX command**
 
 - Check USB cable (must be data cable, not charge-only)
-- Verify QMX is in the correct mode (USB/LSB/CW/DiGi, not AM)
+- Verify the radio is in the correct mode (USB/LSB/CW/DiGi, not AM)
 - Try a manual `TX;` command via the web UI's CAT tab
 
 **"⚠ FREQ BUSY warning, but no other station is there"**

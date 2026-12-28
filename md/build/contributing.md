@@ -1,6 +1,6 @@
 # Contributing & Feedback
 
-Thank you for your interest in the QMX Panadapter!
+Thank you for your interest in QRP-Atlas™!
 
 ## A Note on Code Contributions
 
@@ -20,12 +20,12 @@ The best way to help right now is to **use it and tell me how it goes**:
 
 Send any of these to:
 
-- **[GitHub Issues](https://github.com/SteffenLav/qmx-panadapter/issues)**
+- **[GitHub Issues](https://github.com/SteffenLav/QRP-Atlas/issues)**
 - **[QRPLabs Groups.io thread](https://groups.io/g/QRPLabs/topic/119565643)**
 
 ### What Makes a Good Bug Report
 
-1. Your hardware (Tab5 model, QMX/QMX+ firmware version)
+1. Your hardware (Tab5 model, radio (QMX, QMX+ or QDX) and its firmware version)
 2. Your app version — shown in the Tab5's bottom status bar, and in the diagnostic log's own header
 3. Steps to reproduce (exact sequence)
 4. What you expected vs. what happened
@@ -33,14 +33,14 @@ Send any of these to:
 
 ## Building & Modifying for Yourself
 
-The project is **[GPL-3 licensed](https://github.com/SteffenLav/qmx-panadapter/blob/main/LICENSE)** (relicensed from MIT on 2026-10-09) — you're free to build, flash, fork, and modify your own copy however you like. If you DISTRIBUTE a modified build to other people, GPL-3 asks you to publish your source along with it; using it yourself carries no obligation at all. The "not accepting contributions" policy above is only about merging changes back into *this* repository; what you do with your own fork is entirely up to you.
+The project is **[GPL-3 licensed](https://github.com/SteffenLav/QRP-Atlas/blob/main/LICENSE)** (relicensed from MIT on 2026-10-09) — you're free to build, flash, fork, and modify your own copy however you like. If you DISTRIBUTE a modified build to other people, GPL-3 asks you to publish your source along with it; using it yourself carries no obligation at all. The "not accepting contributions" policy above is only about merging changes back into *this* repository; what you do with your own fork is entirely up to you.
 
 If you want to build from source for your own use, see **[Build from Source](build.md)** and the **[Architecture Overview](architecture.md)**.
 
 ## Areas I'm Working On
 
-Curious where the project is headed? The long-term direction lives in the **[ROADMAP](https://github.com/SteffenLav/qmx-panadapter/blob/main/README.md#roadmap)**. Current focus areas are the unattended two-way JS8 QSO (with compound callsigns), web-UI audio streaming, and the CW page. Feature requests that line up with that direction are especially welcome.
+Curious where the project is headed? The long-term direction lives in the **[ROADMAP](https://github.com/SteffenLav/QRP-Atlas/blob/main/README.md#roadmap)**. Current focus areas are the unattended two-way JS8 QSO (with compound callsigns), web-UI audio streaming, and the CW page. Feature requests that line up with that direction are especially welcome.
 
 ---
 
-**Have a question or an idea?** Drop it in [GitHub Issues](https://github.com/SteffenLav/qmx-panadapter/issues) or the [QRPLabs Groups.io thread](https://groups.io/g/QRPLabs/topic/119565643) — I read everything.
+**Have a question or an idea?** Drop it in [GitHub Issues](https://github.com/SteffenLav/QRP-Atlas/issues) or the [QRPLabs Groups.io thread](https://groups.io/g/QRPLabs/topic/119565643) — I read everything.

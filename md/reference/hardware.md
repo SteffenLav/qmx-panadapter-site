@@ -13,9 +13,22 @@
 - **Battery**: 2500 mAh Li-poly (~4 hours panadapter, ~6 hours idle)
 - **RTC**: Epson RX8130CE + 70 mF supercap (30–40 h time retention)
 - **Optional Keyboard**: M5Stack SKU A164 (STM32F030, I2C slave @ 0x6D)
-- **Optional USB mouse and keyboard**: on the USB-A port. With a **USB hub** on that port they work beside the QMX: the root port runs at full speed, so the hub needs no Transaction Translator. Behind a hub each device must be full-speed; a low-speed device works only plugged straight into the port. See [USB Mouse, Keyboard and QMX on One Port](../guide/usb-hub.md).
+- **Optional USB mouse and keyboard**: on the USB-A port. With a **USB hub** on that port they work beside the radio: the root port runs at full speed, so the hub needs no Transaction Translator. Behind a hub each device must be full-speed; a low-speed device works only plugged straight into the port. See [USB Mouse, Keyboard and Radio on One Port](../guide/usb-hub.md).
 
-## QRP Labs QMX / QMX+
+## QRP Labs QMX, QMX+ and QDX
+
+All three radios send the same I/Q stream and answer the same kind of CAT commands. The differences are:
+
+| | QMX / QMX+ | QDX |
+|---|---|---|
+| **USB connector** | USB-C | USB-B |
+| **Display and controls** | Yes (a QMX+ can be built without) | No, one LED |
+| **Second USB serial port** (Radio menus) | Yes | No |
+| **Transmit audio** | Tone commands or USB audio | USB audio from the Tab5 |
+| **Power and SWR over CAT** | Yes | No |
+| **Clock over CAT** | Yes | No |
+
+See [Supported radios](../guide/radios.md) for what each radio can do.
 
 ### USB Audio (UAC)
 
@@ -31,7 +44,7 @@
 - **Protocol**: Kenwood-style commands (FA, MD, FW, TX, RX, PC, SW, etc.)
 - **Format**: Command; (terminated with semicolon)
 
-### CAT Commands (Reference)
+### CAT Commands (QMX reference)
 
 | Command | Query | Set | Notes |
 |---|---|---|---|
@@ -46,7 +59,7 @@
 | **TM** | `TM;` -> `TM123000;` | — | Time (hhmmss, query only) |
 | **VN** | `VN;` -> `VN1_03_002QMX;` | — | Firmware version (query only) |
 
-### SSB Filter Control (Special)
+### SSB Filter Control (QMX)
 
 The QMX menu-manager controls SSB filter via:
 
@@ -54,19 +67,25 @@ The QMX menu-manager controls SSB filter via:
 - **`MMSSB|Bandwidth=<hz>;`** — apply live filter
 - Both must be set to the same value for a clean change
 
-See [CLAUDE.md](https://github.com/SteffenLav/qmx-panadapter/blob/main/CLAUDE.md#ssb-filter-bandwidth-needs-three-coordinated-writes-the-hard-won-recipe) for the full recipe.
+See [CLAUDE.md](https://github.com/SteffenLav/QRP-Atlas/blob/main/CLAUDE.md#ssb-filter-bandwidth-needs-three-coordinated-writes-the-hard-won-recipe) for the full recipe.
 
 ## Cables
+
+![Cables between the Tab5 and a QMX](../img/connect-qmx.png)
+
+![Cables between the Tab5 and a QMX+](../img/connect-qmx-plus.png)
+
+![Cables between the Tab5 and a QDX](../img/connect-qdx.png)
 
 ```qmxdiagram
 type: flow
 title: What plugs into what
 node: antenna - to the RADIO, never to the Tab5
-node: QMX / QMX+ - the receiver and the PA. Everything on the air happens here
+node: QMX, QMX+ or QDX - the receiver and the PA. Everything on the air happens here
 node: ONE USB cable carries both services
-branch: USB-A at the Tab5, which is the HOST, to USB-C at the radio
+branch: USB-A at the Tab5, which is the HOST, to USB-C at a QMX or USB-B at a QDX
 branch: data lines required - a charge-only lead looks plugged in and does nothing
-branch: 3 m or less. It also carries 5 V to the radio, which is optional
+branch: 3 m or less. The radio has its own supply, 9 V or 12 V as built
 node: M5Stack Tab5 - spectrum, waterfall, decoding and the web UI
 branch: CAT commands out, I/Q audio back, over that same cable
 branch: separately powered from USB-C, 5 V at 2 A minimum
@@ -76,14 +95,14 @@ note: dim | nothing RF reaches the Tab5. It only ever sees audio and text over U
 
 **One cable does two jobs.** The same USB lead carries the CAT commands out and the
 I/Q audio back — there is no second cable and no audio lead. The Tab5 is the **host**,
-so it is USB-A at the Tab5 end and USB-C at the radio, and a charge-only lead will
+so it is USB-A at the Tab5 end. The radio end is USB-C on a QMX or QMX+ and USB-B on a QDX, and a charge-only lead will
 look plugged in and do nothing.
 
-### Tab5 <- QMX (USB Audio + CAT)
+### Tab5 <- radio (USB Audio + CAT)
 
-- **Type**: USB-A (Tab5 host) -> USB-C (QMX)
+- **Type**: USB-A (Tab5 host) -> USB-C (QMX, QMX+) or USB-B (QDX)
 - **Data lines**: Required (not charge-only)
-- **Power**: Carries 5 V to QMX (optional; QMX can be separately powered)
+- **Power**: The radio needs its own supply, 9 V or 12 V as built
 - **Cable quality**: 3 m or less recommended (signal integrity)
 
 ### Tab5 <- Power
@@ -98,6 +117,7 @@ Band coverage depends on which radio you have:
 
 - **QMX+** — full **160 m through 6 m** coverage.
 - **QMX** — ships in fixed band-group builds (for example 80/60/40/30/20 m, or 60/40/30/20/17/15 m, or 20/17/15/12/10 m). A given QMX only covers the bands it was built for, not the whole range below.
+- **QDX** — 80/60/40/30/20 m, or 20/17/15/12/11/10 m. A **QDX-M** covers one band. Set the version in the drawer under **QDX model**; the Tab5 does not transmit on 11 m.
 
 The panadapter works on whichever bands your radio supports:
 
@@ -115,7 +135,7 @@ The panadapter works on whichever bands your radio supports:
 | **10 m** | 28.0–29.7 MHz | — |
 | **6 m** | 50–54 MHz | QMX+ only |
 
-The Tab5 panadapter shows roughly a **48 kHz span** (±24 kHz around the VFO) by default, narrowing as you zoom in. This is the full bandwidth of the QMX's 48 kHz IQ audio stream over USB.
+The Tab5 panadapter shows roughly a **48 kHz span** (±24 kHz around the VFO) by default, narrowing as you zoom in. This is the full bandwidth of the radio's 48 kHz IQ audio stream over USB.
 
 ## Power Consumption
 
@@ -136,7 +156,14 @@ The Tab5 panadapter shows roughly a **48 kHz span** (±24 kHz around the VFO) by
 | **Receive** | ~80 mA | At 12 V |
 | **Transmit** (5 W) | ~0.7 A @ 12 V<br>~1.0–1.1 A @ 9 V | A lower supply voltage draws more current for the same RF output |
 
-Running both devices in the field: a Tab5 (2500 mAh internal) plus a small external battery for the QMX gives roughly 2–3 hours of active FT8 operation — the Tab5's display and CPU dominate the total draw, not the radio.
+### QDX
+
+| State | Current | Notes |
+|---|---|---|
+| **Receive** | ~100 mA | QRP Labs figure |
+| **Transmit** (5 W) | ~1.0–1.1 A @ 9 V<br>~0.7 A @ 13 V | QRP Labs figures |
+
+Running both devices in the field: a Tab5 (2500 mAh internal) plus a small external battery for the radio gives roughly 2–3 hours of active FT8 operation — the Tab5's display and CPU dominate the total draw, not the radio.
 
 ### RF Power Output
 
@@ -147,9 +174,11 @@ Both the QMX and QMX+ are **5 W-class** transmitters delivering roughly **3–5 
 
 Both radios are the same 5 W power class — the QMX+ differs by covering more bands (full 160 m–6 m), not by transmitting more power.
 
+QRP Labs gives the **QDX** as 5 W at 9 V, or 4–5 W when built for 12 V, with less on the higher bands (about 3.5–4 W on 10 m). The Tab5 cannot read the power of a QDX.
+
 ## Antennas
 
-The QMX/QMX+ uses a **50 Ω coaxial antenna connector** (SMA or BNC depending on model).
+All the radios use a **50 Ω coaxial antenna connector** (BNC on a QDX; SMA or BNC on a QMX, depending on model).
 
 Recommended antennas:
 - **Dipole** (1/2 wave) — best all-round performance
@@ -157,7 +186,7 @@ Recommended antennas:
 - **Vertical** (1/4 wave + radials) — omnidirectional
 - **Magnetic loop** (small, tuned) — RFI rejection, low noise
 
-Both are 5 W-class radios (≈3–5 W — see [RF Power Output](#rf-power-output) above) — a good antenna and low SWR matter at these QRP power levels.
+All are 5 W-class radios (≈3–5 W — see [RF Power Output](#rf-power-output) above) — a good antenna and low SWR matter at these QRP power levels.
 
 ---
 

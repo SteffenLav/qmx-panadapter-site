@@ -1,16 +1,20 @@
 # SSB voice messages and the receive recorder
 
-Both features need the **SD card**. Both are in the **Audio Settings** window (from the drawer).
+Both features need the **SD card**. Both are on the **Listen** tab of the **Audio** window (tap the S-meter).
 
 ---
 
 ## Voice messages (SSB)
+
+Voice messages need a **QMX or QMX+**. A QDX cannot send them. The receive recorder works with every radio.
 
 The Tab5 stores **four voice messages** and sends them on the air in **USB or LSB**. The four slots are named **CQ**, **Report**, **QRZ** and **73**. Each message can be up to **30 seconds** long. The files are WAV files in `qmx-panadapter/voice` on the SD card.
 
 The Tab5 has no microphone input for this. You add the messages on the **web page**.
 
 ### Add a message
+
+![The Voice messages window on the web page, with four empty slots](../img/web-voice-messages.png)
 
 1. Open the web page. In the menu, tap **Voice messages (SSB)**.
 2. For a slot, tap **Record** or **File**.
@@ -23,7 +27,7 @@ The Tab5 has no microphone input for this. You add the messages on the **web pag
 - **Listen** plays the message on the Tab5 speaker, not on the radio. It needs RX audio to be on. If it is off, the Tab5 says *Speaker not available - turn RX audio on*.
 - **SEND** keys the radio and sends the message. The level is set so that the peak is -6 dBFS. The slot shows **ON AIR** while it runs.
 - **STOP TX** ends the over. A stop is never refused. Closing the Tab5 window also stops the over.
-- On the Tab5, the **Voice TX** button in Audio Settings opens a window with the same four rows (**Listen** and send). Messages are added on the web page only.
+- On the Tab5, the **Voice TX** button in the Audio window opens a window with the same four rows (**Listen** and send). Messages are added on the web page only.
 
 ### When the Tab5 refuses
 
@@ -47,7 +51,7 @@ API: `{"action":"voice"}` reports the slots. `{"action":"voice","send":1}` sends
 
 The recorder writes the audio you hear to the SD card.
 
-- **Start and stop:** in Audio Settings, tap **Record**. The button turns red and reads **Stop rec** while it records. Tap it again to stop. The Tab5 says *Recording saved*. Without an SD card it says *Cannot record: no SD card*.
+- **Start and stop:** in the Audio window, tap **Record**. The button turns red and reads **Stop** while it records. Tap it again to stop. The Tab5 says *Recording saved*. Without an SD card it says *Cannot record: no SD card*.
 - **File:** `qmx-panadapter/rec/REC_<date>_<time>.wav`, 12 kHz, mono, 16 bit.
 - **What it records:** the demodulated audio after the mode filter, AGC and limiter, the same audio as the speaker and the browser get. It does not need the speaker, and the speaker can be muted.
 - **Slow card:** the recorder keeps a 10-second buffer. If the card is too slow, samples are dropped and counted.

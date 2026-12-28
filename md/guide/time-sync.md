@@ -2,6 +2,11 @@
 
 FT8 requires accurate UTC time — within ±1 second of the real thing. The panadapter syncs time from multiple sources in priority order.
 
+!!! note "With a QDX"
+    A QDX has no clock and no GPS, so every source below that names the QMX does
+    not apply. Use WiFi, a GPS unit on the Tab5, the Tab5's own clock or FT8
+    sync. The Tab5's own clock (RTC) keeps time without a network.
+
 ### 1. Time Sources (Priority Order)
 
 ```qmxdiagram
@@ -391,6 +396,8 @@ This alignment is **automatic** — you don't configure slots. But **time accura
 
 **Tap the UTC clock** on the bottom bar, or open **Radio -> GPS Stats** in the drawer, and
 the Tab5 draws what the GPS receiver can see:
+
+![The sky view: satellites by bearing and elevation](../img/gps-sky-view.png)
 
 - A **sky view** - the satellites in use plotted by bearing and elevation, with elevation
   rings and the compass axes drawn behind them

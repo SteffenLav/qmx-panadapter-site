@@ -7,7 +7,7 @@
 | `main.c` | app_main, task launch, orchestration |
 | `display/` | display driver, BSP init, LCD + touch |
 | `ui/` | LVGL widgets, spectrum/waterfall canvases, FT8 screen |
-| `cat/` | USB CDC-ACM CAT polling, QMX control |
+| `cat/` | USB CDC-ACM CAT polling, QMX and QDX control |
 | `audio/` | USB UAC consumer (core 0, polling mode) |
 | `dsp/` | FFT, spectrum, I/Q balance, CW demod |
 | `ft8_tx.c` | FT8 TX engine, arm/run/abort, tone finder |
@@ -32,7 +32,7 @@
 ```qmxdiagram
 type: flow
 title: From the radio to the screen
-node: QMX USB audio - 48 kHz, 24-bit I/Q
+node: USB audio from the radio - 48 kHz, 24-bit I/Q
 node: audio_task - core 0, polling
 branch: I/Q balance correction, per sample
 branch: DC blocker
@@ -115,7 +115,7 @@ note: dim | the FFT window is selectable in the drawer: Blackman-Harris, Hann or
 Details worth knowing, each of them load-bearing:
 
 - **FFT** — 1024-point complex. The **esp-dsp ANSI fallback** is used deliberately: the PIE/vector build crashes under sustained WebSocket load on this silicon.
-- **IF offset** — the QMX presents I/Q at **+12 kHz**, so the spectrum, waterfall *and* S-meter all shift bin selection by `n_bins/4` to put the VFO signal at the visual centre. Miss that shift and the S-meter reads the DC/LO spike instead of the signal.
+- **IF offset** — the radio presents I/Q at **+12 kHz**, so the spectrum, waterfall *and* S-meter all shift bin selection by `n_bins/4` to put the VFO signal at the visual centre. Miss that shift and the S-meter reads the DC/LO spike instead of the signal.
 - **DC blocker** — a one-pole IIR on the I/Q stream, ahead of the FFT.
 - **Spectrum smoothing** — per-bin EMA, α = 0.4 by default and adjustable in the
   drawer. ⚠ The drawer and the web form show **smoothing percent = 100 − α×100**
@@ -243,4 +243,4 @@ If samples run short before the boundary, DSP zero-pads the rest. This keeps the
 
 ---
 
-**Next:** Read [CLAUDE.md](https://github.com/SteffenLav/qmx-panadapter/blob/main/CLAUDE.md) for the detailed quirks and critical knowledge, or contribute via [Contributing](contributing.md).
+**Next:** Read [CLAUDE.md](https://github.com/SteffenLav/QRP-Atlas/blob/main/CLAUDE.md) for the detailed quirks and critical knowledge, or contribute via [Contributing](contributing.md).

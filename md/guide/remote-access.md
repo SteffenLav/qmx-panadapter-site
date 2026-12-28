@@ -16,6 +16,8 @@ Two tunnels are worth your time:
 Either one runs on something else in the house — a Raspberry Pi, a PC that is
 on anyway, or a router that supports it. The Tab5 cannot run a tunnel itself.
 
+![A phone or laptop reaches the Tab5 through an encrypted tunnel to a computer at home](../img/remote-access.png)
+
 ## Why there is no login
 
 A password is only as private as the link it crosses. The Tab5 serves plain

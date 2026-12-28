@@ -2,23 +2,38 @@
 
 Swipe in from the right edge to open the settings drawer. All settings are saved automatically.
 
-The top two buttons are not settings but the two ways into help: **User Manual**, which
+Two cards are not settings but the two ways into help: **User manual**, which
 opens this guide at the chapter for the screen you came from, and **Need guidance?**,
 which lists symptoms and questions in plain words. See [Getting Help](../getting-help.md).
 
+## Pages and favourites
+
+Buttons on the left side select a page: **Favourites**, **Audio**, **Display**, **Network**,
+**Radio**, **Station** (it shows your callsign), **System** and **Transmit**. On an FT8, CW
+or WSPR page there is also a page for that mode. The settings are on cards.
+
+Tap the star on a card to put it on **Favourites**. Hold a card there and drag it to change
+the order.
+
+![The settings drawer, Favourites page](../img/drawer-favourites.png)
+
+![The settings drawer, Station page](../img/drawer-station.png)
+
 ## Basic and Advanced
 
-The drawer is grouped under headings — **Station**, **Device**, **Radio**, **Network**,
-**Display**, **FT8**, **WSPR** and **Spectrum** — and the button beside the **Settings**
-title chooses how much of it you see. It reads **BASIC** or **ADVANCED**; tapping it
+The button at the top chooses how much of each page you see. It reads **BASIC** or **ADVANCED**; tapping it
 swaps between them. (It said EXPERT until v1.10.0, which described the reader rather
 than the contents.)
 
 Advanced holds everything. Basic holds the sections an operating session actually
-reaches — Activation, QMX volume, RF gain, SWR protection, Antenna Tune, WiFi setup,
+reaches — Activation, Listen, Sound, output power, SWR protection, Antenna Tune, WiFi setup,
 Display brightness, and the FT8 group's distance and reporting options, plus the four
 WSPR sections when you are on the WSPR page. That is what Basic is *for*: it is the
 operating set, not a beginner mode. Nothing is lost in Basic; it is only hidden.
+
+**With a QDX connected, the sections it cannot use are greyed**, for example SWR
+protection, output power and Radio menus. Tap one and the Tab5 says why. They work again
+when a QMX is connected.
 
 **Which sections appear in which view is yours to set** (v1.10.0). In the web UI, open
 **Settings** and click **Tab5 config** next to Save: every section in the Tab5's drawer
@@ -26,6 +41,10 @@ is listed in drawer order with a **Basic** and an **Advanced** tick. A section c
 both, in one, or in neither — neither being a legitimate answer meaning you never want
 to see it. It is deliberately edited from the browser rather than from the Tab5, so it
 stays out of the way of anyone who just wants to operate.
+
+The **Favourite** column is the same as the star on a card in the drawer: a ticked
+section is on the **Favourites** page, also when Basic and Advanced are both unticked.
+To change the order, hold a card on the Favourites page and drag it.
 
 A firmware update that adds a new setting **shows** it rather than hiding it behind a
 layout you saved before it existed — the device records which sections were known when
@@ -37,9 +56,21 @@ it is a preference about the menu, not a station or radio setting.
 
 ## Radio
 
-These reach the QMX itself over the CAT link.
+![Settings, Radio page](../img/drawer-radio.png)
 
-**QMX volume** — the radio's own AF gain, in decibels, the same number the QMX shows on
+*The Radio page with Advanced on.*
+
+These reach the radio itself over the CAT link. On a **QDX** the entries it cannot use are
+greyed: Radio AF gain, RF gain, CW transmit offset, QSK, CW profiles, RIT, TX power,
+Calibrate Power, [SWR sweep](#swr-sweep), SWR protection, **Let me use the QMX menus** and
+**Radio menus**. See [Supported radios](radios.md).
+
+**QDX model (transmit bands)** — shown only with a QDX. Select the version you have: **QDX
+80-20 m**, **QDX 20-10 m** or a single-band **QDX-M**. The radio cannot report its version,
+and the Tab5 refuses to transmit on a band that the radio has no filter for. Receive is not
+limited. The default is QDX 80-20 m. In the browser it is under **Radio & display**.
+
+**Radio AF gain** (Audio page → **Listen**) — the radio's own volume, in decibels, the same number the QMX shows on
 its LCD when you click its volume knob. Read back from the radio when you open the
 drawer, so it agrees with the rig even if you last changed it there.
 
@@ -49,7 +80,7 @@ independently of the volume above. Shown in Panadapter and CW modes only.
 The QMX leaves the factory with its sidetone set **Relative**, which means the main
 volume control moves the received audio *and* your keying monitor together. If you
 want the receive audio down and your own monitor up — for headphones on the radio and
-earbuds on the Tab5, say — tick **Independent of QMX volume** and then set the level.
+earbuds on the Tab5, say — tick **Independent of Radio AF gain** and then set the level.
 
 Both values live in the radio's own configuration memory, not on the Tab5, and the row
 reads them back from the radio. The level is sent once when you let go of the slider,
@@ -96,7 +127,7 @@ display** — the radio just shows the mode name. If you want to know the
 delay a Custom mode is actually using in milliseconds, read it from this row
 rather than the radio's own screen.
 
-**QMX RF gain** — the per-band RF gain from the radio's Band Configuration, 0–99 dB
+**QMX RF gain** (Audio page → **Listen**) — the per-band RF gain from the radio's Band Configuration, 0–99 dB
 (the QMX default is 54). ⚠ **Measured 2026-10-27: changing it does not move the
 spectrum or the audio** — 54 dB out shifted the noise floor 0.06 dB. The radio
 accepts the value and reads it back, but it does not reach the I/Q stream the Tab5
@@ -115,7 +146,7 @@ soon as the radio replies. It writes when you let go of the slider, not
 while you drag, because this is stored configuration rather than a session setting.
 Changing it moves the noise floor, so the flat-spectrum reference is re-learned.
 
-**Show decoded CW** — the line along the bottom of the panadapter carrying the Morse the radio is decoding, in CW/CW-R. On by default. The QMX does the decoding itself, so switching this off frees no processing — only the screen space; see the Decoded CW section of the [Panadapter](panadapter.md) guide for what the line shows and how the noise is filtered. The same setting is in the browser under **Radio & display**.
+**Show decoded CW** — the line along the bottom of the panadapter carrying the Morse the radio is decoding, in CW/CW-R. On by default. A QMX does the decoding itself, so switching this off frees no processing — only the screen space. With a QDX the Tab5 decodes; see the Decoded CW section of the [Panadapter](panadapter.md) guide for what the line shows and how the noise is filtered. The same setting is in the browser under **Radio & display**.
 
 **CW profiles** — a CW centre frequency together with the filter widths to offer
 with it, so a setup you use often is one tap rather than two menus on the radio
@@ -194,9 +225,9 @@ Tune are both refused rather than keying a radio you are holding.
 
 **Radio menus** — the QMX's own menu system on the Tab5's screen, so you do not have to
 reach the radio at all. Unlike the button above it, this does **not** stop the panadapter:
-it uses the radio's *second* USB serial port, so CAT keeps running while you are in the
-menus. You have to switch that port on once, on the radio — System config -> GPS & Ser.
-ports -> USB serial ports -> 2. For a QMX+ with no control panel this is the only way into
+it uses the radio's *second* USB serial port, so the spectrum keeps running while you are in
+the menus. The Tab5 pauses its CAT polling until you close them. You have to switch that port
+on once, on the radio — Configuration -> System config -> GPS & Ser. ports -> USB serial ports -> 2. For a QMX+ with no control panel this is the only way into
 its menus. See [Radio Menus](radio-menus.md).
 
 ## Operator Info
@@ -208,6 +239,8 @@ its menus. See [Radio Menus](radio-menus.md).
 ## WiFi
 
 Tap **WiFi setup** in the settings drawer to open the WiFi window.
+
+![The settings drawer, Network page](../img/drawer-network.png)
 
 **WiFi On/Off** — the WiFi icon button in the WiFi window (shown with a diagonal red slash when off). Toggling it takes effect immediately — off disconnects and stays off; on reconnects right away. Turning WiFi off is useful for field operation (no WiFi overhead, extended battery life).
 
@@ -256,9 +289,11 @@ which also covers setting the seconds — the part that matters with no WiFi and
 
 ## Display
 
+![The settings drawer, Display page](../img/drawer-display.png)
+
 **Flip 180°** — Invert the display for upside-down mounting or cable routing.
 
-**QMX volume** — The radio's own AF gain, **in decibels: the same number the QMX shows on its own LCD**, not a percentage. Available in both Panadapter and FT8 modes. It reads the radio back each time you open the drawer, so if you turn the volume with the rig's own knob the slider follows instead of disagreeing with it. This exists mainly for QMX+ builds with no control panel, where there is no volume knob at all (Randy N4OPI's request). Nothing is sent to the radio until you move the slider, so switching on can never change your volume unexpectedly.
+**Radio AF gain** (Audio page → **Listen**) — The radio's own volume, **in decibels: the same number the QMX shows on its own LCD**, not a percentage. Available in both Panadapter and FT8 modes. It reads the radio back each time you open the window, so if you turn the volume with the rig's own knob the slider follows instead of disagreeing with it. This exists mainly for QMX+ builds with no control panel, where there is no volume knob at all (Randy N4OPI's request). Nothing is sent to the radio until you move the slider, so switching on can never change your volume unexpectedly.
 
 The slider runs 0–50 dB rather than the QMX's full 0–199 dB protocol range, so the useful part of the travel is not crammed into a couple of centimetres. 50 dB is Randy N4OPI's figure from a real radio with the antenna connected — an earlier "not loud enough" reading turned out to have been taken with the antenna off, where the missing loudness was band noise, not gain. If you turn the radio past 50 dB with its own knob the slider knob sits at the end of its travel, but the number still shows the radio's true dB — it has to agree with the LCD.
 
@@ -372,10 +407,12 @@ upper limit was 500 Hz low, which made the correct WSPR frequency look illegal.
     the web page is checked too: outside the band, or with no IARU region set,
     it is refused with a `CW not sent:` message and any queued text is dropped.
 
-    A **paddle or key connected to the QMX is not checked**. The radio keys
+    A **paddle or key connected to a QMX is not checked**. The radio keys
     itself there, and the Tab5 is not in that path.
 
 ## Battery Care
+
+![The settings drawer, System page](../img/drawer-system.png)
 
 **Charge Limit** — Optionally stop charging once the battery reaches a set percentage (default **80%**), to reduce long-term wear on the pack. Enable it and choose the target in the settings drawer; charging restarts automatically if the level later falls well below the target (5% hysteresis). Leave it off to always charge to 100%.
 
@@ -492,7 +529,7 @@ the AGC rides the wanted note instead of the hiss either side of it — which is
 most of what makes a peak filter feel like it works.
 
 ⚠ **It is not a second IF filter.** The radio's own CW filter still decides what
-reaches the Tab5, so a strong signal 300 Hz away still works the QMX's AGC even
+reaches the Tab5, so a strong signal 300 Hz away still works the radio's AGC even
 when you cannot hear it. What this does is pull the wanted note forward out of
 the band noise.
 
@@ -571,7 +608,7 @@ and the control was not reachable from the WSPR page at all.
     operator switches the Tab5 had and the web page did not.
 
     ⚠ From the browser, **Audio source** is stored and takes effect at the next
-    restart; on the Tab5 the Audio Settings window restarts for you.
+    restart; on the Tab5 the Audio window restarts for you.
 
 **Band-plan region** — Sets which region's band plan drives the coloured CW/Digi/Phone strip along the bottom of the screen. **Auto** derives it from your grid square; you can also force Region 1/2/3.
 
@@ -579,9 +616,9 @@ and the control was not reachable from the WSPR page at all.
 
 ## Bluetooth mouse and keyboard
 
-A Bluetooth mouse works **while the QMX is plugged in** and needs no cable. A USB
-mouse and a USB keyboard can do the same through a **USB hub**, with the QMX on the
-same hub: see [USB Mouse, Keyboard and QMX on One Port](usb-hub.md) for what to buy
+A Bluetooth mouse works **while the radio is plugged in** and needs no cable. A USB
+mouse and a USB keyboard can do the same through a **USB hub**, with the radio on the
+same hub: see [USB Mouse, Keyboard and Radio on One Port](usb-hub.md) for what to buy
 and how to connect it.
 
 For anyone operating with cold or unsteady hands, that is the point: every menu,
@@ -747,7 +784,7 @@ only place RBN skimmers more precisely.
 
 **Field Day Mode** — ARRL Field Day mode (on/off, class, section).
 
-**Simulation Mode** — Practice QSOs with six phantom stations — no QMX needed at all, radio never keyed (red breathing border on screen). The same setting appears in the WSPR drawer as **Test station (simulation)** and in the web UI as **Simulation mode (practice)**; all three are one flag and move together. See [FT8 Transmit](ft8-tx.md#4-ft8-simulation-mode-practice-qsos).
+**Simulation Mode** — Practice QSOs with six phantom stations — no radio needed at all, radio never keyed (red breathing border on screen). The same setting appears in the WSPR drawer as **Test station (simulation)** and in the web UI as **Simulation mode (practice)**; all three are one flag and move together. See [FT8 Transmit](ft8-tx.md#4-ft8-simulation-mode-practice-qsos).
 
 **Fast pounce (early decode)** — On by default. Decodes surface ~1.8 s *before* the slot boundary (WSJT-X style), so a fresh CQ can be answered in the very next slot and mid-QSO replies land on the beat. Trade-off: the capture window closes early, so a station transmitting late in the slot can occasionally be missed. ⚠️ *Not yet A/B-verified on a live band — if your decodes-per-slot drop with it on, turn it off and please report your numbers.*
 
@@ -770,7 +807,7 @@ What is sent, over the internet only and **never on the air**: your callsign and
 
 It does nothing at all until both your **callsign and grid** are set, and it is disabled outright in **Simulation Mode**, so practice contacts can never reach the public map. Uncheck this box to switch it off entirely.
 
-> The first report goes out 5–5½ minutes after switching on, so nothing appears immediately. To check it is working, look for **QMX Panadapter** under "Software in use" at [pskreporter.info/cgi-bin/pskstats.pl](https://pskreporter.info/cgi-bin/pskstats.pl).
+> The first report goes out 5–5½ minutes after switching on, so nothing appears immediately. To check it is working, look for **QRP-Atlas** under "Software in use" at [pskreporter.info/cgi-bin/pskstats.pl](https://pskreporter.info/cgi-bin/pskstats.pl).
 
 **Band hopping (FT8/FT4)** *(v2.2.0)* — Shown on the FT8 and FT4 pages. **Choose bands...** opens the band picker: tick two or more bands and the Tab5 moves between them, with a stay time and a CQ period per stay. CQ and auto-answer go with it, so it transmits on every ticked band. See [Band hopping](ft8-tx.md#band-hopping-ft8-and-ft4-v220).
 
@@ -1028,6 +1065,8 @@ browser, or a card reader) and restore it with **ADIF restore ↑**.
 
 *The drawer now lists the station sections in this order: **Activation (POTA, SOTA etc...)**, **Log a contact**, **Callsign & Grid square**, **Web radio**.*
 
+![The Activation window](../img/activation.png)
+
 When you are activating a park, a summit, a nature reserve or a castle, every
 contact you make has to be logged as belonging to **that reference** — it is
 what the programme reads to credit the activation, for you and for the people
@@ -1109,7 +1148,61 @@ single reference, so you get that park's log rather than your entire file.
 
 ---
 
+## SWR sweep
+
+An SWR sweep draws a graph of the SWR across a band. It shows where the antenna is resonant and
+how much of the band you can use. It needs a **QMX or QMX+ with firmware 1.04 or newer**. A QDX
+does not measure SWR, so the button is greyed.
+
+!!! warning "The sweep transmits"
+    The radio sends a short carrier at every point, 1.5 seconds each at the longest. Connect
+    the antenna first, and listen that the range is free.
+
+**To start it on the Tab5:** open the settings drawer → **Transmit** → **Antenna Tune**, then tap **SWR sweep**.
+In the browser, open **Radio ▲** at the bottom and select **SWR sweep**.
+
+1. Select the **Band**. Only the bands that your radio has are offered. The window opens on the
+   band you are on.
+2. Select the **Range**: **All**, **CW**, **Digi** or **Phone**. To set your own range, tap
+   **From** or **To** and type the frequency.
+3. Leave **Step** on **auto**, or select your own. A smaller step gives more points and takes
+   longer. The maximum is 61 points.
+4. Press **Start sweep**. One point takes about 2.5 seconds, so 20 points take about 50 seconds.
+
+The Tab5 speaker is muted during the sweep. At the end the radio goes back to the frequency and
+mode you had before.
+
+**To stop it**, press **Stop**. Closing the window on the Tab5 also stops the sweep. In the
+browser, closing the panel stops a sweep that you started there.
+
+![SWR sweep window with a finished sweep of the 20 m band](../img/swr-sweep.png)
+
+*The measurements in this picture are example data.*
+
+**How to read the graph:**
+
+- The line above the graph gives the **best SWR** and its frequency. On the Tab5 it also gives the
+  range around it that is under your SWR protection limit.
+- The dashed horizontal line is that limit. It is only a line in the graph: **SWR protection does
+  not stop a sweep**. With SWR protection set to Off there is no line.
+- Tap a point to read its frequency and SWR.
+- **Tune here** sets the radio to the point you tapped, or to the best point if you tapped none.
+  It does not transmit.
+- A gap in the graph is a point where the radio gave no reading.
+
+| Message | What to do |
+|---|---|
+| **Set the IARU region first** | Select the region in the settings drawer, or let the GPS set your grid. The Tab5 does not transmit before it knows your band limits |
+| **No power reading. Is this a band your radio covers?** | The radio gave no output at three points in a row. Select a band that the radio is built for |
+| **A transmission is armed or running** | Stop FT8, FT4, WSPR, RTTY or SSTV transmit first |
+| **Radio released - take it back first** | End **Let me use the QMX menus** |
+
+---
+
 ## SWR protection
+
+SWR protection needs a **QMX or QMX+**. A QDX does not measure SWR, so nothing protects its
+finals from a bad antenna: check the antenna with a meter first.
 
 While transmitting, the QMX reports its SWR back over the control link. If the
 reading reaches the limit you set here the transmitter is **latched off** —
@@ -1117,6 +1210,8 @@ nothing will transmit again until you clear it by tapping the red warning on the
 FT8 screen.
 
 Choose **Off, 2.0:1, 2.5:1, 3.0:1 or 4.0:1**. The default is **3.0:1**.
+
+![The Transmit page of the drawer with the SWR protection card](../img/drawer-transmit.png)
 
 This is one station-wide setting and one latch. A bad antenna is a fact about
 your station, not about the mode you happened to be using, so a trip in WSPR
@@ -1183,6 +1278,8 @@ Reporter requests.
 FT8, FT4 and JS8 log themselves — every field is exchanged, so there is nothing
 to type. **CW and phone are not like that**, and until now there was no way to
 get them into the log at all *(Gyula HA3HZ, Brian KB9WFS)*.
+
+![The Log a contact window](../img/log-a-contact.png)
 
 Open the settings drawer and tap **Log a contact (CW/SSB)**, or use keyboard
 shortcut **26**. On the Panadapter page, the **Log** button at the top right of

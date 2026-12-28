@@ -1,8 +1,12 @@
 # Panadapter
 
-The panadapter is your primary view — a real-time spectrum analyser and waterfall for the QMX.
+The panadapter is your primary view — a real-time spectrum analyser and waterfall for the radio.
 
 ### 1. Layout
+
+![Panadapter on 20 m CW](../img/panadapter-20m-cw.png)
+
+*20 m CW at zoom x2. The decoded CW text runs across the waterfall.*
 
 ```qmxdiagram
 type: stack
@@ -14,7 +18,7 @@ row: 370 Waterfall | newest row at the top, SDR gradient
 row: 22 Band-plan strip | CW / Digi / Phone segments, with the visible span marked
 row: 36 Status bar | battery (tap: Power off / Restart), UTC clock, WiFi
 note: amber | the VFO cursor sits at the dial frequency; in USB the passband tint runs upward from it, in LSB downward
-note: dim | in a digital mode the tint spans 150-3200 Hz, the QMX's one fixed digital filter (corrected in v1.8.3)
+note: dim | in a digital mode the tint spans 150-3200 Hz, the one fixed digital filter (corrected in v1.8.3)
 ```
 
 
@@ -29,7 +33,7 @@ WiFi indicator with the network name and IP address.
 | **SD** (green dot) | A card is mounted and **writes are reaching it** — something landed in the last 90 seconds (see [Settings](../guide/settings.md)) |
 | **SD** (yellow dot) | A card is mounted but **nothing has been written lately**. Either there is genuinely nothing to write, or writes are failing — see [Troubleshooting](../reference/troubleshooting.md) |
 | **SD** (grey dot, struck through) | No card in the slot. Not an error |
-| `UTC(GPS)` / `UTC(NTP)` / `UTC(FT8)` / `UTC(FT4)` | The time source **currently** in charge — GPS-disciplined QMX, WiFi/SNTP, or FT8/FT4 offline sync (RTC / manual show as `UTC(RTC)` / `UTC(MAN)`) |
+| `UTC(GPS)` / `UTC(NTP)` / `UTC(FT8)` / `UTC(FT4)` | The time source **currently** in charge — a QMX with GPS, WiFi/SNTP, or FT8/FT4 offline sync (RTC / manual show as `UTC(RTC)` / `UTC(MAN)`) |
 | Firmware version | Currently flashed firmware version |
 | WiFi fan icon | Link strength, at the right-hand end with the network name and IP address. The dot alone means a weak link (above 25 %), plus the first bow above 50 %, plus the second above 80 %; all three faint means connected but very weak, or `off`. From v1.3.4 this replaces the old `-NN dBm` figure — the width went to the network name, which is far more often too long to fit |
 
@@ -108,6 +112,8 @@ something to leave unsaid on screen.
 The gold line goes on marking the **dial** — which is where you transmit — so seeing both
 lines at once tells you transmit has not followed your receiver. Tuning anywhere by any
 means clears RIT, on the assumption that you have moved on.
+
+The PSK31/63, RTTY and Olivia pages have no RIT button. AFC follows the other station there.
 
 While RIT is armed, taps use a 10 Hz grid whatever the mode. The normal grid above exists
 to land the dial on a tidy frequency; RIT is a fine adjustment onto one caller's tone, and
@@ -237,13 +243,17 @@ Tap any item to open its selector:
 | Item | Purpose |
 |---|---|
 | **14.074** | Frequency. Tap to open the frequency keypad. |
-| **USB** | Mode. Tap to open the picker: USB, LSB, CW, DiGi — plus **AM** once the connected QMX reports 1.04 or newer firmware. |
+| **USB** | Mode. Tap to open the picker: USB, LSB, CW, DiGi — plus **AM** with a QMX on firmware 1.04 or newer, or with a QDX. |
 | **2.5 kHz** | Bandwidth (SSB only). Tap to choose 2.5, 2.7, 2.9, or 3.2 kHz. |
 | **2.5 kHz**, held | **CW-Tune** — a long press puts the dial on the nearest CW signal within ±400 Hz. See [Settings](settings.md#panadapter-zoom). |
-| **S7** | S-meter. Shows received signal strength. Tap it to open the [audio panel](audio.md#the-audio-panel-one-tap-on-the-s-meter). |
+| **S7** | S-meter. Shows received signal strength. Tap it to open the [Audio window](audio.md#the-audio-panel-one-tap-on-the-s-meter). |
 | **1.0x** | Zoom level. Tap to choose x1, x2, x4, x8, x16 or x24. Pinching sets any value in between. |
 
 ### 4. Spectrum & Waterfall
+
+![Panadapter at 7.074 MHz](../img/panadapter-40m-ft8.png)
+
+*The FT8 part of 40 m at zoom x2. The shaded area is the receive passband.*
 
 The **spectrum** shows signal power in dBm (default range −130 to −30 dBm) as a green curve with a dim fill. Each frame is smoothed per-bin with a running average — the **Smoothing** control in the drawer, 60% by default, where 0 is off and higher is smoother — which balances a stable picture against a snappy response to CW keying and SSB attack transients.
 
@@ -253,7 +263,7 @@ finer step for a narrow range. Before this they were fixed at −40 to −120 re
 so any range other than the default was described by labels that did not belong to it
 (found by Samuel W7STF running −118/−13). At the default range the labels are unchanged.
 
-**Each band keeps its own dB range** (from the next release; Samuel W7STF asked). When
+**Each band keeps its own dB range** (from v1.26.2; Samuel W7STF asked). When
 you leave a band, the Min and Max on screen are stored for it; when you come back, they
 are restored, on the Tab5 and in the browser. A band you have not visited yet keeps the
 range you arrive with. Outside the amateur bands the range does not change.
@@ -287,6 +297,8 @@ The **waterfall** runs newest row at the top, in a thermal SDR palette (black ->
 
 Tap the **frequency** on the top bar to open the keypad. Enter frequency in MHz format:
 
+![The frequency keypad](../img/frequency-keypad.png)
+
 - **14.074** for 14.074 MHz
 - **1.832** for 1.832 MHz
 - **14.074.250** for 14,074,250 Hz — a third group is hertz within the kilohertz
@@ -307,15 +319,19 @@ The background behind the keypad is intentionally semi-transparent (40% dim) so 
 
 32 memory channels (4×8 grid), free to hold any frequency/mode — not tied to a band. Each stores frequency, mode, and name. Swipe up from the bottom edge, or tap the bottom grip, to open the memory picker.
 
+![The Memory Channels picker with example channels](../img/memory-channels.png)
+
+**The first time** you open the picker, it shows you how to move a channel: a channel lifts, moves to an empty slot and goes back, and a temporary channel named *Waste-land* goes into the wastebin. Your own channels stay where they are. The demo plays once.
+
 Each slot shows its **label in large text**, with the mode and frequency dimmed beneath. Mode is also colour-coded — CW (blue), DiGi (amber), USB (brick red), LSB (purple) and AM (teal) — so the grid is scannable at a glance without reading every label.
 
 !!! info "New in v1.20.3 — AM can be stored in a memory channel"
 
-    The editor's mode row offered DiGi, USB, LSB and CW only. AM was missing for no reason: the slot could always hold it and recall already sent the right command, there was simply no button. It appears on a QMX running firmware **1.04 or later** — older radios reject the AM mode command, and a channel the radio refuses to recall is worse than no channel. Asked for by Gyula HA3HZ.
+    The editor's mode row offered DiGi, USB, LSB and CW only. AM was missing for no reason: the slot could always hold it and recall already sent the right command, there was simply no button. It appears with a QDX, and on a QMX running firmware **1.04 or later** — older radios reject the AM mode command, and a channel the radio refuses to recall is worse than no channel. Asked for by Gyula HA3HZ.
 
     ⚠ The colours above were wrong in earlier versions of this page: CW was listed as green and DiGi as teal.
 
-**To recall a channel:** Tap it. The QMX retunes immediately.
+**To recall a channel:** Tap it. The radio retunes immediately.
 
 **To create a new channel (empty slot):** Tap the empty slot — the frequency/mode picker opens directly, pre-filled with the current VFO so you can adjust both before naming it. No long-press needed.
 
@@ -323,7 +339,7 @@ Each slot shows its **label in large text**, with the mode and frequency dimmed 
 
 **To move a channel to a different slot:** Long-press and drag it to any empty slot. Release to drop. Only the data moves — the grid positions stay fixed.
 
-**To save the current QMX frequency/mode to a slot:**
+**To save the current frequency/mode to a slot:**
 1. Swipe ↑ to open the memory picker
 2. Long-press the slot you want to overwrite
 3. The current frequency/mode pre-fills the editor — adjust the label if you like, then tap **Save**
@@ -338,6 +354,8 @@ Each slot shows its **label in large text**, with the mode and frequency dimmed 
 
 ### 7. Band Presets
 
+![Band list](../img/band-menu.png)
+
 Tap the **band name** on the top bar to switch between configured bands. The band selector shows:
 
 - **160m, 80m, 60m, 40m, 30m, 20m, 17m, 15m, 12m, 10m, 6m** — standard bands (whichever your radio has configured)
@@ -350,7 +368,7 @@ On radios with many configured bands (QMX+), the picker lays the bands out in **
 
 ### 8. Zoom & Pan
 
-The QMX sends a 48 kHz-wide slice of I/Q, so **×1 shows 48 kHz** centred on the dial. Zooming narrows that window with a true zoom-FFT — you get finer resolution, not a stretched picture.
+The radio sends a 48 kHz-wide slice of I/Q, so **×1 shows 48 kHz** centred on the dial. Zooming narrows that window with a true zoom-FFT — you get finer resolution, not a stretched picture.
 
 The zoom level is displayed on the top bar (e.g. **2.0x**). Tap it to choose a preset:
 
@@ -406,7 +424,7 @@ Switch it off under **Settings -> Radio & display -> Still spectrum**, and the d
 
 ### 10. The Hatched Region
 
-The QMX's local oscillator sits **12 kHz below the dial**. The 48 kHz it delivers therefore covers **dial−36 kHz to dial+12 kHz** — all of it real, but only 12 kHz of it above the frequency you are tuned to.
+The radio's local oscillator sits **12 kHz below the dial** (the Tab5 sets a QDX the same way). The 48 kHz it delivers therefore covers **dial−36 kHz to dial+12 kHz** — all of it real, but only 12 kHz of it above the frequency you are tuned to.
 
 Above dial+12 kHz there is no data, and there never was. That part of the display is drawn **hatched** and does not respond to tapping, on the Tab5 and in the browser alike, with a caption saying why it is empty.
 
@@ -419,7 +437,7 @@ If a signal you want falls into the hatching, tune down or zoom in. The radio ca
 In **CW or CW-R**, a single line along the bottom of the waterfall shows the
 Morse the radio is decoding — on the Tab5 and in the browser alike.
 
-The decoding is not done by the Tab5. **The QMX has its own CW decoder** and
+With a QDX, the Tab5 decodes. With a QMX, the decoding is not done by the Tab5. **The QMX has its own CW decoder** and
 hands the text over the CAT link, so this costs the panadapter nothing: no
 audio processing, no effect on the spectrum, no effect on FT8. It works on QMX
 firmware 1.03 and later — there is nothing to enable on the radio for most
@@ -500,15 +518,15 @@ The **Signal** field in the top bar is a tick-scale bar labelled S1, S3, S5, S7,
 
 The scale is **S9 = −73 dBm**, 6 dB per S-unit below S9 and 1 dB per unit above it.
 
-The reading is the peak level in a ±64-bin window centred on the **IF-shifted VFO bin** — corrected for the QMX's +12 kHz IF offset, so it measures the signal actually under your cursor rather than the DC/local-oscillator spike sitting at the centre of the spectrum. It stays live during FT8 capture.
+The reading is the peak level in a ±64-bin window centred on the **IF-shifted VFO bin** — corrected for the +12 kHz IF offset, so it measures the signal actually under your cursor rather than the DC/local-oscillator spike sitting at the centre of the spectrum. It stays live during FT8 capture.
 
-The bar itself is a readout and holds no peak. Tapping it opens the [audio panel](audio.md#the-audio-panel-one-tap-on-the-s-meter) — the peak-hold line is a **spectrum** control, in the drawer under Smoothing & peak hold.
+The bar itself is a readout and holds no peak. Tapping it opens the [Audio window](audio.md#the-audio-panel-one-tap-on-the-s-meter) — the peak-hold line is a **spectrum** control, in the drawer under Smoothing & peak hold.
 
 ### 13. Settings Drawer
 
 Swipe ← from the right edge to open the settings drawer, or tap the right grip handle.
 
-It is grouped — **Station, Device, Radio, Network, Display, FT8, WSPR, Spectrum** — with a **BASIC / ADVANCED** button at the top. Basic shows what an operating session needs; Advanced holds everything, including the tuning and calibration controls you set once. Which sections sit in which view is yours to change, from the web UI's **Settings -> Tab5 config**.
+Buttons on the left side select the page — **Favourites, Audio, Display, Network, Radio, Station, System, Transmit**, and one for the mode that you use. A **BASIC / ADVANCED** button is at the top. Basic shows what an operating session needs; Advanced holds everything, including the tuning and calibration controls you set once. Which sections sit in which view is yours to change, from the web UI's **Settings -> Tab5 config**.
 
 **Every control, group by group, is documented once in [Settings](settings.md)** — deliberately in one place rather than summarised here as well.
 
