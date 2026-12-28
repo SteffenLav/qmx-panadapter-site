@@ -36,6 +36,13 @@ The QMX, QMX+ and QDX each have two USB interfaces that the Tab5 uses. See [Supp
 
 The Tab5 connects as a **USB host**, receiving both streams over a single USB cable: USB-A to USB-C for a QMX or QMX+, USB-A to USB-B for a QDX. No drivers needed on the Tab5 — they're built into ESP-IDF.
 
+## Where to buy
+
+- **M5Stack Tab5**, with battery (K145) or without (C145): [M5Stack](https://shop.m5stack.com/products/m5stack-tab5-iot-development-kit-esp32-p4), [DigiKey](https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/K145/26740594), [Mouser](https://www.mouser.com/new/m5stack/m5stack-c145-k145-kits/) or [The Pi Hut (UK)](https://thepihut.com/products/m5stack-tab5)
+- **QMX and QDX**, from QRP Labs: [shop.qrp-labs.com](https://shop.qrp-labs.com)
+
+I have no affiliation with these shops.
+
 ## Quick Links
 
 - **[GitHub Repository](https://github.com/SteffenLav/QRP-Atlas)** — source code, releases, issue tracking
