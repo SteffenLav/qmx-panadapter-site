@@ -2466,7 +2466,13 @@ decoded. This is mutually exclusive with ARRL Field Day logging, which keeps
 writing its own <code>CONTEST_ID</code> the way it always has.</p>
 <hr />
 <h2 id="practice-mode-no-radio-needed">Practice mode (no radio needed)<a class="headerlink" href="#practice-mode-no-radio-needed" title="Permanent link">&para;</a></h2>
-<p><strong>Settings → CW Simulation Mode</strong> (or a three-finger hold on this page) turns it into a practice bench. A red border around the screen shows it is active, and <strong>the radio is never keyed</strong> while it is on — the status line says "Simulated:" rather than "Keying:" so a glance always tells you which is happening.</p>
+<p><strong>Settings → CW Simulation Mode</strong> (or a three-finger hold on this page) turns it into a practice bench. A red border around the screen shows it is active, and <strong>the Tab5 never keys the radio</strong> while it is on — the status line says "Simulated:" rather than "Keying:" so a glance always tells you which is happening.</p>
+<p><strong>A paddle or key plugged into a QMX or QMX+</strong> is keyed by the radio itself, so the Tab5 also switches on the radio's own <strong>Practice mode</strong> while the CW page is open with simulation on. The radio then shows a <strong>P</strong> to the right of the frequency and sends no RF. The Tab5 switches it off again when you turn simulation off or leave the page, unless you had set it on the radio yourself. Three things to know:</p>
+<ul>
+<li>If a message says that Practice mode was <strong>not</strong> set, the paddle can still transmit.</li>
+<li>QMX firmware older than 1_04_003 has a fault: with <strong>Semi QSK</strong> on, it can send RF in Practice mode. Update the radio, or use a dummy load.</li>
+<li>If the Tab5 is switched off or unplugged during practice, the radio stays in Practice mode until the Tab5 is connected again. You can also set it to OFF in the radio's <strong>CW Keyer</strong> menu.</li>
+</ul>
 <p>The simulated band behaves like a real one:</p>
 <ul>
 <li><strong>Stations call CQ on their own</strong> every half-minute or so, some of them park activations, so you can practise <em>answering</em> rather than only being answered.</li>

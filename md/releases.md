@@ -4,6 +4,51 @@ All releases are available on [GitHub Releases](https://github.com/SteffenLav/QR
 
 ## Latest Release
 
+**v2.5.1** - 2026-12-29
+
+**A patch release: Antenna Tune and the SWR sweep work on QMX firmware 1.05.001, and fixes for CW simulation, the log and WiFi.**
+
+**QMX firmware 1.05.001**
+
+- **You can update your QMX or QMX+ to 1.05.001.** Afterwards, run **PA Calibration** on the radio and **Calibrate Power** on the Tab5. See [Quick Start](quick-start.md).
+- **Antenna Tune and the SWR sweep work there.** The Tab5 makes its own carrier of about 1 W and then restores the mode and the power *(Chris K2UC)*.
+- **Do not use 1.04.011**: it gives no transmit output from the Tab5.
+
+**Simulation**
+
+- **CW simulation also stops a paddle in the radio from transmitting.** The Tab5 switches on the QMX Practice mode and restores it when you leave. It needs QMX firmware 1.04.003 or newer.
+- **FT8 simulation says in words that it is on**, and how to turn it off: hold three fingers on the page *(Robbie M1ROK)*.
+
+**Fixes: display, browser and logging**
+
+- **The log editor in the browser** says why a change was refused *(Gyula HA3HZ)*.
+- **A click outside the log editor** no longer discards your changes.
+- **Long log entries**, up to 1024 bytes, can be edited and imported. The limit was 512.
+- **Places nearby** measures distances from your 6-character grid *(Gyula HA3HZ)*.
+- **The SWR sweep window** closes when you change page.
+- **WSJT-X UDP**: a wrong length in the logged-contact message is corrected.
+
+**Fixes: USB, radio and stability**
+
+- **WiFi no longer loses received data now and then.** This could delay the web page.
+
+**Documentation**
+
+- **A [7-minute introduction video](https://youtu.be/-MQmr9t9JR8).**
+- **Where to buy** the Tab5 and the radios.
+
+**Built, not tested**
+
+- The new tune carrier on QMX firmware 1.04.012 to 1.04.017. I tested it on 1.05.001.
+- Uploads of log entries over 512 bytes to QRZ, eQSL, LoTW and Cloudlog.
+- The limits listed for v2.4.0 still apply.
+
+**What can key the radio** - no new way to start a transmission. See the [unattended-TX inventory](https://github.com/SteffenLav/QRP-Atlas/blob/main/docs/unattended-tx-inventory.md).
+
+Commits: `v2.5.0..v2.5.1`.
+
+## Previous Releases
+
 **v2.5.0** - 2026-12-28
 
 **QMX-Panadapter is now called QRP-Atlas™. This release adds the QDX as a supported radio, improves receive in FT8, FT4, JS8 and WSPR, and has a new start page and settings drawer.**
@@ -74,8 +119,6 @@ All releases are available on [GitHub Releases](https://github.com/SteffenLav/QR
 **What can key the radio** - one addition: the SWR sweep, started by a press on the Tab5 or in the browser. It keys at most 61 short carriers, 1.5 seconds each at the longest, and Stop ends it. See the [unattended-TX inventory](https://github.com/SteffenLav/QRP-Atlas/blob/main/docs/unattended-tx-inventory.md).
 
 Commits: `v2.4.1..v2.5.0`.
-
-## Previous Releases
 
 **v2.4.1** - 2026-12-23
 
@@ -1699,7 +1742,7 @@ Every goal on the original roadmap is met in v2.0.0. What remains is proof on th
 
 - **Source code:** [GitHub Repository](https://github.com/SteffenLav/QRP-Atlas)
 - **Releases:** [GitHub Releases](https://github.com/SteffenLav/QRP-Atlas/releases)
-- **User Guide:** [PDF](QRP-Atlas-UserGuide-v2.5.0.pdf) or [Web](quick-start.md)
+- **User Guide:** [PDF](QRP-Atlas-UserGuide-v2.5.1.pdf) or [Web](quick-start.md)
 - **Build Guide:** [Build from Source](build/build.md)
 - **Technical Details:** [CLAUDE.md](https://github.com/SteffenLav/QRP-Atlas/blob/main/CLAUDE.md)
 

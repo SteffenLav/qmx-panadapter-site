@@ -10,7 +10,7 @@ Connect one radio at a time.
 |---|---|---|
 | **Spectrum, waterfall, tap-to-tune** | Yes, 48 kHz wide | Yes, 48 kHz wide |
 | **USB connector on the radio** | USB-C | USB-B |
-| **Tested radio firmware** | 1.03.002 to 1.04.010 | 1_10 |
+| **Tested radio firmware** | 1.03.002 to 1.04.010, 1.05.001 | 1_10 |
 | **FT8, FT4, JS8, WSPR** | Receive and transmit | Receive and transmit |
 | **RTTY, PSK31, PSK63** | Receive and transmit | Receive and transmit |
 | **Olivia, SSTV** | Receive and transmit | Receive only |
@@ -30,13 +30,13 @@ A mode that a QDX can only receive opens as usual. The tile says **Receive only 
 
 ## QMX and QMX+
 
-The radio's own firmware must be **1.03.002 or newer**. Read the version on the radio's display when you switch it on. Everything up to and including **1.04.010** works. AM and Antenna Tune need firmware 1.04.
+The radio's own firmware must be **1.03.002 or newer**. Read the version on the radio's display when you switch it on. Everything up to and including **1.04.010** works, and so does **1.05.001**. AM and Antenna Tune need firmware 1.04.
 
 ![Cables between the Tab5 and a QMX](../img/connect-qmx.png)
 
 ![Cables between the Tab5 and a QMX+](../img/connect-qmx-plus.png)
 
-Do not use **1.04.011** yet. See [Quick Start](../quick-start.md) for the reason.
+Do not use **1.04.011**. On **1.05.001**, Antenna Tune and the SWR sweep need Tab5 firmware v2.5.1 or newer. See [Quick Start](../quick-start.md).
 
 A QMX covers the bands it was built for. A QMX+ covers 160 m to 6 m.
 

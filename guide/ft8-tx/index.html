@@ -2552,7 +2552,8 @@ all of them move together — there is no separate WSPR simulator.</p>
 <p class="admonition-title">Fixed in v1.3.3</p>
 <p>With <strong>Fast pounce</strong> turned <em>off</em> — which is the default — the phantoms never answered at all, so every practice pounce simply timed out. If you tried the simulator before v1.3.3 and concluded the phantom stations were ignoring you, that was this, not you.</p>
 </div>
-<p><strong>Visual indicator:</strong> When simulation mode is active, a <strong>10 px red border pulses around the entire screen</strong> (breathing red frame). This is your visual reminder that you're in practice mode — if the red frame is gone, simulation is off and real stations are in play.</p>
+<p><strong>Visual indicator:</strong> When simulation mode is active, a <strong>10 px red border pulses around the entire screen</strong> (breathing red frame). This is your visual reminder that you're in practice mode — if the red frame is gone, simulation is off and real stations are in play. A message with a red frame also says so for 8 seconds each time you open the page with simulation on. A tap closes it.</p>
+<p><strong>Quick switch:</strong> hold three fingers on the FT8 page for a little more than a second to turn simulation on or off. The setting is kept after a restart and after a firmware update.</p>
 <p><strong>The interlock is in the firmware, not just the UI.</strong> While simulation is on, every CAT command that would key the radio is skipped and logged instead — so a radio that happens to be connected is never keyed, regardless of what the screen is showing.</p>
 <p><strong>Important:</strong>
 - The radio is <strong>never keyed</strong> in simulation mode, no matter what

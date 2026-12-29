@@ -2010,10 +2010,11 @@
 </ul>
 <h2 id="step-1-verify-the-radios-firmware">Step 1: Verify the radio's firmware<a class="headerlink" href="#step-1-verify-the-radios-firmware" title="Permanent link">&para;</a></h2>
 <p><strong>QDX:</strong> the radio has no display. The Tab5 is tested with QDX firmware <strong>1_10</strong>. Go to Step 2.</p>
-<p><strong>QMX and QMX+:</strong> Power the QMX on standalone and check the firmware version displayed on its screen. You need <strong>v1.03.002 or newer</strong>. If yours is older, update the QMX first — everything that follows depends on recent firmware. Everything from <strong>v1.03.002</strong> up to and including <strong>v1.04.010</strong> works with the panadapter; on v1.04 you additionally get <strong>AM mode</strong> and an <strong>Antenna Tune</strong> button (SWR tune with a live power/SWR readout). Both stay hidden on v1.03.002, so either firmware is fine.</p>
+<p><strong>QMX and QMX+:</strong> Power the QMX on standalone and check the firmware version displayed on its screen. You need <strong>v1.03.002 or newer</strong>. If yours is older, update the QMX first — everything that follows depends on recent firmware. Everything from <strong>v1.03.002</strong> up to and including <strong>v1.04.010</strong> works with the panadapter, and so does the stable <strong>v1.05.001</strong> (see below); on v1.04 you additionally get <strong>AM mode</strong> and an <strong>Antenna Tune</strong> button (SWR tune with a live power/SWR readout). Both stay hidden on v1.03.002, so either firmware is fine.</p>
 <div class="admonition warning">
-<p class="admonition-title">Stay on v1.04.010 for now</p>
-<p><strong>v1.04.011</strong> (19-Sep-2026) is not recommended with the panadapter yet. One operator reports the radio producing <strong>no transmit output</strong> when keyed over CAT from the Tab5, and others report the radio's own Tune SWR and Hardware Test screens freezing until it is power-cycled — all of which go away on v1.04.010. These are being reported to QRP Labs. If you are already on v1.04.011 and see either, roll back to v1.04.010.</p>
+<p class="admonition-title">v1.04.011 and v1.05.001</p>
+<p><strong>Do not use v1.04.011:</strong> it gives no transmit output when the Tab5 keys the radio over CAT.</p>
+<p><strong>v1.05.001</strong> (26-Dec-2026): receive, FT8, WSPR, CW, PSK31 and RTTY work. After the update, run <strong>PA Calibration</strong> on the radio (into a dummy load), and then <strong>Calibrate Power</strong> on the Tab5. <strong>Antenna Tune</strong> and the <strong>SWR sweep</strong> need Tab5 firmware v2.5.1 or newer there: v2.5.0 and older use the radio's own Tune mode, which gave no RF in our test on 1.05.001. From v2.5.1 the Tab5 makes its own carrier of about 1 W, 1500 Hz above the dial, and then restores the mode and the output power.</p>
 </div>
 <h2 id="step-2-flash-the-tab5">Step 2: Flash the Tab5<a class="headerlink" href="#step-2-flash-the-tab5" title="Permanent link">&para;</a></h2>
 <p>Download the latest flasher from the <a href="https://github.com/SteffenLav/QRP-Atlas/releases">Releases page</a>:</p>
@@ -2272,7 +2273,7 @@ off and on again afterwards — the screen will tell you if so.</p>
 - Verify the radio is powered on
 - Restart both devices (Tab5 first, then radio)</p>
 <p><strong>The radio doesn't appear?</strong>
-- With a QMX, check its firmware version (Step 1 above) — v1.03.002 up to v1.04.010 (not v1.04.011 yet — see Step 1)
+- With a QMX, check its firmware version (Step 1 above) — v1.03.002 up to v1.04.010, or v1.05.001 (not v1.04.011 — see Step 1)
 - Try a different USB cable</p>
 <p><strong>Flashing keeps failing, but the COM port is there?</strong>
 - <strong>Reboot the Tab5 and try again — do this first.</strong> The Tab5's USB serial connection is produced by the ESP32-P4 itself rather than by a separate chip, so a busy running firmware can leave the port listed in Windows Device Manager while it no longer answers the flasher. A reboot clears it.

@@ -3683,6 +3683,46 @@
 <h1 id="version-history">Version History<a class="headerlink" href="#version-history" title="Permanent link">&para;</a></h1>
 <p>All releases are available on <a href="https://github.com/SteffenLav/QRP-Atlas/releases">GitHub Releases</a>.</p>
 <h2 id="latest-release">Latest Release<a class="headerlink" href="#latest-release" title="Permanent link">&para;</a></h2>
+<p><strong>v2.5.1</strong> - 2026-12-29</p>
+<p><strong>A patch release: Antenna Tune and the SWR sweep work on QMX firmware 1.05.001, and fixes for CW simulation, the log and WiFi.</strong></p>
+<p><strong>QMX firmware 1.05.001</strong></p>
+<ul>
+<li><strong>You can update your QMX or QMX+ to 1.05.001.</strong> Afterwards, run <strong>PA Calibration</strong> on the radio and <strong>Calibrate Power</strong> on the Tab5. See <a href="../quick-start/">Quick Start</a>.</li>
+<li><strong>Antenna Tune and the SWR sweep work there.</strong> The Tab5 makes its own carrier of about 1 W and then restores the mode and the power <em>(Chris K2UC)</em>.</li>
+<li><strong>Do not use 1.04.011</strong>: it gives no transmit output from the Tab5.</li>
+</ul>
+<p><strong>Simulation</strong></p>
+<ul>
+<li><strong>CW simulation also stops a paddle in the radio from transmitting.</strong> The Tab5 switches on the QMX Practice mode and restores it when you leave. It needs QMX firmware 1.04.003 or newer.</li>
+<li><strong>FT8 simulation says in words that it is on</strong>, and how to turn it off: hold three fingers on the page <em>(Robbie M1ROK)</em>.</li>
+</ul>
+<p><strong>Fixes: display, browser and logging</strong></p>
+<ul>
+<li><strong>The log editor in the browser</strong> says why a change was refused <em>(Gyula HA3HZ)</em>.</li>
+<li><strong>A click outside the log editor</strong> no longer discards your changes.</li>
+<li><strong>Long log entries</strong>, up to 1024 bytes, can be edited and imported. The limit was 512.</li>
+<li><strong>Places nearby</strong> measures distances from your 6-character grid <em>(Gyula HA3HZ)</em>.</li>
+<li><strong>The SWR sweep window</strong> closes when you change page.</li>
+<li><strong>WSJT-X UDP</strong>: a wrong length in the logged-contact message is corrected.</li>
+</ul>
+<p><strong>Fixes: USB, radio and stability</strong></p>
+<ul>
+<li><strong>WiFi no longer loses received data now and then.</strong> This could delay the web page.</li>
+</ul>
+<p><strong>Documentation</strong></p>
+<ul>
+<li><strong>A <a href="https://youtu.be/-MQmr9t9JR8">7-minute introduction video</a>.</strong></li>
+<li><strong>Where to buy</strong> the Tab5 and the radios.</li>
+</ul>
+<p><strong>Built, not tested</strong></p>
+<ul>
+<li>The new tune carrier on QMX firmware 1.04.012 to 1.04.017. I tested it on 1.05.001.</li>
+<li>Uploads of log entries over 512 bytes to QRZ, eQSL, LoTW and Cloudlog.</li>
+<li>The limits listed for v2.4.0 still apply.</li>
+</ul>
+<p><strong>What can key the radio</strong> - no new way to start a transmission. See the <a href="https://github.com/SteffenLav/QRP-Atlas/blob/main/docs/unattended-tx-inventory.md">unattended-TX inventory</a>.</p>
+<p>Commits: <code>v2.5.0..v2.5.1</code>.</p>
+<h2 id="previous-releases">Previous Releases<a class="headerlink" href="#previous-releases" title="Permanent link">&para;</a></h2>
 <p><strong>v2.5.0</strong> - 2026-12-28</p>
 <p><strong>QMX-Panadapter is now called QRP-Atlas™. This release adds the QDX as a supported radio, improves receive in FT8, FT4, JS8 and WSPR, and has a new start page and settings drawer.</strong></p>
 <p><strong>The new name</strong></p>
@@ -3750,7 +3790,6 @@
 </ul>
 <p><strong>What can key the radio</strong> - one addition: the SWR sweep, started by a press on the Tab5 or in the browser. It keys at most 61 short carriers, 1.5 seconds each at the longest, and Stop ends it. See the <a href="https://github.com/SteffenLav/QRP-Atlas/blob/main/docs/unattended-tx-inventory.md">unattended-TX inventory</a>.</p>
 <p>Commits: <code>v2.4.1..v2.5.0</code>.</p>
-<h2 id="previous-releases">Previous Releases<a class="headerlink" href="#previous-releases" title="Permanent link">&para;</a></h2>
 <p><strong>v2.4.1</strong> - 2026-12-23</p>
 <p><strong>A patch release: the WSPR waterfall in the browser, pen and Log buttons on the digital-text page, and fixes for PSK31 at low power and CW on a quiet band.</strong></p>
 <p><strong>New</strong></p>
@@ -5246,7 +5285,7 @@ install already uses the flasher.</p>
 <ul>
 <li><strong>Source code:</strong> <a href="https://github.com/SteffenLav/QRP-Atlas">GitHub Repository</a></li>
 <li><strong>Releases:</strong> <a href="https://github.com/SteffenLav/QRP-Atlas/releases">GitHub Releases</a></li>
-<li><strong>User Guide:</strong> <a href="../QRP-Atlas-UserGuide-v2.5.0.pdf">PDF</a> or <a href="../quick-start/">Web</a></li>
+<li><strong>User Guide:</strong> <a href="../QRP-Atlas-UserGuide-v2.5.1.pdf">PDF</a> or <a href="../quick-start/">Web</a></li>
 <li><strong>Build Guide:</strong> <a href="../build/build/">Build from Source</a></li>
 <li><strong>Technical Details:</strong> <a href="https://github.com/SteffenLav/QRP-Atlas/blob/main/CLAUDE.md">CLAUDE.md</a></li>
 </ul>

@@ -20,7 +20,7 @@ Running on the [M5Stack Tab5](https://docs.m5stack.com/en/core/tab5) (ESP32-P4 w
 
 **Stuck, or not sure what something is called?** The Tab5 can help you itself — see [Getting Help](getting-help.md).
 
-**Want the whole guide at once?** Download the [User Guide PDF](QRP-Atlas-UserGuide-v2.5.0.pdf) — the whole user guide as one printable document.
+**Want the whole guide at once?** Download the [User Guide PDF](QRP-Atlas-UserGuide-v2.5.1.pdf) — the whole user guide as one printable document.
 
 **Builder?** Head to [Build from Source](build/build.md) for ESP-IDF setup and the complete module map.
 
@@ -293,6 +293,8 @@ Everything below is in the firmware **today**. Nothing needs a PC; only the item
 ## Status
 
 The newest releases, newest first. Every release is on the [Releases](releases.md) page.
+
+**v2.5.1 is a patch release.** Antenna Tune and the SWR sweep work on QMX firmware 1.05.001, CW simulation also stops a paddle in the radio from transmitting, FT8 simulation says in words that it is on, and the log editor and WiFi are fixed. See [Releases](releases.md).
 
 **v2.5.0 is the first release under the name QRP-Atlas™** (before: QMX-Panadapter). It adds the QDX as a supported radio, about 3 dB better receive in FT8, FT4, JS8 and WSPR, a start page with all modes, a new settings drawer with favourites, one Audio window and an SWR sweep. See [Supported radios](guide/radios.md) and [Releases](releases.md).
 

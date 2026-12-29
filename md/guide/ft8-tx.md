@@ -305,7 +305,9 @@ Enable **FT8 Simulation Mode** in the settings drawer to practice everything: ma
 !!! note "Fixed in v1.3.3"
     With **Fast pounce** turned *off* — which is the default — the phantoms never answered at all, so every practice pounce simply timed out. If you tried the simulator before v1.3.3 and concluded the phantom stations were ignoring you, that was this, not you.
 
-**Visual indicator:** When simulation mode is active, a **10 px red border pulses around the entire screen** (breathing red frame). This is your visual reminder that you're in practice mode — if the red frame is gone, simulation is off and real stations are in play.
+**Visual indicator:** When simulation mode is active, a **10 px red border pulses around the entire screen** (breathing red frame). This is your visual reminder that you're in practice mode — if the red frame is gone, simulation is off and real stations are in play. A message with a red frame also says so for 8 seconds each time you open the page with simulation on. A tap closes it.
+
+**Quick switch:** hold three fingers on the FT8 page for a little more than a second to turn simulation on or off. The setting is kept after a restart and after a firmware update.
 
 **The interlock is in the firmware, not just the UI.** While simulation is on, every CAT command that would key the radio is skipped and logged instead — so a radio that happens to be connected is never keyed, regardless of what the screen is showing.
 

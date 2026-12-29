@@ -316,7 +316,13 @@ writing its own `CONTEST_ID` the way it always has.
 
 ## Practice mode (no radio needed)
 
-**Settings → CW Simulation Mode** (or a three-finger hold on this page) turns it into a practice bench. A red border around the screen shows it is active, and **the radio is never keyed** while it is on — the status line says "Simulated:" rather than "Keying:" so a glance always tells you which is happening.
+**Settings → CW Simulation Mode** (or a three-finger hold on this page) turns it into a practice bench. A red border around the screen shows it is active, and **the Tab5 never keys the radio** while it is on — the status line says "Simulated:" rather than "Keying:" so a glance always tells you which is happening.
+
+**A paddle or key plugged into a QMX or QMX+** is keyed by the radio itself, so the Tab5 also switches on the radio's own **Practice mode** while the CW page is open with simulation on. The radio then shows a **P** to the right of the frequency and sends no RF. The Tab5 switches it off again when you turn simulation off or leave the page, unless you had set it on the radio yourself. Three things to know:
+
+- If a message says that Practice mode was **not** set, the paddle can still transmit.
+- QMX firmware older than 1_04_003 has a fault: with **Semi QSK** on, it can send RF in Practice mode. Update the radio, or use a dummy load.
+- If the Tab5 is switched off or unplugged during practice, the radio stays in Practice mode until the Tab5 is connected again. You can also set it to OFF in the radio's **CW Keyer** menu.
 
 The simulated band behaves like a real one:
 
