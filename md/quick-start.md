@@ -85,7 +85,7 @@ Find your radio below. All three radios need their own supply.
 
 1. **Tab5 first** — turn it on. The screen fades up gently from black as it loads.
 2. **Wait for the Tab5 to settle before switching the radio on.** The start-up screen shows the QRP-Atlas™ name, then the **Modes page** opens. Its status line says **Starting... keep the transceiver off**.
-3. **Radio last** — turn on the radio when the line says **Turn on or reboot your transceiver now**. It changes to **Transceiver connected** when the radio answers. On the other pages the same prompt reads **Now turn on or reboot QMX or QDX**.
+3. **Radio last** — turn on the radio when the line says **Turn on or reboot your transceiver now**. It changes to **QMX connected**, **QMX+ connected** or **QDX connected** when the radio answers. On the other pages the same prompt reads **Now turn on or reboot QMX or QDX**.
 4. Tap **Panadapter**. The top bar shows Band / Mode / BW, and the spectrum starts
 
 ![The Modes page after start-up: turn the radio on now](img/modes-page.png)

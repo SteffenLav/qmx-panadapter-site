@@ -1469,6 +1469,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#receiver-at-maximum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Receiver at maximum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#the-radio-jumps-to-160-m-whenever-the-tab5-connects-fixed-in-v11610" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2079,6 +2090,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#receiver-at-maximum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Receiver at maximum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#the-radio-jumps-to-160-m-whenever-the-tab5-connects-fixed-in-v11610" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2462,9 +2484,20 @@ happening right now, and opens this chapter at the matching section. See
 <li>The panadapter automatically retries the IQ-mode handshake up to 4 times at connect, so this usually resolves itself within a second of the radio showing up — no action needed.</li>
 <li>If it still happens, a <strong>red banner appears across the top of the screen</strong> telling you immediately. When you see it:</li>
 <li>Power-cycle the radio (forces a fresh handshake on reconnect), <strong>or</strong></li>
-<li>With a QMX, check that its own <strong>System Config -&gt; IQ Mode</strong> setting is enabled (a QDX has no menus: use the power cycle)</li>
+<li>With a QMX, check that its own <strong>System Config -&gt; IQ Mode</strong> setting is enabled (a QDX has no such setting: use the power cycle)</li>
 <li>If the banner instead says <strong>The QMX is still in its menus - IQ mode not checked</strong> <em>(v2.2.0)</em>, the radio was left inside its own menus after a Radio menus session, and a radio in its menus does not answer the IQ check. Open <strong>Radio menus</strong> and tap <strong>Close</strong> again, or power-cycle the QMX.</li>
 <li>On firmware older than v0.19.3, this failure was silent — only visible in the diagnostic log as <code>QMX IQ mode NOT confirmed</code>. Updating is the simplest fix.</li>
+</ol>
+<h3 id="receiver-at-maximum">Receiver at maximum<a class="headerlink" href="#receiver-at-maximum" title="Permanent link">&para;</a></h3>
+<p><strong>Symptoms:</strong> A red banner says <strong>Receiver at maximum - it cannot hear anyone</strong>. The S-meter is stuck at the top and nothing is decoded, although the waterfall can still move.</p>
+<p><strong>Cause:</strong> The signal from the radio has been at full scale for 30 seconds. The Tab5 cannot see why. It can be the radio itself, the antenna input, or a very strong transmitter close by.</p>
+<p><strong>What happens automatically:</strong> The QSO or CQ run ends, auto-answer is switched off, and the WSPR beacon holds its transmissions. The banner goes away when reception is normal again. The beacon then continues. You switch auto-answer on again yourself.</p>
+<p><strong>What to try, in this order:</strong></p>
+<ol>
+<li>Look at the radio's own S-meter. If it is at the top there too, the fault is in the radio or at its antenna input, not in the Tab5.</li>
+<li>Disconnect the antenna. If the S-meter drops, something strong comes in through the antenna.</li>
+<li>Power-cycle the radio.</li>
+<li>Check that no other transmitter is on the air close to this antenna.</li>
 </ol>
 <h3 id="the-radio-jumps-to-160-m-whenever-the-tab5-connects-fixed-in-v11610">The radio jumps to 160 m whenever the Tab5 connects (fixed in v1.16.10)<a class="headerlink" href="#the-radio-jumps-to-160-m-whenever-the-tab5-connects-fixed-in-v11610" title="Permanent link">&para;</a></h3>
 <p><strong>On v1.16.9 and earlier, every CAT link-up moved your radio.</strong> To show you a band

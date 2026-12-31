@@ -46,9 +46,24 @@ If the radio still does not connect after a power cycle, restart the Tab5, then 
 1. The panadapter automatically retries the IQ-mode handshake up to 4 times at connect, so this usually resolves itself within a second of the radio showing up — no action needed.
 2. If it still happens, a **red banner appears across the top of the screen** telling you immediately. When you see it:
    - Power-cycle the radio (forces a fresh handshake on reconnect), **or**
-   - With a QMX, check that its own **System Config -> IQ Mode** setting is enabled (a QDX has no menus: use the power cycle)
+   - With a QMX, check that its own **System Config -> IQ Mode** setting is enabled (a QDX has no such setting: use the power cycle)
 3. If the banner instead says **The QMX is still in its menus - IQ mode not checked** *(v2.2.0)*, the radio was left inside its own menus after a Radio menus session, and a radio in its menus does not answer the IQ check. Open **Radio menus** and tap **Close** again, or power-cycle the QMX.
 4. On firmware older than v0.19.3, this failure was silent — only visible in the diagnostic log as `QMX IQ mode NOT confirmed`. Updating is the simplest fix.
+
+### Receiver at maximum
+
+**Symptoms:** A red banner says **Receiver at maximum - it cannot hear anyone**. The S-meter is stuck at the top and nothing is decoded, although the waterfall can still move.
+
+**Cause:** The signal from the radio has been at full scale for 30 seconds. The Tab5 cannot see why. It can be the radio itself, the antenna input, or a very strong transmitter close by.
+
+**What happens automatically:** The QSO or CQ run ends, auto-answer is switched off, and the WSPR beacon holds its transmissions. The banner goes away when reception is normal again. The beacon then continues. You switch auto-answer on again yourself.
+
+**What to try, in this order:**
+
+1. Look at the radio's own S-meter. If it is at the top there too, the fault is in the radio or at its antenna input, not in the Tab5.
+2. Disconnect the antenna. If the S-meter drops, something strong comes in through the antenna.
+3. Power-cycle the radio.
+4. Check that no other transmitter is on the air close to this antenna.
 
 ### The radio jumps to 160 m whenever the Tab5 connects (fixed in v1.16.10)
 

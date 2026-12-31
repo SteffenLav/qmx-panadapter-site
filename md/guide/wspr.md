@@ -4,7 +4,7 @@
 
 It is not a contact mode. Nobody replies, there is no exchange, and nothing goes in your log. That is the point: it measures propagation instead of working people.
 
-Swipe → from the left edge to open the **page picker** and tap the **WSPR** tile. Choosing the page is what enables it - there is no separate unlock step.
+Swipe → from the left edge to open the **page picker** and tap the **WSPR/FST4W** tile. Choosing the page is what enables it - there is no separate unlock step.
 
 ---
 
@@ -160,7 +160,7 @@ There is no separate "allow transmitting" setting. The **TX** button on the page
 
 #### Calibrate Power
 
-**On a QDX** there is nothing to calibrate, because the radio does not measure its power. Every standard step from 1 mW to 5 W is offered; select what your radio makes. The rest of this section is for the QMX and QMX+.
+**On a QDX** there is nothing to calibrate, because the radio does not measure its power. A QDX always sends full power, and no setting here changes that. In place of Declared power the drawer shows **Power reported in the beacon** with 1 W, 2 W and 5 W: this is only the figure in the message, for WSPR and for FST4W-120. The reported power should match the PA voltage of your QDX, which is its supply voltage: about 3 W at 12 V, less at a lower voltage. Select the nearest step. It starts at 2 W. The rest of this section is for the QMX and QMX+.
 
 Before Declared power can offer anything real, the current band needs calibrating. **Calibrate Power** sweeps the QMX's *Max. PA voltage* on a **dummy load** — not the antenna — and records the real RF output at each step with the radio's own `PC;` readback. The result is saved for that band and used from then on.
 
@@ -195,6 +195,17 @@ A separate slider, filed next to Calibrate Power, sets the radio's output for ev
 **A low declared power reduces the heat in the finals. It does not remove it from the radio.** The QMX limits PA voltage with a pass transistor, so the difference between your supply and the PA voltage in force is dropped inside the radio as heat instead — measured on a bench QMX, holding the PA at 6 V against a 12 V supply cut the finals' own heat by 76% but total heat by only 18%. That trade is worth making — the PA transistors are the fragile, hard-to-replace part — but it is not the whole answer.
 
 **If you intend to beacon on WSPR for hours, feed the QMX from a lower supply.** The QMX accepts **6.0 to 12.0 V**, and running it at around 9 V means less voltage to throw away as heat anywhere in the radio. This is the one thing that helps which no firmware setting can do for you.
+
+#### FST4W, the second beacon mode
+
+**FST4W-120** is a newer beacon mode from the WSJT-X authors. It uses the same two minutes, the same 200 Hz and the same dial as WSPR, and it carries the same three things: callsign, grid and power.
+
+- **Receiving:** this page always decodes both. You do not choose. An FST4W station has **F4** in the drift column, because that mode has no drift figure.
+- **Transmitting:** a beacon sends one of the two. Pick it under **Transmit mode**, above the transmit schedule in the drawer. The title of the page shows your choice: `MODE: WSPR` or `MODE: FST4W`. WSPR is the default.
+- **Reports:** wsprnet.org takes FST4W reports too, and keeps them apart from the WSPR ones. Far fewer stations listen for FST4W, so expect fewer reports of your own signal.
+- **Callsigns with a prefix or suffix**, such as `PJ4/K1ABC`, can go out in FST4W, but then without the grid. In WSPR this page refuses them.
+
+Everything below applies to both modes: the schedule, the power limits, the tone and the finals guard.
 
 #### Transmit schedule *(changed in v1.14.5)*
 

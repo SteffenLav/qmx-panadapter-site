@@ -2634,7 +2634,7 @@ Display brightness, and the FT8 group's distance and reporting options, plus the
 WSPR sections when you are on the WSPR page. That is what Basic is <em>for</em>: it is the
 operating set, not a beginner mode. Nothing is lost in Basic; it is only hidden.</p>
 <p><strong>With a QDX connected, the sections it cannot use are greyed</strong>, for example SWR
-protection, output power and Radio menus. Tap one and the Tab5 says why. They work again
+protection and output power. Tap one and the Tab5 says why. They work again
 when a QMX is connected.</p>
 <p><strong>Which sections appear in which view is yours to set</strong> (v1.10.0). In the web UI, open
 <strong>Settings</strong> and click <strong>Tab5 config</strong> next to Save: every section in the Tab5's drawer
@@ -2656,8 +2656,8 @@ it is a preference about the menu, not a station or radio setting.</p>
 <p><em>The Radio page with Advanced on.</em></p>
 <p>These reach the radio itself over the CAT link. On a <strong>QDX</strong> the entries it cannot use are
 greyed: Radio AF gain, RF gain, CW transmit offset, QSK, CW profiles, RIT, TX power,
-Calibrate Power, <a href="#swr-sweep">SWR sweep</a>, SWR protection, <strong>Let me use the QMX menus</strong> and
-<strong>Radio menus</strong>. See <a href="../radios/">Supported radios</a>.</p>
+Calibrate Power, <a href="#swr-sweep">SWR sweep</a>, SWR protection and <strong>Let me use the QMX menus</strong>.
+See <a href="../radios/">Supported radios</a>.</p>
 <p><strong>QDX model (transmit bands)</strong> — shown only with a QDX. Select the version you have: <strong>QDX
 80-20 m</strong>, <strong>QDX 20-10 m</strong> or a single-band <strong>QDX-M</strong>. The radio cannot report its version,
 and the Tab5 refuses to transmit on a band that the radio has no filter for. Receive is not
@@ -2819,12 +2819,12 @@ top says so and gives the radio back when you tap it. Resuming re-checks IQ mode
 trip through the radio's menu can switch off.</p>
 <p>While the radio is released the Tab5 will not transmit — an armed FT8 burst and Antenna
 Tune are both refused rather than keying a radio you are holding.</p>
-<p><strong>Radio menus</strong> — the QMX's own menu system on the Tab5's screen, so you do not have to
+<p><strong>Radio menus</strong> — the radio's own menu system on the Tab5's screen, so you do not have to
 reach the radio at all. Unlike the button above it, this does <strong>not</strong> stop the panadapter:
 it uses the radio's <em>second</em> USB serial port, so the spectrum keeps running while you are in
 the menus. The Tab5 pauses its CAT polling until you close them. You have to switch that port
 on once, on the radio — Configuration -&gt; System config -&gt; GPS &amp; Ser. ports -&gt; USB serial ports -&gt; 2. For a QMX+ with no control panel this is the only way into
-its menus. See <a href="../radio-menus/">Radio Menus</a>.</p>
+its menus. A QDX has only one port: CAT and reception stop while the menus are open, and there is nothing to switch on. See <a href="../radio-menus/">Radio Menus</a>.</p>
 <h2 id="operator-info">Operator Info<a class="headerlink" href="#operator-info" title="Permanent link">&para;</a></h2>
 <p><strong>Callsign</strong> — Your amateur radio callsign (required for FT8/FT4 logging).</p>
 <p><strong>Grid Square</strong> — Your Maidenhead grid square (e.g., JO45; required for FT8/FT4 exchanges).</p>
@@ -3367,7 +3367,7 @@ over three contacts, every message going out in the immediate slot.</p>
 <a href="#the-snap-on-keyboard">The snap-on keyboard</a> below for everything it can do.</p>
 <h2 id="wspr">WSPR<a class="headerlink" href="#wspr" title="Permanent link">&para;</a></h2>
 <p>The <strong>WSPR</strong> group appears only while the WSPR page is up, and holds <strong>Allow
-transmitting</strong>, <strong>Declared power</strong>, <strong>Transmit schedule</strong>, <strong>Band hopping</strong> and <strong>Publish spots
+transmitting</strong>, <strong>Declared power</strong> (on a QDX: <strong>Power reported in the beacon</strong>), <strong>Transmit mode</strong> (WSPR or FST4W-120), <strong>Transmit schedule</strong>, <strong>Band hopping</strong> and <strong>Publish spots
 to wsprnet</strong>. They are described where they make sense — see <a href="../wspr/">WSPR</a>.</p>
 <h2 id="the-snap-on-keyboard">The snap-on keyboard<a class="headerlink" href="#the-snap-on-keyboard" title="Permanent link">&para;</a></h2>
 <p>If the M5Stack Tab5 70-key snap-on keyboard is attached it is detected and
@@ -3907,14 +3907,20 @@ mode. In the browser it is <strong>Log a contact</strong> in the menu.</p>
 mode, band, date, time, your own callsign and grid, and the running activation
 reference all come from the radio and the device.</p>
 <ul>
-<li>The reports arrive <strong>filled in</strong>. The one you <em>send</em> comes from the mode —
-  <code>599</code> for CW, <code>59</code> for phone — because that is your judgement of a signal
-  this device cannot hear. From v1.23.0 the <strong>S digit of the report you
-  received is measured</strong>, off the S-meter's own 10-second peak hold, instead of
-  being a <code>9</code> every time <em>(Gyula HA3HZ)</em>. R and T stay at the mode default: no
-  measurement here answers readability, and every synthesised rig on the air is
-  T9. With no reading to hand it falls back to the mode default rather than
-  offering S0 — an absent measurement is not a weak signal.</li>
+<li>The reports arrive <strong>filled in</strong>. In the one you <em>send</em>, the <strong>S digit is
+  measured</strong>: the strongest S-meter reading of the last 10 seconds <em>(Gyula
+  HA3HZ)</em>. The rest comes from the mode: <code>5</code> for readability, and <code>9</code> for the
+  tone in CW. With no reading it is <code>599</code> for CW and <code>59</code> for phone. The one you
+  <em>received</em> is always <code>599</code> or <code>59</code>: type what the other station gave you.
+  Up to v2.5.1 the measured digit was in the received report by mistake
+  <em>(Ralph DL1HR)</em>.</li>
+<li>On the CW page, a report you sent with a macro, or one that was decoded from
+  the station, is used instead.</li>
+<li><strong>The start time</strong> is on the button at the bottom left. It is taken when the
+  callsign goes in. If you fill in the window while the station is still working
+  someone else, tap the button when your own contact begins: it sets the start
+  to now <em>(Ralph DL1HR)</em>. The end time is the moment you press <strong>Log</strong>. Both are
+  in the ADIF log, as <code>TIME_ON</code> and <code>TIME_OFF</code>.</li>
 <li>Clearing a report logs the contact <em>without</em> it rather than with a wrong one.</li>
 <li>The window <strong>stays open</strong> after Log, with the callsign cleared and the
   reports kept. A run of contacts is not one dialog at a time.</li>

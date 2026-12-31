@@ -21,7 +21,7 @@ Connect one radio at a time.
 | **Antenna Tune** | Carrier with live power and SWR | Steady tone for 15 seconds, no reading |
 | **Power and SWR readings, SWR protection** | Yes | No, the radio does not measure them |
 | **[SWR sweep](settings.md#swr-sweep), Calibrate Power, TX power** | Yes | No |
-| **Radio menus on the Tab5** | Yes | No, the radio has no menu screen |
+| **Radio menus on the Tab5** | Yes, on the second serial port | Yes. CAT and reception stop while they are open |
 | **Radio volume, RF gain and RIT** | Yes | No |
 | **Clock from the radio (GPS)** | Yes, if the radio has a GPS | No, use WiFi or a GPS on the Tab5 |
 | **Web address** | `http://qmx.local` | `http://qdx.local` |

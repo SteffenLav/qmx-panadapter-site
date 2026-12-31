@@ -1247,6 +1247,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#fst4w-the-second-beacon-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FST4W, the second beacon mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#transmit-schedule-changed-in-v1145" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1947,6 +1958,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#fst4w-the-second-beacon-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FST4W, the second beacon mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#transmit-schedule-changed-in-v1145" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2040,7 +2062,7 @@
 <h1 id="wspr">WSPR<a class="headerlink" href="#wspr" title="Permanent link">&para;</a></h1>
 <p><strong>WSPR</strong> (Weak Signal Propagation Reporter, pronounced "whisper") answers one question: <em>where does my signal actually go?</em> You transmit a very short, very slow beacon carrying only your callsign, grid and power — and stations all over the world that hear it report the fact. Over a few hours you get a map of what your antenna and your band are really doing, at power levels where nothing else would be heard at all.</p>
 <p>It is not a contact mode. Nobody replies, there is no exchange, and nothing goes in your log. That is the point: it measures propagation instead of working people.</p>
-<p>Swipe → from the left edge to open the <strong>page picker</strong> and tap the <strong>WSPR</strong> tile. Choosing the page is what enables it - there is no separate unlock step.</p>
+<p>Swipe → from the left edge to open the <strong>page picker</strong> and tap the <strong>WSPR/FST4W</strong> tile. Choosing the page is what enables it - there is no separate unlock step.</p>
 <hr />
 <h3 id="1-the-two-minute-rhythm">1. The two-minute rhythm<a class="headerlink" href="#1-the-two-minute-rhythm" title="Permanent link">&para;</a></h3>
 <p>Everything in WSPR is built on a <strong>two-minute cycle</strong>, aligned to UTC. A transmission starts a second or two after each even minute and lasts about 110 seconds, so one cycle carries exactly one beacon.</p>
@@ -2198,7 +2220,7 @@ is actually on.</p>
 <p><strong>It is off every time you open the WSPR page</strong>, whatever you did last session. A beacon that resumes on its own because of how you left it a week ago is not a decision you made, so the page always starts as a pure receiver — which is a perfectly good way to use WSPR — and transmitting is something you switch on deliberately each time.</p>
 <p><strong>Your callsign and grid must be set</strong>, in <strong>Station -&gt; Callsign &amp; Grid square</strong>. Without them there is no transmission at all — the same rule FT8 follows. WSPR sends your callsign to every station that hears you and publishes it to a public database, so it uses the identity you entered and nothing else.</p>
 <h4 id="calibrate-power">Calibrate Power<a class="headerlink" href="#calibrate-power" title="Permanent link">&para;</a></h4>
-<p><strong>On a QDX</strong> there is nothing to calibrate, because the radio does not measure its power. Every standard step from 1 mW to 5 W is offered; select what your radio makes. The rest of this section is for the QMX and QMX+.</p>
+<p><strong>On a QDX</strong> there is nothing to calibrate, because the radio does not measure its power. A QDX always sends full power, and no setting here changes that. In place of Declared power the drawer shows <strong>Power reported in the beacon</strong> with 1 W, 2 W and 5 W: this is only the figure in the message, for WSPR and for FST4W-120. The reported power should match the PA voltage of your QDX, which is its supply voltage: about 3 W at 12 V, less at a lower voltage. Select the nearest step. It starts at 2 W. The rest of this section is for the QMX and QMX+.</p>
 <p>Before Declared power can offer anything real, the current band needs calibrating. <strong>Calibrate Power</strong> sweeps the QMX's <em>Max. PA voltage</em> on a <strong>dummy load</strong> — not the antenna — and records the real RF output at each step with the radio's own <code>PC;</code> readback. The result is saved for that band and used from then on.</p>
 <p><strong>The sweep runs the full 1.0–12.0 V range</strong> unless you tell it not to, and it puts your Max. PA voltage back when it finishes.</p>
 <p>It does not stop at your Max. PA voltage, and it is worth knowing why. Declared power, the Output power slider and WSPR all write that same setting, so the figure in it is usually one this app put there rather than a limit you chose — one station swept a 600 mW ceiling because a WSPR session had left his radio at 6.0 V, and every reconnect re-applied it. Capping the sweep at it measured a fraction of the radio.</p>
@@ -2216,6 +2238,15 @@ is actually on.</p>
 <h4 id="running-wspr-from-a-lower-supply-voltage">Running WSPR from a lower supply voltage<a class="headerlink" href="#running-wspr-from-a-lower-supply-voltage" title="Permanent link">&para;</a></h4>
 <p><strong>A low declared power reduces the heat in the finals. It does not remove it from the radio.</strong> The QMX limits PA voltage with a pass transistor, so the difference between your supply and the PA voltage in force is dropped inside the radio as heat instead — measured on a bench QMX, holding the PA at 6 V against a 12 V supply cut the finals' own heat by 76% but total heat by only 18%. That trade is worth making — the PA transistors are the fragile, hard-to-replace part — but it is not the whole answer.</p>
 <p><strong>If you intend to beacon on WSPR for hours, feed the QMX from a lower supply.</strong> The QMX accepts <strong>6.0 to 12.0 V</strong>, and running it at around 9 V means less voltage to throw away as heat anywhere in the radio. This is the one thing that helps which no firmware setting can do for you.</p>
+<h4 id="fst4w-the-second-beacon-mode">FST4W, the second beacon mode<a class="headerlink" href="#fst4w-the-second-beacon-mode" title="Permanent link">&para;</a></h4>
+<p><strong>FST4W-120</strong> is a newer beacon mode from the WSJT-X authors. It uses the same two minutes, the same 200 Hz and the same dial as WSPR, and it carries the same three things: callsign, grid and power.</p>
+<ul>
+<li><strong>Receiving:</strong> this page always decodes both. You do not choose. An FST4W station has <strong>F4</strong> in the drift column, because that mode has no drift figure.</li>
+<li><strong>Transmitting:</strong> a beacon sends one of the two. Pick it under <strong>Transmit mode</strong>, above the transmit schedule in the drawer. The title of the page shows your choice: <code>MODE: WSPR</code> or <code>MODE: FST4W</code>. WSPR is the default.</li>
+<li><strong>Reports:</strong> wsprnet.org takes FST4W reports too, and keeps them apart from the WSPR ones. Far fewer stations listen for FST4W, so expect fewer reports of your own signal.</li>
+<li><strong>Callsigns with a prefix or suffix</strong>, such as <code>PJ4/K1ABC</code>, can go out in FST4W, but then without the grid. In WSPR this page refuses them.</li>
+</ul>
+<p>Everything below applies to both modes: the schedule, the power limits, the tone and the finals guard.</p>
 <h4 id="transmit-schedule-changed-in-v1145">Transmit schedule <em>(changed in v1.14.5)</em><a class="headerlink" href="#transmit-schedule-changed-in-v1145" title="Permanent link">&para;</a></h4>
 <p>Two numbers describe one repeating group: <strong>Transmit cycles</strong>, then <strong>Receive cycles</strong>.</p>
 <p>Set transmit to 2 and receive to 8, and the beacon transmits for two cycles, listens for eight, and repeats for ever. The period is simply the two added together — ten cycles, twenty minutes — and the Tab5 spells it out under the two controls as you change them:</p>

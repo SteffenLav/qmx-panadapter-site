@@ -1169,10 +1169,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-first-give-the-radio-a-second-serial-port" class="md-nav__link">
+  <a href="#with-a-qdx" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. First: give the radio a second serial port
+        With a QDX
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-first-give-the-radio-a-second-serial-port-qmx-and-qmx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. First: give the radio a second serial port (QMX and QMX+)
       
     </span>
   </a>
@@ -1187,6 +1198,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="2. Opening it">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mouse-and-touch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mouse and touch
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1730,10 +1758,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-first-give-the-radio-a-second-serial-port" class="md-nav__link">
+  <a href="#with-a-qdx" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. First: give the radio a second serial port
+        With a QDX
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-first-give-the-radio-a-second-serial-port-qmx-and-qmx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. First: give the radio a second serial port (QMX and QMX+)
       
     </span>
   </a>
@@ -1748,6 +1787,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="2. Opening it">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mouse-and-touch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mouse and touch
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1817,11 +1873,12 @@
 
 <h1 id="radio-menus">Radio Menus<a class="headerlink" href="#radio-menus" title="Permanent link">&para;</a></h1>
 <div class="admonition note">
-<p class="admonition-title">QMX and QMX+ only</p>
-<p>A QDX has no menu system to show, so this entry is grey when a QDX is
-connected.</p>
+<p class="admonition-title">QMX, QMX+ and QDX</p>
+<p>A QDX has the same kind of menus, but on its <strong>only</strong> serial port. You do not
+need step 1, and while the menus are open the Tab5 cannot tune or transmit.
+See <a href="#with-a-qdx">With a QDX</a>.</p>
 </div>
-<p>The QMX's own menu system, on the Tab5's screen — the same 80×24 terminal you
+<p>The radio's own menu system, on the Tab5's screen — the same 80×24 terminal you
 would get from a laptop running PuTTY, without the laptop.</p>
 <p>This exists because a QMX+ with no control panel has <strong>no other way in</strong>. If you
 built a headless radio to save weight and space, this is how you reach
@@ -1831,7 +1888,25 @@ rotary encoder is a slow way to move around a deep menu, and the Tab5 shows the
 whole thing at once.</p>
 <p><img alt="The Configuration menu of a QMX+ on the Tab5 screen" src="../../img/radio-menus.png" /></p>
 <hr />
-<h3 id="1-first-give-the-radio-a-second-serial-port">1. First: give the radio a second serial port<a class="headerlink" href="#1-first-give-the-radio-a-second-serial-port" title="Permanent link">&para;</a></h3>
+<h3 id="with-a-qdx">With a QDX<a class="headerlink" href="#with-a-qdx" title="Permanent link">&para;</a></h3>
+<p>Open <strong>Radio menus</strong> as described in section 2. There is nothing to set first.</p>
+<ul>
+<li><strong>Nothing is sent to the QDX but your keys while the menus are open.</strong> The Tab5 does
+  not tune, does not poll and does not transmit.</li>
+<li><strong>Reception stops while the menus are open.</strong> The Tab5 turns the QDX's I/Q mode off,
+  because the QDX draws nothing in its <em>Audio filter</em>, <em>RF filter</em> and <em>Image</em> sweeps
+  when it is on. So <em>IQ mode</em> reads DISABLE in the QDX's <em>Configuration</em>. Leave it: the
+  Tab5 turns I/Q mode on again when you tap <strong>Close</strong>.</li>
+<li>The menus do not open while the QDX is transmitting. Stop the transmission first.</li>
+<li><strong>Close</strong> walks the QDX out through its own <em>Exit terminal</em>, and CAT starts again.</li>
+<li>If you choose <em>Exit terminal</em> yourself, the screen goes blank. Press <strong>Enter</strong> to get
+  the menus back, or tap <strong>Close</strong>.</li>
+<li>If the QDX cannot be walked out, the banner says <strong>The QDX is still in its menus</strong>.
+  Open <strong>Radio menus</strong> and tap <strong>Close</strong> again, or power-cycle the QDX.</li>
+<li><strong>◀ ▶</strong> on a value change it and store it at once. There is no undo.</li>
+</ul>
+<hr />
+<h3 id="1-first-give-the-radio-a-second-serial-port-qmx-and-qmx">1. First: give the radio a second serial port (QMX and QMX+)<a class="headerlink" href="#1-first-give-the-radio-a-second-serial-port-qmx-and-qmx" title="Permanent link">&para;</a></h3>
 <p>The terminal runs on the QMX's <strong>second</strong> USB serial port, and that port is off by
 default. You only have to do this once — the setting survives a power cycle.</p>
 <p>On the radio: <strong>Configuration -&gt; System config -&gt; GPS &amp; Ser. ports -&gt; USB serial ports -&gt; 2</strong></p>
@@ -1862,6 +1937,7 @@ the radio's menus directly: arrows to move, Enter to select, digits to type
 into a numeric field, Backspace to delete, and <strong>Esc to leave the screen</strong>.
 Typing a value is far quicker than the on-screen keys.</p>
 <p>Or open it without touching the screen at all: <strong>Ctrl+R</strong>.</p>
+<p>With a mouse, see <a href="#mouse-and-touch">Mouse and touch</a>.</p>
 </div>
 <div class="tabbed-block">
 <p><strong>Radio ▸ Radio menus</strong></p>
@@ -1871,6 +1947,18 @@ is much the faster route.</p>
 </div>
 </div>
 </div>
+<h4 id="mouse-and-touch">Mouse and touch<a class="headerlink" href="#mouse-and-touch" title="Permanent link">&para;</a></h4>
+<p>The same on the Tab5 and in the browser. The arrows and <strong>Enter</strong> work as before.</p>
+<ul>
+<li>The <strong>wheel</strong> is <strong>▲ ▼</strong>: it moves the highlight.</li>
+<li><strong>Click a line</strong> to open it. The Tab5 moves the highlight to that line and presses
+  Enter there. A tap with a finger does the same.</li>
+<li><strong>Click a setting</strong> to select its value. Then type, or use <strong>◀ ▶</strong>.</li>
+<li><strong>Click <em>Ctrl-Q: Quit</em></strong> at the bottom of a page to go back.</li>
+<li>Lines that transmit or reset need <strong>two clicks</strong>: the first selects, the second starts.
+  These are <em>SWR sweep</em>, <em>LPF sweep</em>, <em>PA mod. test</em>, <em>SSB Calibration</em>, <em>Diagnostics</em>,
+  <em>Transmitter test</em>, <em>Factory reset</em> and <em>Update firmware</em>.</li>
+</ul>
 <p>The radio's menus <strong>cascade</strong>: opening a submenu draws a new box over the top of
 the one you came from, so you can see the path you took. The highlighted row is
 where you are.</p>

@@ -188,7 +188,7 @@ measured against a hand key *(Bryan N0LUF)*.
 ## Listening: the two audio paths, and what each one can do
 
 !!! note "This section is about the QMX and QMX+"
-    A QDX has no headphone output, no sidetone, no volume control and no menus.
+    A QDX has no headphone output, no sidetone and no volume control.
     With a QDX the Tab5 output is the only receive audio, and there is no
     keying monitor.
 

@@ -32,7 +32,7 @@ WSPR sections when you are on the WSPR page. That is what Basic is *for*: it is 
 operating set, not a beginner mode. Nothing is lost in Basic; it is only hidden.
 
 **With a QDX connected, the sections it cannot use are greyed**, for example SWR
-protection, output power and Radio menus. Tap one and the Tab5 says why. They work again
+protection and output power. Tap one and the Tab5 says why. They work again
 when a QMX is connected.
 
 **Which sections appear in which view is yours to set** (v1.10.0). In the web UI, open
@@ -62,8 +62,8 @@ it is a preference about the menu, not a station or radio setting.
 
 These reach the radio itself over the CAT link. On a **QDX** the entries it cannot use are
 greyed: Radio AF gain, RF gain, CW transmit offset, QSK, CW profiles, RIT, TX power,
-Calibrate Power, [SWR sweep](#swr-sweep), SWR protection, **Let me use the QMX menus** and
-**Radio menus**. See [Supported radios](radios.md).
+Calibrate Power, [SWR sweep](#swr-sweep), SWR protection and **Let me use the QMX menus**.
+See [Supported radios](radios.md).
 
 **QDX model (transmit bands)** — shown only with a QDX. Select the version you have: **QDX
 80-20 m**, **QDX 20-10 m** or a single-band **QDX-M**. The radio cannot report its version,
@@ -223,12 +223,12 @@ trip through the radio's menu can switch off.
 While the radio is released the Tab5 will not transmit — an armed FT8 burst and Antenna
 Tune are both refused rather than keying a radio you are holding.
 
-**Radio menus** — the QMX's own menu system on the Tab5's screen, so you do not have to
+**Radio menus** — the radio's own menu system on the Tab5's screen, so you do not have to
 reach the radio at all. Unlike the button above it, this does **not** stop the panadapter:
 it uses the radio's *second* USB serial port, so the spectrum keeps running while you are in
 the menus. The Tab5 pauses its CAT polling until you close them. You have to switch that port
 on once, on the radio — Configuration -> System config -> GPS & Ser. ports -> USB serial ports -> 2. For a QMX+ with no control panel this is the only way into
-its menus. See [Radio Menus](radio-menus.md).
+its menus. A QDX has only one port: CAT and reception stop while the menus are open, and there is nothing to switch on. See [Radio Menus](radio-menus.md).
 
 ## Operator Info
 
@@ -836,7 +836,7 @@ The loaded DXCC confirmations are not in the config file. Load them again on a n
 ## WSPR
 
 The **WSPR** group appears only while the WSPR page is up, and holds **Allow
-transmitting**, **Declared power**, **Transmit schedule**, **Band hopping** and **Publish spots
+transmitting**, **Declared power** (on a QDX: **Power reported in the beacon**), **Transmit mode** (WSPR or FST4W-120), **Transmit schedule**, **Band hopping** and **Publish spots
 to wsprnet**. They are described where they make sense — see [WSPR](wspr.md).
 
 ## The snap-on keyboard
@@ -1291,14 +1291,20 @@ You type **the callsign and the two reports. Nothing else.** The frequency,
 mode, band, date, time, your own callsign and grid, and the running activation
 reference all come from the radio and the device.
 
-- The reports arrive **filled in**. The one you *send* comes from the mode —
-  `599` for CW, `59` for phone — because that is your judgement of a signal
-  this device cannot hear. From v1.23.0 the **S digit of the report you
-  received is measured**, off the S-meter's own 10-second peak hold, instead of
-  being a `9` every time *(Gyula HA3HZ)*. R and T stay at the mode default: no
-  measurement here answers readability, and every synthesised rig on the air is
-  T9. With no reading to hand it falls back to the mode default rather than
-  offering S0 — an absent measurement is not a weak signal.
+- The reports arrive **filled in**. In the one you *send*, the **S digit is
+  measured**: the strongest S-meter reading of the last 10 seconds *(Gyula
+  HA3HZ)*. The rest comes from the mode: `5` for readability, and `9` for the
+  tone in CW. With no reading it is `599` for CW and `59` for phone. The one you
+  *received* is always `599` or `59`: type what the other station gave you.
+  Up to v2.5.1 the measured digit was in the received report by mistake
+  *(Ralph DL1HR)*.
+- On the CW page, a report you sent with a macro, or one that was decoded from
+  the station, is used instead.
+- **The start time** is on the button at the bottom left. It is taken when the
+  callsign goes in. If you fill in the window while the station is still working
+  someone else, tap the button when your own contact begins: it sets the start
+  to now *(Ralph DL1HR)*. The end time is the moment you press **Log**. Both are
+  in the ADIF log, as `TIME_ON` and `TIME_OFF`.
 - Clearing a report logs the contact *without* it rather than with a wrong one.
 - The window **stays open** after Log, with the callsign cleared and the
   reports kept. A run of contacts is not one dialog at a time.

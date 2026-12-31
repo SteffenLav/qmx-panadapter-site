@@ -4,6 +4,55 @@ All releases are available on [GitHub Releases](https://github.com/SteffenLav/QR
 
 ## Latest Release
 
+**v2.6.0** - 2026-12-31
+
+**FST4W-120 beside WSPR, the radio's own menus on a QDX, and a QSO log that keeps your edits.**
+
+**WSPR and FST4W**
+
+- **The WSPR page also receives FST4W-120**, in the same slots.
+- **The beacon can send FST4W-120**: Settings > WSPR/FST4W mode & duty cycle > **Transmit mode**. WSPR is still the default.
+- **QDX beacons report their own power.** Before, WSPRnet got the QMX setting, 200 mW by default. Set **Power reported in the beacon** to 1, 2 or 5 W so that it fits your supply. The default is 2 W.
+- **A band change during a cycle** no longer puts the stations on the old band, in the list and at WSPRnet.
+
+**Radio menus**
+
+- **The radio's own menus also work on a QDX.** CAT, transmit and reception stop while they are open.
+- **Mouse wheel and click**: the wheel moves the highlight, a click or a tap opens the line. Lines that transmit or reset need two clicks.
+
+**Logging**
+
+- **Contacts logged with no WiFi go to your WSJT-X UDP address later**, when WiFi is back. **Send to PC** sends one again *(Robbie M1ROK)*.
+- **A start time in the Log window**, with a button that sets it to now. The log gets the start and the end time *(Ralph DL1HR)*.
+- **The S digit from the S-meter goes in the report you send.** It was in the received report *(Ralph DL1HR)*.
+- **The log editor in the browser** takes CW and phone reports, for example 559 *(Ralph DL1HR)*.
+- **Edits in a long log are saved again** *(Gyula HA3HZ)*.
+- **Edits, deletes and imports are faster.** An edit in a log of about 900 contacts takes 5 to 6 seconds.
+- **Lost storage space comes back.** A power cut or reset while the diagnostic log was being cleaned up could take space away for good. It is now freed at the start, so the QSO log has room again.
+
+**FT8 and FT4**
+
+- **An answer that is decoded late moves the contact on**, so the same message is not sent again *(Gyula HA3HZ)*.
+- **You can tap the station you are working.** It is no longer refused as busy *(Gyula HA3HZ)*.
+
+**Display**
+
+- **A red banner says "Receiver at maximum"** when the signal from the radio has been at full scale for 30 seconds, so that nothing can be decoded. The QSO or CQ run ends, auto-answer goes off, and the WSPR beacon holds *(Randy N4OPI)*.
+- **The home page names your radio**: QMX, QMX+ or QDX connected.
+
+**Built, not tested**
+
+- The radio menus and the beacon power on a QDX with a real Tab5.
+- The late FT8 answer on the air.
+- The receiver-at-maximum hold of the WSPR beacon.
+- The limits listed for v2.4.0 still apply.
+
+**What can key the radio** - no new way to start a transmission. The WSPR beacon can now also send FST4W-120. See the [unattended-TX inventory](https://github.com/SteffenLav/QRP-Atlas/blob/main/docs/unattended-tx-inventory.md).
+
+Commits: `v2.5.1..v2.6.0`.
+
+## Previous Releases
+
 **v2.5.1** - 2026-12-29
 
 **A patch release: Antenna Tune and the SWR sweep work on QMX firmware 1.05.001, and fixes for CW simulation, the log and WiFi.**
@@ -46,8 +95,6 @@ All releases are available on [GitHub Releases](https://github.com/SteffenLav/QR
 **What can key the radio** - no new way to start a transmission. See the [unattended-TX inventory](https://github.com/SteffenLav/QRP-Atlas/blob/main/docs/unattended-tx-inventory.md).
 
 Commits: `v2.5.0..v2.5.1`.
-
-## Previous Releases
 
 **v2.5.0** - 2026-12-28
 
@@ -1742,7 +1789,7 @@ Every goal on the original roadmap is met in v2.0.0. What remains is proof on th
 
 - **Source code:** [GitHub Repository](https://github.com/SteffenLav/QRP-Atlas)
 - **Releases:** [GitHub Releases](https://github.com/SteffenLav/QRP-Atlas/releases)
-- **User Guide:** [PDF](QRP-Atlas-UserGuide-v2.5.1.pdf) or [Web](quick-start.md)
+- **User Guide:** [PDF](QRP-Atlas-UserGuide-v2.6.0.pdf) or [Web](quick-start.md)
 - **Build Guide:** [Build from Source](build/build.md)
 - **Technical Details:** [CLAUDE.md](https://github.com/SteffenLav/QRP-Atlas/blob/main/CLAUDE.md)
 

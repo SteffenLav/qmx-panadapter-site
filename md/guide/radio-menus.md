@@ -1,10 +1,11 @@
 # Radio Menus
 
-!!! note "QMX and QMX+ only"
-    A QDX has no menu system to show, so this entry is grey when a QDX is
-    connected.
+!!! note "QMX, QMX+ and QDX"
+    A QDX has the same kind of menus, but on its **only** serial port. You do not
+    need step 1, and while the menus are open the Tab5 cannot tune or transmit.
+    See [With a QDX](#with-a-qdx).
 
-The QMX's own menu system, on the Tab5's screen — the same 80×24 terminal you
+The radio's own menu system, on the Tab5's screen — the same 80×24 terminal you
 would get from a laptop running PuTTY, without the laptop.
 
 This exists because a QMX+ with no control panel has **no other way in**. If you
@@ -19,7 +20,27 @@ whole thing at once.
 
 ---
 
-### 1. First: give the radio a second serial port
+### With a QDX
+
+Open **Radio menus** as described in section 2. There is nothing to set first.
+
+- **Nothing is sent to the QDX but your keys while the menus are open.** The Tab5 does
+  not tune, does not poll and does not transmit.
+- **Reception stops while the menus are open.** The Tab5 turns the QDX's I/Q mode off,
+  because the QDX draws nothing in its *Audio filter*, *RF filter* and *Image* sweeps
+  when it is on. So *IQ mode* reads DISABLE in the QDX's *Configuration*. Leave it: the
+  Tab5 turns I/Q mode on again when you tap **Close**.
+- The menus do not open while the QDX is transmitting. Stop the transmission first.
+- **Close** walks the QDX out through its own *Exit terminal*, and CAT starts again.
+- If you choose *Exit terminal* yourself, the screen goes blank. Press **Enter** to get
+  the menus back, or tap **Close**.
+- If the QDX cannot be walked out, the banner says **The QDX is still in its menus**.
+  Open **Radio menus** and tap **Close** again, or power-cycle the QDX.
+- **◀ ▶** on a value change it and store it at once. There is no undo.
+
+---
+
+### 1. First: give the radio a second serial port (QMX and QMX+)
 
 The terminal runs on the QMX's **second** USB serial port, and that port is off by
 default. You only have to do this once — the setting survives a power cycle.
@@ -60,6 +81,8 @@ the failure happens rather than in a message that disappears. *(Michael KZ4LY)*
 
     Or open it without touching the screen at all: **Ctrl+R**.
 
+    With a mouse, see [Mouse and touch](#mouse-and-touch).
+
 === "In the browser"
 
     **Radio ▸ Radio menus**
@@ -67,6 +90,19 @@ the failure happens rather than in a message that disappears. *(Michael KZ4LY)*
     The on-screen buttons work, and so does your actual keyboard — arrow keys,
     Enter, Esc, and typing. For entering a value into a menu field, the keyboard
     is much the faster route.
+
+#### Mouse and touch
+
+The same on the Tab5 and in the browser. The arrows and **Enter** work as before.
+
+- The **wheel** is **▲ ▼**: it moves the highlight.
+- **Click a line** to open it. The Tab5 moves the highlight to that line and presses
+  Enter there. A tap with a finger does the same.
+- **Click a setting** to select its value. Then type, or use **◀ ▶**.
+- **Click *Ctrl-Q: Quit*** at the bottom of a page to go back.
+- Lines that transmit or reset need **two clicks**: the first selects, the second starts.
+  These are *SWR sweep*, *LPF sweep*, *PA mod. test*, *SSB Calibration*, *Diagnostics*,
+  *Transmitter test*, *Factory reset* and *Update firmware*.
 
 The radio's menus **cascade**: opening a submenu draws a new box over the top of
 the one you came from, so you can see the path you took. The highlighted row is

@@ -89,6 +89,8 @@ The reply follows **correct FT8/FT4 parity** — if you're replying to an even s
 
 **Skip TX1 (faster pounce).** With **Skip TX1** enabled in the Options modal, pouncing a station opens with your signal report straight away instead of the grid exchange — saving one round trip. If the station has already dropped out of the decode list, it falls back to the normal grid exchange automatically.
 
+**A late answer still counts.** On a full band the decoder can need more time than the start of your next transmission allows. If the answer to you is found after that, the contact moves to the next step as soon as it is found. You can also tap the station you are working in the list: if its message holds your report, the Tab5 takes it, and any other tap leaves the contact running.
+
 **If your target is working someone else**, the Tab5 stops calling and goes idle. The status line shows `<call> busy with <other> - moving on`, and the next decode count replaces it. The station is remembered for 5 minutes: if it answers you, signs off with the other station, or calls CQ, the Tab5 calls it again by itself. See [Waiting for a busy station](#waiting-for-a-busy-station).
 
 #### Working a pile-up

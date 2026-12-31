@@ -3142,8 +3142,8 @@ action names its own parameter key (there is no generic <code>value</code>).</p>
 </tr>
 <tr>
 <td><code>log_qso</code></td>
-<td><code>call</code>, optional <code>rst_sent</code>, <code>rst_rcvd</code>, <code>name</code>, <code>qth</code>, <code>comment</code></td>
-<td><strong>Log a CW or SSB contact worked by hand</strong>, as the Tab5's own Log window does. <code>name</code>, <code>qth</code> and <code>comment</code> are what the other operator told you (ADIF <code>NAME</code>, <code>QTH</code>, <code>COMMENT</code>; 24, 24 and 60 bytes, longer text is cut). Nothing else is accepted: the frequency, mode, band, date, time, your callsign, your grid and the running activation are read from the device, so a page holding a stale frequency cannot write a record on the wrong band. An empty report logs no report rather than a wrong one. Refused with HTTP 400 and a reason when the callsign is empty or there is no CAT. Answers <code>{"ok":true,"call":"...","act_qsos":N,"act_need":N,"total":N}</code>, so the count needs no second request</td>
+<td><code>call</code>, optional <code>rst_sent</code>, <code>rst_rcvd</code>, <code>name</code>, <code>qth</code>, <code>comment</code>, <code>start_ago_s</code></td>
+<td><strong>Log a CW or SSB contact worked by hand</strong>, as the Tab5's own Log window does. <code>name</code>, <code>qth</code> and <code>comment</code> are what the other operator told you (ADIF <code>NAME</code>, <code>QTH</code>, <code>COMMENT</code>; 24, 24 and 60 bytes, longer text is cut). <code>start_ago_s</code> is how many seconds ago the contact started, 0 to 86400: <code>TIME_ON</code> is then that moment and <code>TIME_OFF</code> the moment of logging; without it <code>TIME_ON</code> is the moment of logging. Nothing else is accepted: the frequency, mode, band, date, time, your callsign, your grid and the running activation are read from the device, so a page holding a stale frequency cannot write a record on the wrong band. An empty report logs no report rather than a wrong one. Refused with HTTP 400 and a reason when the callsign is empty or there is no CAT. Answers <code>{"ok":true,"call":"...","act_qsos":N,"act_need":N,"total":N}</code>, so the count needs no second request</td>
 </tr>
 <tr>
 <td><code>cq_start</code></td>
@@ -3232,7 +3232,7 @@ action names its own parameter key (there is no generic <code>value</code>).</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Radio menus</strong> (QMX and QMX+ only; the QMX's own terminal, on its second serial port):
+<p><strong>Radio menus</strong> (the radio's own terminal: on the second serial port of a QMX or QMX+, on the only port of a QDX):
 <code>term_view</code>, <code>qmx_ports</code> and <code>qmx_term_probe</code> are <code>/api/cmd</code> actions. <code>open</code>,
 <code>close</code>, <code>key</code> and <code>text</code> are actions of <strong><code>POST /api/term</code></strong>, not of
 <code>/api/cmd</code>. See <a href="../../guide/radio-menus/">Radio menus</a> and <code>GET /api/term</code>.</p>
@@ -3352,7 +3352,12 @@ to the panadapter.</p>
 <tr>
 <td><code>wsjtx_udp</code></td>
 <td><code>host</code>, <code>port</code> (default 2237)</td>
-<td>Set the target for <a href="../../guide/wsjtx-udp/">WSJT-X UDP</a>. An empty <code>host</code> turns it off. Without <code>host</code> it returns the stored target.</td>
+<td>Set the target for <a href="../../guide/wsjtx-udp/">WSJT-X UDP</a>. An empty <code>host</code> turns it off. Without <code>host</code> it returns the stored target, <code>waiting</code> (logged contacts not sent yet) and <code>why</code> they wait. <code>ping</code>:true or false sets <strong>Wait until the PC answers ping</strong>.</td>
+</tr>
+<tr>
+<td><code>wsjtx_udp_send</code></td>
+<td><code>idx</code> (record number in the log), <code>call</code></td>
+<td>Send one logged contact to the WSJT-X UDP target again. 409 when the callsign does not match the record.</td>
 </tr>
 <tr>
 <td><code>spot_alert</code></td>
@@ -3714,8 +3719,9 @@ restore — adds nothing extra.</p>
 already stored there — both, or the device answers <code>409</code> and changes nothing, so
 a browser showing a stale list cannot edit the wrong QSO.</p>
 <p><strong>Any ADIF field can be edited.</strong> The field name can hold letters, digits and
-underscore only. <code>RST_SENT</code>, <code>RST_RCVD</code>, <code>GRIDSQUARE</code>, <code>QSO_DATE</code> and <code>TIME_ON</code>
-are format-checked, and a value that does not fit is refused with <code>400</code>. An
+underscore only. <code>RST_SENT</code>, <code>RST_RCVD</code>, <code>GRIDSQUARE</code>, <code>QSO_DATE</code>, <code>TIME_ON</code>, <code>QSO_DATE_OFF</code> and <code>TIME_OFF</code>
+are format-checked, and a value that does not fit is refused with <code>400</code>. A
+report is dB (<code>-07</code>, <code>+03</code>) or RS(T) (<code>59</code>, <code>599</code>, <code>59+20</code>), in any mode. An
 empty <code>value</code> removes the field, which for a report is the honest record of one
 that was never exchanged. <code>SIG_INFO</code> is the reference the <em>other</em> station was
 activating (<code>US-1241</code>, <code>G/LD-049</code>, <code>DLFF-0123</code>); the device derives <code>SIG</code> from

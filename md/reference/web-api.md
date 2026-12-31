@@ -107,7 +107,7 @@ action names its own parameter key (there is no generic `value`).
 | `rtty_word` | `word` | Which RTTY log field a word belongs in: `{"kind":"rst"\|"call"\|"exch"\|"none","value":...}` - letter-shift forms read as digits |
 | `cw_cancel` | *(none)* | Drop the CW text that the radio has not been given yet. Answers `{"ok":true,"dropped":N}`. It cannot stop what the radio already holds (80 characters at most) *(v1.26.0)* |
 | `cw_macro_edit` | `idx` (0-5), `text` | Write one of the six macros of the active set |
-| `log_qso` | `call`, optional `rst_sent`, `rst_rcvd`, `name`, `qth`, `comment` | **Log a CW or SSB contact worked by hand**, as the Tab5's own Log window does. `name`, `qth` and `comment` are what the other operator told you (ADIF `NAME`, `QTH`, `COMMENT`; 24, 24 and 60 bytes, longer text is cut). Nothing else is accepted: the frequency, mode, band, date, time, your callsign, your grid and the running activation are read from the device, so a page holding a stale frequency cannot write a record on the wrong band. An empty report logs no report rather than a wrong one. Refused with HTTP 400 and a reason when the callsign is empty or there is no CAT. Answers `{"ok":true,"call":"...","act_qsos":N,"act_need":N,"total":N}`, so the count needs no second request |
+| `log_qso` | `call`, optional `rst_sent`, `rst_rcvd`, `name`, `qth`, `comment`, `start_ago_s` | **Log a CW or SSB contact worked by hand**, as the Tab5's own Log window does. `name`, `qth` and `comment` are what the other operator told you (ADIF `NAME`, `QTH`, `COMMENT`; 24, 24 and 60 bytes, longer text is cut). `start_ago_s` is how many seconds ago the contact started, 0 to 86400: `TIME_ON` is then that moment and `TIME_OFF` the moment of logging; without it `TIME_ON` is the moment of logging. Nothing else is accepted: the frequency, mode, band, date, time, your callsign, your grid and the running activation are read from the device, so a page holding a stale frequency cannot write a record on the wrong band. An empty report logs no report rather than a wrong one. Refused with HTTP 400 and a reason when the callsign is empty or there is no CAT. Answers `{"ok":true,"call":"...","act_qsos":N,"act_need":N,"total":N}`, so the count needs no second request |
 | `cq_start` | *(none)* | Start a CQ run, as the Tab5's own **Call CQ** button does. **Keys the radio.** Only acted on while the Tab5 is in FT8/FT4 mode; otherwise discarded, not queued |
 | `reply` | `call` | Work a decoded station — the same intelligent Transmit a Tab5 row-tap runs. **Keys the radio.** Outcome in `/api/status` `ft8.web_r` |
 | `qso_override` | `what: "resend"/"rr73"/"73"/"cancel"/"pause"/"skip"` | Mid-QSO override, as the Tab5's own buttons do. `pause` skips one transmission; `skip` gives up on this caller and keeps answering others. **Keys the radio** except for `cancel`, `pause` and `skip` |
@@ -126,7 +126,7 @@ action names its own parameter key (there is no generic `value`).
 | `reset_settings` | *(none)* | Clear stored settings back to defaults |
 | `reset_network` | *(none)* | Clear the stored WiFi/network state |
 
-**Radio menus** (QMX and QMX+ only; the QMX's own terminal, on its second serial port):
+**Radio menus** (the radio's own terminal: on the second serial port of a QMX or QMX+, on the only port of a QDX):
 `term_view`, `qmx_ports` and `qmx_term_probe` are `/api/cmd` actions. `open`,
 `close`, `key` and `text` are actions of **`POST /api/term`**, not of
 `/api/cmd`. See [Radio menus](../guide/radio-menus.md) and `GET /api/term`.
@@ -187,7 +187,8 @@ to the panadapter.
 | `cw_profile` | `idx` (profile number). The answer means "asked for"; it takes about a second. | Apply a stored CW profile to the radio |
 | `wspr_enable` | `on` | Switch the WSPR page on or off |
 | `rx_rec` | `on` (optional) | Start or stop the receive recorder (WAV, 12 kHz mono, on the SD card). Without `on` it returns the status: `on`, `seconds`, `bytes`, `dropped`. Keys nothing. |
-| `wsjtx_udp` | `host`, `port` (default 2237) | Set the target for [WSJT-X UDP](../guide/wsjtx-udp.md). An empty `host` turns it off. Without `host` it returns the stored target. |
+| `wsjtx_udp` | `host`, `port` (default 2237) | Set the target for [WSJT-X UDP](../guide/wsjtx-udp.md). An empty `host` turns it off. Without `host` it returns the stored target, `waiting` (logged contacts not sent yet) and `why` they wait. `ping`:true or false sets **Wait until the PC answers ping**. |
+| `wsjtx_udp_send` | `idx` (record number in the log), `call` | Send one logged contact to the WSJT-X UDP target again. 409 when the callsign does not match the record. |
 | `spot_alert` | `list` | Set the [spot alert](../guide/field-work.md) list. An empty list turns it off. Without `list` it returns the stored list. |
 | `air_list` | `filter`, `update` | The On air now list: `rows` with `hz`, `mode`, `call`, `sig`, `ref`, `age` |
 | `air_tune` | `hz`, `call`, `mode` (the `m` number of the row) | Tune to a row of On air now |
@@ -559,8 +560,9 @@ already stored there — both, or the device answers `409` and changes nothing, 
 a browser showing a stale list cannot edit the wrong QSO.
 
 **Any ADIF field can be edited.** The field name can hold letters, digits and
-underscore only. `RST_SENT`, `RST_RCVD`, `GRIDSQUARE`, `QSO_DATE` and `TIME_ON`
-are format-checked, and a value that does not fit is refused with `400`. An
+underscore only. `RST_SENT`, `RST_RCVD`, `GRIDSQUARE`, `QSO_DATE`, `TIME_ON`, `QSO_DATE_OFF` and `TIME_OFF`
+are format-checked, and a value that does not fit is refused with `400`. A
+report is dB (`-07`, `+03`) or RS(T) (`59`, `599`, `59+20`), in any mode. An
 empty `value` removes the field, which for a report is the honest record of one
 that was never exchanged. `SIG_INFO` is the reference the *other* station was
 activating (`US-1241`, `G/LD-049`, `DLFF-0123`); the device derives `SIG` from

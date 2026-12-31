@@ -30,7 +30,7 @@ the right grip opens its drawer.
 | Group | Tiles | Picture on the tile |
 |---|---|---|
 | **Operate** | Panadapter, CW | A spectrum with three signals over a waterfall; the Morse for CQ |
-| **Weak signal** | FT8, FT4, JS8, WSPR | Three transmit slots of 8 tones (FT8 and FT4); lines of text (JS8); thin wandering traces (WSPR) |
+| **Weak signal** | FT8, FT4, JS8, WSPR/FST4W | Three transmit slots of 8 tones (FT8 and FT4); lines of text (JS8); thin wandering traces (WSPR) |
 | **Keyboard text** | RTTY, PSK31/63, Olivia | Lines of text |
 | **Pictures and charts** | SSTV, WeFax, NavTex | A landscape picture (SSTV); the northern hemisphere seen from the pole (WeFax); lines of text (NavTex) |
 

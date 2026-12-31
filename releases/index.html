@@ -3683,6 +3683,50 @@
 <h1 id="version-history">Version History<a class="headerlink" href="#version-history" title="Permanent link">&para;</a></h1>
 <p>All releases are available on <a href="https://github.com/SteffenLav/QRP-Atlas/releases">GitHub Releases</a>.</p>
 <h2 id="latest-release">Latest Release<a class="headerlink" href="#latest-release" title="Permanent link">&para;</a></h2>
+<p><strong>v2.6.0</strong> - 2026-12-31</p>
+<p><strong>FST4W-120 beside WSPR, the radio's own menus on a QDX, and a QSO log that keeps your edits.</strong></p>
+<p><strong>WSPR and FST4W</strong></p>
+<ul>
+<li><strong>The WSPR page also receives FST4W-120</strong>, in the same slots.</li>
+<li><strong>The beacon can send FST4W-120</strong>: Settings &gt; WSPR/FST4W mode &amp; duty cycle &gt; <strong>Transmit mode</strong>. WSPR is still the default.</li>
+<li><strong>QDX beacons report their own power.</strong> Before, WSPRnet got the QMX setting, 200 mW by default. Set <strong>Power reported in the beacon</strong> to 1, 2 or 5 W so that it fits your supply. The default is 2 W.</li>
+<li><strong>A band change during a cycle</strong> no longer puts the stations on the old band, in the list and at WSPRnet.</li>
+</ul>
+<p><strong>Radio menus</strong></p>
+<ul>
+<li><strong>The radio's own menus also work on a QDX.</strong> CAT, transmit and reception stop while they are open.</li>
+<li><strong>Mouse wheel and click</strong>: the wheel moves the highlight, a click or a tap opens the line. Lines that transmit or reset need two clicks.</li>
+</ul>
+<p><strong>Logging</strong></p>
+<ul>
+<li><strong>Contacts logged with no WiFi go to your WSJT-X UDP address later</strong>, when WiFi is back. <strong>Send to PC</strong> sends one again <em>(Robbie M1ROK)</em>.</li>
+<li><strong>A start time in the Log window</strong>, with a button that sets it to now. The log gets the start and the end time <em>(Ralph DL1HR)</em>.</li>
+<li><strong>The S digit from the S-meter goes in the report you send.</strong> It was in the received report <em>(Ralph DL1HR)</em>.</li>
+<li><strong>The log editor in the browser</strong> takes CW and phone reports, for example 559 <em>(Ralph DL1HR)</em>.</li>
+<li><strong>Edits in a long log are saved again</strong> <em>(Gyula HA3HZ)</em>.</li>
+<li><strong>Edits, deletes and imports are faster.</strong> An edit in a log of about 900 contacts takes 5 to 6 seconds.</li>
+<li><strong>Lost storage space comes back.</strong> A power cut or reset while the diagnostic log was being cleaned up could take space away for good. It is now freed at the start, so the QSO log has room again.</li>
+</ul>
+<p><strong>FT8 and FT4</strong></p>
+<ul>
+<li><strong>An answer that is decoded late moves the contact on</strong>, so the same message is not sent again <em>(Gyula HA3HZ)</em>.</li>
+<li><strong>You can tap the station you are working.</strong> It is no longer refused as busy <em>(Gyula HA3HZ)</em>.</li>
+</ul>
+<p><strong>Display</strong></p>
+<ul>
+<li><strong>A red banner says "Receiver at maximum"</strong> when the signal from the radio has been at full scale for 30 seconds, so that nothing can be decoded. The QSO or CQ run ends, auto-answer goes off, and the WSPR beacon holds <em>(Randy N4OPI)</em>.</li>
+<li><strong>The home page names your radio</strong>: QMX, QMX+ or QDX connected.</li>
+</ul>
+<p><strong>Built, not tested</strong></p>
+<ul>
+<li>The radio menus and the beacon power on a QDX with a real Tab5.</li>
+<li>The late FT8 answer on the air.</li>
+<li>The receiver-at-maximum hold of the WSPR beacon.</li>
+<li>The limits listed for v2.4.0 still apply.</li>
+</ul>
+<p><strong>What can key the radio</strong> - no new way to start a transmission. The WSPR beacon can now also send FST4W-120. See the <a href="https://github.com/SteffenLav/QRP-Atlas/blob/main/docs/unattended-tx-inventory.md">unattended-TX inventory</a>.</p>
+<p>Commits: <code>v2.5.1..v2.6.0</code>.</p>
+<h2 id="previous-releases">Previous Releases<a class="headerlink" href="#previous-releases" title="Permanent link">&para;</a></h2>
 <p><strong>v2.5.1</strong> - 2026-12-29</p>
 <p><strong>A patch release: Antenna Tune and the SWR sweep work on QMX firmware 1.05.001, and fixes for CW simulation, the log and WiFi.</strong></p>
 <p><strong>QMX firmware 1.05.001</strong></p>
@@ -3722,7 +3766,6 @@
 </ul>
 <p><strong>What can key the radio</strong> - no new way to start a transmission. See the <a href="https://github.com/SteffenLav/QRP-Atlas/blob/main/docs/unattended-tx-inventory.md">unattended-TX inventory</a>.</p>
 <p>Commits: <code>v2.5.0..v2.5.1</code>.</p>
-<h2 id="previous-releases">Previous Releases<a class="headerlink" href="#previous-releases" title="Permanent link">&para;</a></h2>
 <p><strong>v2.5.0</strong> - 2026-12-28</p>
 <p><strong>QMX-Panadapter is now called QRP-Atlas™. This release adds the QDX as a supported radio, improves receive in FT8, FT4, JS8 and WSPR, and has a new start page and settings drawer.</strong></p>
 <p><strong>The new name</strong></p>
@@ -5285,7 +5328,7 @@ install already uses the flasher.</p>
 <ul>
 <li><strong>Source code:</strong> <a href="https://github.com/SteffenLav/QRP-Atlas">GitHub Repository</a></li>
 <li><strong>Releases:</strong> <a href="https://github.com/SteffenLav/QRP-Atlas/releases">GitHub Releases</a></li>
-<li><strong>User Guide:</strong> <a href="../QRP-Atlas-UserGuide-v2.5.1.pdf">PDF</a> or <a href="../quick-start/">Web</a></li>
+<li><strong>User Guide:</strong> <a href="../QRP-Atlas-UserGuide-v2.6.0.pdf">PDF</a> or <a href="../quick-start/">Web</a></li>
 <li><strong>Build Guide:</strong> <a href="../build/build/">Build from Source</a></li>
 <li><strong>Technical Details:</strong> <a href="https://github.com/SteffenLav/QRP-Atlas/blob/main/CLAUDE.md">CLAUDE.md</a></li>
 </ul>

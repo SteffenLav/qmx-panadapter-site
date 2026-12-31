@@ -23,7 +23,7 @@ All three radios send the same I/Q stream and answer the same kind of CAT comman
 |---|---|---|
 | **USB connector** | USB-C | USB-B |
 | **Display and controls** | Yes (a QMX+ can be built without) | No, one LED |
-| **Second USB serial port** (Radio menus) | Yes | No |
+| **Second USB serial port** | Yes (Radio menus use it) | No (Radio menus use the only port) |
 | **Transmit audio** | Tone commands or USB audio | USB audio from the Tab5 |
 | **Power and SWR over CAT** | Yes | No |
 | **Clock over CAT** | Yes | No |

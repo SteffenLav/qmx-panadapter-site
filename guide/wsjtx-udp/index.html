@@ -1023,6 +1023,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#contacts-logged-with-no-wifi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contacts logged with no WiFi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#send-a-contact-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Send a contact again
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1719,6 +1741,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#contacts-logged-with-no-wifi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contacts logged with no WiFi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#send-a-contact-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Send a contact again
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1754,8 +1798,8 @@
 <p>It is <strong>off until you give it an address.</strong></p>
 <h2 id="set-it-up">Set it up<a class="headerlink" href="#set-it-up" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>On the Tab5:</strong> open the settings drawer, in the FT8 section, tap <strong>WSJT-X UDP</strong>. Type the <strong>PC address</strong> (an IPv4 address such as <code>192.168.1.20</code>) and the <strong>Port</strong>, then tap <strong>Save</strong>. The default port is <strong>2237</strong>, the port WSJT-X uses. <strong>Turn off</strong> removes the address. <strong>Clear</strong> empties the field. An entry that is not an IPv4 address and a port is refused.</li>
-<li><strong>In the browser:</strong> menu, <strong>WSJT-X UDP</strong>.</li>
+<li><strong>On the Tab5:</strong> open the settings drawer, in the FT8 section, tap <strong>WSJT-X UDP</strong>. Type the <strong>PC address</strong> (an IPv4 address such as <code>192.168.1.20</code>) and the <strong>Port</strong>, then tap <strong>Save</strong>. The default port is <strong>2237</strong>, the port WSJT-X uses. <strong>Turn off</strong> removes the address. <strong>Clear</strong> empties the field. The right side of the window shows how many logged contacts wait and why. An entry that is not an IPv4 address and a port is refused.</li>
+<li><strong>In the browser:</strong> menu, <strong>WSJT-X UDP</strong>. The same address, port, ping switch and waiting count.</li>
 <li><strong>By API:</strong> <code>{"action":"wsjtx_udp","host":"192.168.1.20","port":2237}</code>. An empty <code>host</code> turns it off. Without a host the call returns the stored address.</li>
 </ul>
 <p><img alt="The WSJT-X UDP window with a PC address and port" src="../../img/wsjtx-udp.png" /></p>
@@ -1764,11 +1808,25 @@
 <ul>
 <li><strong>Heartbeat and status</strong> every 15 seconds, and at once when the dial changes. The status carries the dial frequency, FT8 or FT4, your callsign and your grid. The receiving program takes the band of a decode from the last status.</li>
 <li><strong>Decodes</strong> as the FT8 page hears them: time, signal-to-noise, time offset, audio frequency and message text.</li>
-<li><strong>Logged contacts.</strong> A contact is sent as an ADIF record <strong>after it was written to the log</strong>. Contacts logged on the other pages (RTTY, PSK31, Olivia and others) are sent too.</li>
+<li><strong>Logged contacts.</strong> A contact is sent as an ADIF record <strong>after it was written to the log</strong>. Contacts logged on the other pages (RTTY, PSK31, Olivia and others) are sent too. Practice contacts and contacts of the FT8 simulation are not sent.</li>
 </ul>
 <p>The program name in the messages is <code>QRP-Atlas</code>.</p>
+<h2 id="contacts-logged-with-no-wifi">Contacts logged with no WiFi<a class="headerlink" href="#contacts-logged-with-no-wifi" title="Permanent link">&para;</a></h2>
+<p>Contacts that you log away from home are not lost. They <strong>wait in the log</strong> and are sent, oldest first, when the WiFi is back and the PC answers. This also works after a restart of the Tab5. Each contact is sent once.</p>
+<ul>
+<li><strong>Wait until the PC answers ping</strong> is on by default. Before each contact the Tab5 asks the PC for a ping answer. If the PC is off, the contacts wait.</li>
+<li>The check is used only <strong>after the PC has answered a ping once</strong>. Many PCs never answer, because their firewall blocks it. For such a PC the contacts are sent as soon as the WiFi is up.</li>
+<li>If the PC is on and the contacts still wait, turn the switch off.</li>
+<li>When you set a <strong>new address</strong>, only contacts logged from then on are sent to it. Contacts that you import or restore into the log are not sent either, unless other contacts wait at that moment.</li>
+</ul>
+<h2 id="send-a-contact-again">Send a contact again<a class="headerlink" href="#send-a-contact-again" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>On the Tab5:</strong> open the log, hold a contact until it is marked, release, then tap <strong>Send to PC</strong>.</li>
+<li><strong>In the browser:</strong> menu, <strong>View / edit log</strong>, tick one or more contacts, then <strong>Send to PC</strong>.</li>
+</ul>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
 <ul>
+<li>UDP gives <strong>no receipt</strong>. The Tab5 knows that the PC is on, not that the program is running. If GridTracker was closed when the contacts were sent, send them again from the log.</li>
 <li>The Tab5 sends to one address only.</li>
 <li>The format was checked on the PC with a test program. A run against GridTracker or JTAlert with real decodes has not been done by the author.</li>
 </ul>
